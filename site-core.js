@@ -86,17 +86,106 @@
       statusText.textContent = `OS V3.0.1 // Active Node: ${current.label}`;
     }
 
-    // 2. Sync desktop nav active link
+    // 2. Sync desktop & mobile horizontal nav bar + active link auto-scroll
+    let activeNavLink = null;
     document.querySelectorAll('nav a.nav-link').forEach((link) => {
       const href = (link.getAttribute('href') || '').toLowerCase();
       if (href === current.file.toLowerCase()) {
         link.classList.add('active');
         link.setAttribute('aria-current', 'page');
+        activeNavLink = link;
       } else {
         link.classList.remove('active');
         link.removeAttribute('aria-current');
       }
     });
+
+    // Enhance horizontal nav scroller with edge chevrons, mouse-wheel scrolling & active auto-center
+    const navEl = document.querySelector('nav');
+    const rawScroller = navEl ? (navEl.querySelector('.os-nav-scroller') || navEl.querySelector(':scope > .overflow-x-auto')) : null;
+    if (rawScroller && !rawScroller.dataset.scrollEnhanced) {
+      rawScroller.dataset.scrollEnhanced = 'true';
+      rawScroller.classList.add('os-nav-scroller');
+      rawScroller.classList.remove('no-scrollbar');
+      rawScroller.setAttribute('aria-label', 'Primary navigation');
+
+      const innerTrack = rawScroller.querySelector(':scope > div');
+      if (innerTrack) {
+        innerTrack.classList.add('os-nav-track');
+      }
+
+      // Wrap scroller inside .os-nav-scroll-shell with subtle left/right scroll arrows
+      const shell = document.createElement('div');
+      shell.className = 'os-nav-scroll-shell';
+      rawScroller.parentNode.insertBefore(shell, rawScroller);
+
+      const leftBtn = document.createElement('button');
+      leftBtn.type = 'button';
+      leftBtn.className = 'os-nav-arrow os-nav-arrow-left';
+      leftBtn.setAttribute('aria-label', 'Scroll navigation left');
+      leftBtn.innerHTML = '<span class="os-nav-arrow-icon"><i class="fa-solid fa-chevron-left"></i></span>';
+
+      const rightBtn = document.createElement('button');
+      rightBtn.type = 'button';
+      rightBtn.className = 'os-nav-arrow os-nav-arrow-right';
+      rightBtn.setAttribute('aria-label', 'Scroll navigation right');
+      rightBtn.innerHTML = '<span class="os-nav-arrow-icon"><i class="fa-solid fa-chevron-right"></i></span>';
+
+      shell.appendChild(leftBtn);
+      shell.appendChild(rawScroller);
+      shell.appendChild(rightBtn);
+
+      const updateNavArrows = () => {
+        const maxScroll = Math.max(0, rawScroller.scrollWidth - rawScroller.clientWidth);
+        const canScrollLeft = rawScroller.scrollLeft > 4;
+        const canScrollRight = maxScroll > 4 && rawScroller.scrollLeft < maxScroll - 4;
+        leftBtn.classList.toggle('is-visible', canScrollLeft);
+        rightBtn.classList.toggle('is-visible', canScrollRight);
+      };
+
+      const scrollByStep = (dir) => {
+        const step = Math.max(220, Math.round(rawScroller.clientWidth * 0.55));
+        rawScroller.scrollBy({ left: dir * step, behavior: 'smooth' });
+      };
+
+      leftBtn.addEventListener('click', () => scrollByStep(-1));
+      rightBtn.addEventListener('click', () => scrollByStep(1));
+
+      // Translate vertical mouse wheel into smooth horizontal scrolling when hovering nav bar
+      rawScroller.addEventListener('wheel', (e) => {
+        const maxScroll = rawScroller.scrollWidth - rawScroller.clientWidth;
+        if (maxScroll <= 2) return;
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          rawScroller.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+
+      rawScroller.addEventListener('scroll', updateNavArrows, { passive: true });
+      window.addEventListener('resize', updateNavArrows, { passive: true });
+      if (typeof ResizeObserver !== 'undefined') {
+        const navRO = new ResizeObserver(updateNavArrows);
+        navRO.observe(rawScroller);
+        if (innerTrack) navRO.observe(innerTrack);
+      }
+
+      // Auto-scroll currently active page link smoothly into center view
+      const centerActiveLink = () => {
+        if (activeNavLink && typeof activeNavLink.scrollIntoView === 'function') {
+          activeNavLink.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+        updateNavArrows();
+      };
+
+      requestAnimationFrame(() => {
+        centerActiveLink();
+        setTimeout(updateNavArrows, 350);
+      });
+      window.addEventListener('load', () => {
+        centerActiveLink();
+        setTimeout(updateNavArrows, 350);
+      }, { once: true });
+    }
 
     // 3. Upgrade System Directory grid inside #joel-ai-os so active node is highlighted & icons are FA Free
     const osGrid = document.querySelector('#os-init-view .os-grid');
