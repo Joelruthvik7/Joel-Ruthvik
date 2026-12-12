@@ -15,7 +15,7 @@
     { file: 'education.html', label: 'Education', dirLabel: '09. Education', icon: 'fa-graduation-cap', keywords: ['education', 'degree', 'university', 'college', 'b.tech', 'psychology'], answer: 'Academic background combining a B.Tech. (Computer Science & Engineering) with a B.A. in Psychology.', action: 'View Education' },
     { file: 'achievements.html', label: 'Achievements', dirLabel: '10. Achievements', icon: 'fa-trophy', keywords: ['achievements', 'awards', 'success', 'recognition'], answer: 'Recognized top performer across bench sales, enterprise recruitment delivery, and team mentorship.', action: 'View Achievements' },
     { file: 'networking.html', label: 'Networking', dirLabel: '11. Networking', icon: 'fa-share-nodes', keywords: ['networking', 'social', 'linkedin', 'instagram', 'connect'], answer: 'Connect with Joel across LinkedIn, Instagram, and direct professional channels.', action: 'View Networking' },
-    { file: 'updates.html', label: 'Updates', dirLabel: '12. Updates', icon: 'fa-newspaper', keywords: ['updates', 'insights', 'blog', 'articles', 'trends'], answer: 'Read curated insights on AI in recruitment, technical vetting, and evolving US IT staffing trends.', action: 'View Updates' },
+    { file: 'updates.html', label: 'Updates', nodeLabel: 'Updates (Live Hiring Feed)', dirLabel: '12. Updates', icon: 'fa-briefcase', keywords: ['updates', 'hiring', 'jobs', 'roles', 'openings', 'linkedin', 'c2c', 'w2', 'feed', 'reqs', 'insights'], answer: 'Explore Joel Ruthvik’s Live LinkedIn Hiring Feed — active US IT staffing openings across Data & AI, Cloud & DevOps, Architecture, and QA Engineering.', action: 'Open Live Hiring Feed' },
     { file: 'contact.html', label: 'Contact', dirLabel: '13. Contact', icon: 'fa-paper-plane', keywords: ['contact', 'email', 'reach', 'phone', 'schedule', 'meeting'], answer: 'Reach Joel directly via hello@joelruthvik.com, WhatsApp (+91 9666889775), or schedule a Calendly call.', action: 'Go to Contact' }
   ];
 
@@ -43,7 +43,7 @@
     const drawerEl = document.getElementById('mobile-nav-drawer');
     const isOsOpen = osEl && window.getComputedStyle(osEl).display !== 'none';
     const isDrawerOpen = drawerEl && drawerEl.classList.contains('open');
-    const otherModals = ['testimonialModal', 'certificateModal', 'resumeModal', 'articleModal', 'livePreviewModal'];
+    const otherModals = ['testimonialModal', 'certificateModal', 'resumeModal', 'articleModal', 'livePreviewModal', 'hiringApplyModal', 'postUpdateModal'];
     const isOtherOpen = otherModals.some((id) => {
       const el = document.getElementById(id);
       return el && !el.classList.contains('hidden') && window.getComputedStyle(el).display !== 'none';
@@ -83,7 +83,7 @@
     // 1. Update OS V3.0.1 Active Node status bar
     const statusText = document.querySelector('#joel-ai-os .os-status-tag p');
     if (statusText) {
-      statusText.textContent = `OS V3.0.1 // Active Node: ${current.label}`;
+      statusText.textContent = `OS V3.0.1 // Active Node: ${current.nodeLabel || current.label}`;
     }
 
     // 2. Sync desktop & mobile horizontal nav bar + active link auto-scroll
@@ -100,13 +100,12 @@
       }
     });
 
-    // Enhance horizontal nav scroller with edge chevrons, mouse-wheel scrolling & active auto-center
+    // Enhance horizontal nav scroller with minimal edge chevrons, mouse-wheel scrolling & active auto-center
     const navEl = document.querySelector('nav');
     const rawScroller = navEl ? (navEl.querySelector('.os-nav-scroller') || navEl.querySelector(':scope > .overflow-x-auto')) : null;
     if (rawScroller && !rawScroller.dataset.scrollEnhanced) {
       rawScroller.dataset.scrollEnhanced = 'true';
-      rawScroller.classList.add('os-nav-scroller');
-      rawScroller.classList.remove('no-scrollbar');
+      rawScroller.classList.add('os-nav-scroller', 'no-scrollbar');
       rawScroller.setAttribute('aria-label', 'Primary navigation');
 
       const innerTrack = rawScroller.querySelector(':scope > div');
@@ -114,7 +113,7 @@
         innerTrack.classList.add('os-nav-track');
       }
 
-      // Wrap scroller inside .os-nav-scroll-shell with subtle left/right scroll arrows
+      // Wrap scroller inside .os-nav-scroll-shell with minimal 24px transparent glass chevrons
       const shell = document.createElement('div');
       shell.className = 'os-nav-scroll-shell';
       rawScroller.parentNode.insertBefore(shell, rawScroller);
@@ -123,13 +122,13 @@
       leftBtn.type = 'button';
       leftBtn.className = 'os-nav-arrow os-nav-arrow-left';
       leftBtn.setAttribute('aria-label', 'Scroll navigation left');
-      leftBtn.innerHTML = '<span class="os-nav-arrow-icon"><i class="fa-solid fa-chevron-left"></i></span>';
+      leftBtn.innerHTML = '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>';
 
       const rightBtn = document.createElement('button');
       rightBtn.type = 'button';
       rightBtn.className = 'os-nav-arrow os-nav-arrow-right';
       rightBtn.setAttribute('aria-label', 'Scroll navigation right');
-      rightBtn.innerHTML = '<span class="os-nav-arrow-icon"><i class="fa-solid fa-chevron-right"></i></span>';
+      rightBtn.innerHTML = '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>';
 
       shell.appendChild(leftBtn);
       shell.appendChild(rawScroller);
@@ -433,6 +432,8 @@
         if (typeof window.closeResumeModal === 'function') window.closeResumeModal();
         if (typeof window.closeArticleModal === 'function') window.closeArticleModal();
         if (typeof window.closeLivePreviewModal === 'function') window.closeLivePreviewModal();
+        if (typeof window.closeHiringApplyModal === 'function') window.closeHiringApplyModal();
+        if (typeof window.closePostUpdateModal === 'function') window.closePostUpdateModal();
       } else if (e.key === 'Enter' && document.activeElement && document.activeElement.id === 'os-main-input') {
         e.preventDefault();
         window.handleOSQuery(document.activeElement.value);

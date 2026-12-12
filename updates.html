@@ -3,22 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Updates & Insights | Joel Ruthvik — Talent Acquisition Specialist & Web Designer</title>    
+    <title>Live LinkedIn Hiring Feed & Updates | Joel Ruthvik — US IT Talent Acquisition</title>
 
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;900&family=Plus+Jakarta+Sans:wght@300;400;700&family=Inter:wght@400;600;800&family=Poppins:wght@300;400;600;900&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800;900&family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@300;400;600;900&display=swap" rel="stylesheet">
+
     <!-- Scripts -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
         :root {
             --matte-black: #05070a;
             --deep-navy: #0a101f;
             --electric-blue: #3b82f6;
+            --linkedin-blue: #0a66c2;
             --glass: rgba(255, 255, 255, 0.03);
             --border: rgba(255, 255, 255, 0.08);
         }
@@ -26,1394 +27,1538 @@
         /* --- GLOBAL PREMIUM SCROLLBAR --- */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--matte-black); }
-        ::-webkit-scrollbar-thumb { 
-            background: linear-gradient(to bottom, var(--electric-blue), #8b5cf6); 
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--electric-blue), #8b5cf6);
             border-radius: 10px;
             border: 2px solid var(--matte-black);
         }
 
-        body { background-color: var(--matte-black); color: #ffffff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        body {
+            background-color: var(--matte-black);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
         h1, h2, h3, .font-heading { font-family: 'Outfit', sans-serif; }
         .font-poppins { font-family: 'Poppins', sans-serif; }
 
         /* Global Background */
-        #bg-canvas { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, var(--deep-navy) 0%, var(--matte-black) 100%); }
-        .ambient-light { position: absolute; width: 800px; height: 800px; background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 0; }
-
-        /* Glassmorphism */
-        .glass { background: var(--glass); backdrop-filter: blur(20px); border: 1px solid var(--border); }
-        .glass-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); transition: 0.4s; }
-        .glass-card:hover { background: rgba(59, 130, 246, 0.05); border-color: var(--electric-blue); }
-
-        /* Nav Links */
-        .nav-link { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; color: rgba(255,255,255,0.4); transition: 0.3s; white-space: nowrap; }
-        .nav-link:hover, .nav-link.active { color: var(--electric-blue); text-shadow: 0 0 10px rgba(59, 130, 246, 0.5); }
-
-        /* Global Floating Portrait Style */
-        .portrait-frame { position: relative; width: 100%; max-width: 410px; border-radius: 40px; padding: 10px; background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent); border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 50px 100px rgba(0,0,0,0.5); animation: float 6s ease-in-out infinite; }
-        .portrait-frame img { width: 100%; border-radius: 32px; filter: contrast(1.05) brightness(1.1); }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-        .gradient-text { background: linear-gradient(to right, #fff, var(--electric-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-
-/* NEWLY ADDED CODE 22ND MAY 2024 */
-/* MARQUEE ENGINE STYLES */
-
-.marquee-container {
-            overflow: hidden;
-            display: flex;
-            user-select: none;
-            gap: 2rem;
-            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 25%, var(--deep-navy) 0%, var(--matte-black) 100%);
         }
-
-        .marquee-content {
-            flex-shrink: 0;
-            display: flex;
-            justify-content: space-around;
-            min-width: 100%;
-            gap: 2rem;
-            animation: scroll-marquee 40s linear infinite;
-        }
-
-        .marquee-container:hover .marquee-content {
-            animation-play-state: paused;
-        }
-
-        @keyframes scroll-marquee {
-            from { transform: translateX(0); }
-            to { transform: translateX(calc(-100% - 2rem)); }
-        }
-
-        .marquee-card {
-            width: 380px;
-            flex-shrink: 0;
-            border-radius: 32px;
-            padding: 2.5rem;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .marquee-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, var(--electric-blue), transparent);
-            opacity: 0;
-            transition: 0.5s;
+        .ambient-light {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
             z-index: 0;
         }
 
-        .marquee-card:hover {
-            transform: translateY(-15px) scale(1.02);
-            border-color: var(--electric-blue);
-            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5), 0 18px 36px -18px rgba(59, 130, 246, 0.3);
+        /* Glassmorphism */
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease, background 0.35s ease;
+        }
+        .glass-card:hover {
+            background: rgba(59, 130, 246, 0.04);
+            border-color: rgba(59, 130, 246, 0.45);
         }
 
-        .marquee-card:hover::before {
-            opacity: 0.05;
+        /* Nav Links Base */
+        .nav-link {
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.5);
+            transition: 0.25s;
+            white-space: nowrap;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--electric-blue);
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
         }
 
-        .marquee-card > * {
+        .gradient-text {
+            background: linear-gradient(to right, #ffffff, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Live Hiring Board Specific Components */
+        .hiring-banner {
             position: relative;
-            z-index: 1;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(10, 20, 42, 0.88) 0%, rgba(7, 11, 20, 0.94) 55%, rgba(10, 102, 194, 0.16) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.28);
+            box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+        }
+        .hiring-banner::before {
+            content: "";
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.22), transparent 68%);
+            pointer-events: none;
         }
 
-        /* Fast Marquee for Skills */
-        .marquee-fast .marquee-content { animation-duration: 25s; }
-        /* Reverse Marquee */
-        .marquee-reverse .marquee-content { animation-direction: reverse; }
-
-/* NEWLY ADDED CODE ENDED HERE */
-
-        /* Experience Timeline Elements */
-        .timeline-container { position: relative; max-width: 1200px; margin: 0 auto; }
-        .timeline-line-v { position: absolute; left: 50%; transform: translateX(-50%); width: 2px; height: 100%; background: linear-gradient(to bottom, transparent, var(--electric-blue), transparent); opacity: 0.3; }
-        .exp-section { position: relative; margin-bottom: 100px; width: 100%; display: flex; justify-content: space-between; align-items: flex-start; }
-        .exp-dot { position: absolute; left: 50%; transform: translateX(-50%); width: 24px; height: 24px; background: var(--matte-black); border: 4px solid var(--electric-blue); border-radius: 50%; z-index: 10; box-shadow: 0 0 20px var(--electric-blue); }
-        .exp-content { width: 45%; }
-        .exp-right { margin-left: auto; }
-        .exp-left { margin-right: auto; text-align: right; }
-        .metric-badge { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.2); padding: 5px 12px; border-radius: 8px; font-size: 10px; font-weight: 700; color: var(--electric-blue); text-transform: uppercase; }
-
-
-/* --- NEW CINEMATIC SYSTEM --- */
-        /* NEWLY ADDED CODE 11th June 2026 */
-        .experience-section-container { margin-bottom: 0 !important; padding-bottom: 80px; }
-        
-        .premium-glow-card { position: relative; overflow: hidden; transition: border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease; border: 1px solid rgba(255,255,255,0.06); }
-        .premium-glow-card:hover { border-color: var(--electric-blue); box-shadow: 0 0 30px rgba(59, 130, 246, 0.15); background: rgba(59, 130, 246, 0.02); }
-
-        .light-sweep { position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.05), transparent); transition: 0.8s; pointer-events: none; }
-        .premium-glow-card:hover .light-sweep { left: 100%; }
-
-        .career-journey-card { opacity: 0; }
-
-        .glass-panel-luxury { background: rgba(255, 255, 255, 0.015); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(40px); }
-
-        .proximity-glow { transition: filter 0.3s ease; }
-
-        /* Fix spacing gaps between sections */
-        #experience .py-40, #experience .mb-40 { padding-top: 5rem; padding-bottom: 5rem; margin-bottom: 2rem; }
-        
-        /* Entrance animation helpers */
-        .reveal-left { transform: translateX(-50px); }
-        .reveal-right { transform: translateX(50px); }
-        .reveal-bottom { transform: translateY(50px); }
-        
-        .museum-counter { font-variant-numeric: tabular-nums; }
-/* NEWLY ADDED CODE ENDED HERE 11th June 2026 */
-
-
-        /* Skills Page Specific Styles */
-        .skill-progress-bg { background: rgba(255,255,255,0.05); height: 4px; width: 100%; border-radius: 10px; overflow: hidden; margin-top: 10px; }
-        .skill-progress-fill { background: linear-gradient(90deg, var(--electric-blue), #a855f7); height: 100%; width: 0%; transition: 1.5s cubic-bezier(0.19, 1, 0.22, 1); }
-        .domain-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); transition: all 0.4s ease; cursor: pointer; }
-        .domain-card:hover { transform: translateY(-10px); background: rgba(59, 130, 246, 0.1); border-color: var(--electric-blue); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-        .skill-circle { transition: 0.5s; stroke-dasharray: 283; stroke-dashoffset: 283; }
-        
-        .floating-ui-item { position: absolute; background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 12px; animation: floatUI 8s infinite ease-in-out; pointer-events: none; }
-        @keyframes floatUI { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(15px, -20px); } }
-        
-        .animated-skill-border { position: relative; overflow: hidden; }
-        .animated-skill-border::before { content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: conic-gradient(transparent, transparent, transparent, var(--electric-blue)); animation: rotateBorder 4s linear infinite; opacity: 0; transition: 0.3s; }
-        .animated-skill-border:hover::before { opacity: 1; }
-        .animated-skill-border-inner { position: relative; z-index: 1; background: #05070a; margin: 1px; border-radius: inherit; height: calc(100% - 2px); width: calc(100% - 2px); }
-        @keyframes rotateBorder { 100% { transform: rotate(360deg); } }
-
-        @media (max-width: 1024px) {
-            .timeline-line-v { left: 20px; transform: none; }
-            .exp-dot { left: 20px; transform: none; }
-            .exp-content { width: 100%; padding-left: 60px !important; text-align: left !important; }
+        .live-hiring-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.38);
+            color: #4ade80;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
         }
-        
-/* Clients Page Custom Enhancements */
-        .client-reveal-card { transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.5s ease; border: 1px solid rgba(255,255,255,0.05); }
-        .client-reveal-card:hover { transform: scale(1.05) translateY(-10px); box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5), 0 18px 36px -18px rgba(59, 130, 246, 0.3); border-color: var(--electric-blue); }
-        .client-logo-container { width: 64px; height: 64px; background: rgba(59, 130, 246, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; border: 1px solid rgba(59, 130, 246, 0.2); transition: 0.3s; }
-        .client-reveal-card:hover .client-logo-container { background: var(--electric-blue); color: white; transform: rotate(10deg); }
-        
-        .domain-grid-card { position: relative; overflow: hidden; height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; }
-        .domain-grid-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(45deg, transparent, rgba(59, 130, 246, 0.05), transparent); transform: translateX(-100%); transition: 0.5s; }
-        .domain-grid-card:hover::after { transform: translateX(100%); }
-
-/* Recruitment Services Specific Enhanced Styles */
-        .service-icon-box { width: 60px; height: 60px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: var(--electric-blue); font-size: 1.5rem; margin-bottom: 1.5rem; transition: 0.5s; }
-        .service-reveal-card:hover .service-icon-box { background: var(--electric-blue); color: white; transform: scale(1.1) rotate(15deg); }
-        .workflow-line { position: absolute; top: 50%; left: 0; right: 0; height: 2px; background: linear-gradient(to right, transparent, var(--electric-blue), transparent); opacity: 0.2; z-index: 0; }
-        .glow-pulse { animation: pulseGlow 2s infinite alternate; }
-        @keyframes pulseGlow { from { box-shadow: 0 0 10px rgba(59, 130, 246, 0.2); } to { box-shadow: 0 0 25px rgba(59, 130, 246, 0.5); } }
-        
-        .stat-card { position: relative; overflow: hidden; background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)); }
-        .stat-card::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(59,130,246,0.1), transparent); transition: 0.5s; }
-        .stat-card:hover::after { left: 100%; }
-
-
-/* Academic Specific */
-        .edu-card { transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1); border: 1px solid rgba(255,255,255,0.05); }
-        .edu-card:hover { transform: translateY(-10px) scale(1.02); border-color: var(--electric-blue); background: rgba(59,130,246,0.05); }
-        .connector-line { width: 2px; height: 100%; background: linear-gradient(to bottom, var(--electric-blue), transparent); position: absolute; left: 50%; transform: translateX(-50%); z-index: 0; opacity: 0.3; }
-
- @media (max-width: 1024px) {
-            .timeline-line-v { left: 20px; transform: none; }
-            .exp-dot { left: 20px; transform: none; }
-            .exp-content { width: 100%; padding-left: 60px !important; text-align: left !important; }
-            }
-
-/* Animated Category Grid */
-        .category-card { transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .category-card:hover { transform: translateY(-10px); border-color: var(--electric-blue); background: rgba(59, 130, 246, 0.08); }
-
-        .glow-pulse { animation: pulseGlow 2s infinite alternate; }
-        @keyframes pulseGlow { from { box-shadow: 0 0 10px rgba(59, 130, 246, 0.1); } to { box-shadow: 0 0 25px rgba(59, 130, 246, 0.3); } }       
-
- /* News Ticker */
-        .ticker-container { overflow: hidden; white-space: nowrap; }
-        .ticker-text { display: inline-block; animation: ticker 40s linear infinite; }
-        @keyframes ticker { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
-
- /* Contact Page Custom Components */
-        .contact-input { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); padding: 1.25rem; border-radius: 1.5rem; width: 100%; outline: none; transition: 0.4s; }
-        .contact-input:focus { border-color: var(--electric-blue); background: rgba(59, 130, 246, 0.05); box-shadow: 0 0 20px rgba(59, 130, 246, 0.1); }
-        .contact-label { position: absolute; left: 1.25rem; top: 1.25rem; pointer-events: none; transition: 0.3s; color: rgba(255,255,255,0.3); font-size: 0.85rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.1em; }
-        .contact-input:focus ~ .contact-label, .contact-input:not(:placeholder-shown) ~ .contact-label { transform: translateY(-2.2rem) scale(0.8); color: var(--electric-blue); }
-
-/* testimonial */
-		.testimonial-card { transition: 0.4s ease; }
-        .testimonial-card:hover { transform: translateY(-10px); border-color: var(--electric-blue); background: rgba(59, 130, 246, 0.05); }
-
-/* NEWLY ADDED CODE 13th June 2026 */
-        .luxury-beam { position: absolute; width: 2px; height: 100%; background: linear-gradient(to bottom, transparent, var(--electric-blue), transparent); opacity: 0; pointer-events: none; }
-        .contact-card-premium { transition: 0.5s cubic-bezier(0.19, 1, 0.22, 1); }
-        .contact-card-premium:hover { box-shadow: 0 0 40px rgba(59, 130, 246, 0.15); }
-        .social-link-magnetic { transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: inline-flex; position: relative; }
-        .social-tooltip { position: absolute; bottom: -35px; left: 50%; transform: translateX(-50%) translateY(10px); background: var(--electric-blue); color: white; padding: 4px 12px; border-radius: 6px; font-size: 10px; opacity: 0; transition: 0.3s; pointer-events: none; white-space: nowrap; }
-        .social-link-magnetic:hover .social-tooltip { opacity: 1; transform: translateX(-50%) translateY(0); }
-        .char-counter { font-size: 9px; color: rgba(255,255,255,0.2); position: absolute; right: 20px; bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
-/* NEWLY ADDED CODE ENDED HERE 13th June 2026 */
-
-
-/* NEWLY ADDED CODE 14th June 2026 */
-        .web-project-card { position: relative; border-radius: 2rem; overflow: hidden; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.5s ease; }
-        .web-project-card:hover { border-color: var(--electric-blue); box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.7), 0 18px 36px -18px rgba(59, 130, 246, 0.4); }
-        .web-project-image-container { position: relative; height: 260px; overflow: hidden; }
-        .web-project-image-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1); }
-        .web-project-card:hover .web-project-image-container img { transform: scale(1.05); }
-        .light-sweep-effect { position: relative; overflow: hidden; }
-        .light-sweep-effect::after { content: ''; position: absolute; top: -50%; left: -150%; width: 50%; height: 200%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent); transform: rotate(30deg); transition: 0.8s; }
-        .web-project-card:hover .light-sweep-effect::after { left: 150%; }
-        .tech-expertise-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 2rem; border-radius: 1.5rem; text-align: center; transition: 0.4s; }
-        .tech-expertise-card:hover { background: rgba(59, 130, 246, 0.08); border-color: var(--electric-blue); transform: translateY(-5px); }
-
-/* GAMIFIED WEB PORTFOLIO STYLES */
-        .mission-stat-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-top: 6px; }
-        .mission-stat-fill { height: 100%; width: 0%; transition: 1.5s cubic-bezier(0.19, 1, 0.22, 1); }
-        .mission-tag { font-size: 9px; font-weight: 800; padding: 4px 10px; border-radius: 6px; background: rgba(59, 130, 246, 0.1); color: var(--electric-blue); border: 1px solid rgba(59, 130, 246, 0.3); }
-        .quest-connector { position: absolute; left: 50%; transform: translateX(-50%); width: 2px; height: 100%; background: linear-gradient(to bottom, var(--electric-blue), transparent); opacity: 0.2; z-index: 0; }
-        .mission-level-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--matte-black); border: 1px solid var(--electric-blue); padding: 4px 12px; border-radius: 20px; font-size: 10px; font-weight: 900; color: var(--electric-blue); z-index: 20; box-shadow: 0 0 15px rgba(59, 130, 246, 0.5); }
-        .xp-header-bar { position: sticky; top: 110px; z-index: 500; background: rgba(5,7,10,0.8); backdrop-filter: blur(10px); padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .progress-indicator-node { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.1); transition: 0.5s; }
-        .progress-indicator-node.active { background: var(--electric-blue); box-shadow: 0 0 10px var(--electric-blue); transform: scale(1.3); }
-/* END GAMIFIED WEB PORTFOLIO STYLES */
-
-
-/* ==========================================================
-   UPDATES PAGE | MOBILE & TABLET RESPONSIVE OPTIMIZATION
-   Safe Version - Desktop Layout Unaffected
-========================================================== */
-
-/* Global Overflow Protection */
-html,
-body {
-    max-width: 100vw;
-    overflow-x: hidden;
-    position: relative;
-    touch-action: manipulation;
-    -webkit-overflow-scrolling: touch;
-}
-
-/* Images */
-img{
-    max-width:100%;
-    height:auto;
-    display:block;
-}
-
-/* Touch Highlight */
-button,
-a{
-    -webkit-tap-highlight-color:transparent;
-}
-
-/* Safari Glass */
-.glass{
-    -webkit-backdrop-filter:blur(20px);
-}
-
-/* Disable Hover on Touch */
-@media (hover:none){
-
-    .glass:hover,
-    .category-card:hover,
-    .stat-card:hover,
-    .client-reveal-card:hover{
-        transform:none !important;
-        box-shadow:none !important;
-    }
-
-    .group:hover img{
-        transform:none !important;
-    }
-
-    .group:hover .grayscale{
-        filter:none !important;
-    }
-
-}
-
-/* ==========================================================
-   TABLET
-========================================================== */
-
-@media (max-width:1024px){
-
-    /* Page */
-    #blog{
-        padding-top:120px !important;
-        overflow:hidden;
-    }
-
-    #blog *{
-        max-width:100%;
-    }
-
-    .page{
-        padding-top:120px !important;
-    }
-
-    #blog{
-        padding-left:1.25rem !important;
-        padding-right:1.25rem !important;
-    }
-
-    .py-32,
-    .py-40{
-        padding-top:4rem !important;
-        padding-bottom:4rem !important;
-    }
-
-    /* Hero */
-
-    .blog-hero-title{
-        font-size:clamp(3rem,10vw,5rem)!important;
-        line-height:1!important;
-    }
-
-    .reveal-blog-sub{
-        font-size:1.1rem!important;
-        line-height:1.7!important;
-    }
-
-    .blog-quote{
-        font-size:2.5rem!important;
-        line-height:1.3!important;
-    }
-
-    /* Hero Buttons */
-
-    #blog .flex.flex-wrap.justify-center.gap-6{
-        gap:1rem!important;
-    }
-
-    #blog .flex.flex-wrap.justify-center.gap-6 button{
-        width:100%;
-        max-width:340px;
-    }
-
-    /* Featured Articles */
-
-    #blog .grid.lg\:grid-cols-2{
-        grid-template-columns:1fr!important;
-        gap:2rem!important;
-    }
-
-    .h-\[300px\]{
-        height:220px!important;
-    }
-
-    /* Latest Insights */
-
-    #blog .md\:grid-cols-2.lg\:grid-cols-3{
-        grid-template-columns:1fr!important;
-    }
-
-    /* Dashboard */
-
-    #blog .lg\:grid-cols-2{
-        grid-template-columns:1fr!important;
-        gap:3rem!important;
-    }
-
-    .stat-card{
-        padding:1.75rem!important;
-        border-radius:2rem!important;
-    }
-
-    /* Categories */
-
-    #blog .grid.grid-cols-2.md\:grid-cols-4.lg\:grid-cols-6{
-        grid-template-columns:repeat(3,1fr)!important;
-        gap:1rem!important;
-    }
-
-    .category-card{
-        padding:1.5rem!important;
-        border-radius:2rem!important;
-    }
-
-    /* CTA */
-
-    #blog .lg\:grid-cols-5{
-        grid-template-columns:repeat(2,1fr)!important;
-        gap:1rem!important;
-    }
-
-    #blog .lg\:grid-cols-5 a:last-child{
-        grid-column:span 2;
-    }
-
-    /* Navigation */
-
-    nav .px-8{
-        padding-left:1rem!important;
-        padding-right:1rem!important;
-    }
-
-    nav img{
-        height:40px!important;
-    }
-
-}
-
-/* ==========================================================
-   MOBILE
-========================================================== */
-
-@media (max-width:768px){
-
-    #cursor-light{
-        display:none!important;
-    }
-
-    .blog-hero-title{
-        font-size:2.8rem!important;
-    }
-
-    .blog-quote{
-        font-size:2rem!important;
-        line-height:1.4!important;
-        padding:0 10px;
-    }
-
-    .blog-hero-badge{
-        letter-spacing:.2em!important;
-    }
-
-    #blog .glass.p-8,
-    #blog .glass.p-10,
-    #blog .glass.p-16{
-        padding:2rem 1.5rem!important;
-        border-radius:2rem!important;
-    }
-
-    .ticker-container{
-        padding:.8rem 1rem!important;
-    }
-
-    .ticker-text{
-        font-size:9px!important;
-    }
-
-}
-
-/* ==========================================================
-   SMALL MOBILE
-========================================================== */
-
-@media (max-width:480px){
-
-    .blog-hero-title{
-        font-size:2.4rem!important;
-    }
-
-    .blog-quote{
-        font-size:1.6rem!important;
-    }
-
-    #blog .grid.grid-cols-2.md\:grid-cols-4.lg\:grid-cols-6{
-        grid-template-columns:repeat(2,1fr)!important;
-    }
-
-    .category-card{
-        padding:1.25rem!important;
-        border-radius:1.5rem!important;
-    }
-
-    .category-card i{
-        font-size:1.5rem!important;
-        margin-bottom:.75rem!important;
-    }
-
-    footer p{
-        letter-spacing:.2em!important;
-        font-size:8px!important;
-    }
-
-}
-/* =============================================================== */
-/* NEW CODE ADDED - 11 JULY 2024 : JOEL AI OPERATING SYSTEM START */
-/* =============================================================== */
-#joel-ai-os { position: fixed; inset: 0; z-index: 9999; display: none; opacity: 0; background: rgba(2, 4, 8, 0.85); backdrop-filter: blur(40px) saturate(180%); align-items: center; justify-content: center; font-family: 'Inter', sans-serif; }
-.os-container { width: 95%; max-width: 900px; height: 85vh; background: rgba(10, 15, 25, 0.7); border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 32px; box-shadow: 0 0 100px rgba(0, 0, 0, 0.8); display: flex; flex-direction: column; overflow: hidden; position: relative; }
-.os-header { padding: 24px 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.02); }
-.status-pulse-ring { width: 10px; height: 10px; background: #3b82f6; border-radius: 50%; position: relative; }
-.status-pulse-ring::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #3b82f6; animation: os-pulse 2s infinite; }
-@keyframes os-pulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.5); opacity: 0; } }
-.os-search-area { padding: 40px 60px 20px; }
-.os-input-wrapper { position: relative; display: flex; align-items: center; border-bottom: 2px solid rgba(59, 130, 246, 0.2); padding-bottom: 15px; transition: 0.4s; }
-#os-main-input { width: 100%; background: transparent; border: none; outline: none; font-family: 'Outfit', sans-serif; font-size: 1.8rem; color: #fff; padding-left: 15px; }
-.os-content-scroll { flex: 1; overflow-y: auto; padding: 20px 60px 40px; }
-.ai-response-block { margin-top: 20px; display: none; }
-.thinking-loader { display: flex; gap: 5px; margin-bottom: 15px; }
-.thinking-dot { width: 6px; height: 6px; background: #3b82f6; border-radius: 50%; animation: thinking 1.4s infinite; }
-@keyframes thinking { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-5px); } }
-.response-text { font-size: 1.1rem; line-height: 1.7; color: rgba(255,255,255,0.9); margin-bottom: 25px; }
-.os-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; margin-top: 30px; }
-.os-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 20px; border-radius: 20px; cursor: pointer; transition: 0.3s; }
-.os-card:hover { background: rgba(59, 130, 246, 0.1); border-color: #3b82f6; transform: translateY(-5px); }
-.os-card i { font-size: 1.2rem; margin-bottom: 12px; display: block; color: #3b82f6; }
-.suggestion-pill { display: inline-block; padding: 8px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; font-size: 0.75rem; color: rgba(255,255,255,0.6); margin: 0 8px 8px 0; cursor: pointer; }
-.os-footer { padding: 15px 40px; background: rgba(0,0,0,0.2); display: flex; justify-content: space-between; align-items: center; font-size: 0.65rem; color: rgba(255,255,255,0.3); font-weight: 700; }
-/* =============================================================== */
-/* NEW CODE ADDED - 11 JULY 2024 : JOEL AI OPERATING SYSTEM END */
-/* =============================================================== */
-
-
-</style>
-
-
-<meta name="description"
-content="Joel Ruthvik - Talent Acquisition Manager, IT Staffing Specialist, Recruitment Operations, Technical Recruitment and Web Designer.">
-
-
-<meta property="og:title"
-content="Joel Ruthvik | Talent Acquisition Manager & Web Designer">
-
-<meta property="og:description"
-content="IT Staffing Specialist, Technical Recruitment and Web Designer">
-
-<meta property="og:url"
-content="https://joelruthvik.com/">
-
-
-<meta name="keywords"
-content="Joel Ruthvik, Talent Acquisition Manager, IT Staffing, Technical Recruitment, Recruitment Operations, Web Designer">
-
-
-<link rel="canonical" href="https://joelruthvik.com/updates.html">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
-<link rel="apple-touch-icon" sizes="192x192" href="/favicon.png">
-<link rel="stylesheet" href="site-core.css">
+        .live-hiring-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.95);
+            animation: hiringPulse 1.8s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        @keyframes hiringPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.8); }
+        }
+
+        /* Filter & Search Controls */
+        .hiring-search-box {
+            background: rgba(5, 9, 18, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .hiring-search-box:focus-within {
+            border-color: rgba(59, 130, 246, 0.75);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+        }
+
+        .filter-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px;
+            border-radius: 9999px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(226, 232, 240, 0.74);
+            cursor: pointer;
+            transition: all 0.22s ease;
+            white-space: nowrap;
+        }
+        .filter-pill:hover {
+            border-color: rgba(59, 130, 246, 0.55);
+            color: #ffffff;
+            background: rgba(59, 130, 246, 0.12);
+        }
+        .filter-pill.is-active {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            border-color: rgba(147, 197, 253, 0.75);
+            color: #ffffff;
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.38);
+        }
+
+        .engagement-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(203, 213, 225, 0.78);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .engagement-pill:hover {
+            border-color: rgba(96, 165, 250, 0.5);
+            color: #93c5fd;
+        }
+        .engagement-pill.is-active {
+            background: rgba(59, 130, 246, 0.18);
+            border-color: rgba(96, 165, 250, 0.7);
+            color: #93c5fd;
+        }
+
+        /* Executive LinkedIn Feed Card */
+        .li-post-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-radius: 26px;
+            background: linear-gradient(180deg, rgba(13, 20, 36, 0.82) 0%, rgba(7, 11, 20, 0.92) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.72);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        .li-post-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.7), rgba(10, 102, 194, 0.85), transparent);
+            opacity: 0.45;
+            transition: opacity 0.3s ease;
+        }
+        .li-post-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 30px 70px -18px rgba(0, 0, 0, 0.85), 0 0 30px rgba(59, 130, 246, 0.14);
+        }
+        .li-post-card:hover::before {
+            opacity: 1;
+        }
+
+        .tech-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.22);
+            color: #bfdbfe;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .li-action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 40px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.22s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .li-action-primary {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: #ffffff;
+            border: 1px solid rgba(147, 197, 253, 0.4);
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.3);
+        }
+        .li-action-primary:hover {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px rgba(37, 99, 235, 0.45);
+        }
+        .li-action-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(226, 232, 240, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .li-action-secondary:hover {
+            background: rgba(59, 130, 246, 0.14);
+            border-color: rgba(59, 130, 246, 0.5);
+            color: #93c5fd;
+        }
+        .li-action-copied {
+            background: rgba(34, 197, 94, 0.15) !important;
+            border-color: rgba(34, 197, 94, 0.55) !important;
+            color: #4ade80 !important;
+        }
+
+        /* Modal Inputs */
+        .os-field {
+            width: 100%;
+            background: rgba(5, 9, 18, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 11px 14px;
+            color: #ffffff;
+            font-size: 0.875rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .os-field:focus {
+            border-color: rgba(59, 130, 246, 0.8);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+        .os-field option {
+            background: #0a101f;
+            color: #ffffff;
+        }
+
+        /* =============================================================== */
+        /* JOEL AI OPERATING SYSTEM STYLES                                 */
+        /* =============================================================== */
+        #joel-ai-os { position: fixed; inset: 0; z-index: 9999; display: none; opacity: 0; background: rgba(2, 4, 8, 0.85); backdrop-filter: blur(40px) saturate(180%); align-items: center; justify-content: center; font-family: 'Inter', sans-serif; }
+        .os-container { width: 95%; max-width: 900px; height: 85vh; background: rgba(10, 15, 25, 0.7); border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 32px; box-shadow: 0 0 100px rgba(0, 0, 0, 0.8); display: flex; flex-direction: column; overflow: hidden; position: relative; }
+        .os-header { padding: 24px 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.02); }
+        .status-pulse-ring { width: 10px; height: 10px; background: #3b82f6; border-radius: 50%; position: relative; }
+        .status-pulse-ring::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #3b82f6; animation: os-pulse 2s infinite; }
+        @keyframes os-pulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.5); opacity: 0; } }
+        .os-search-area { padding: 40px 60px 20px; }
+        .os-input-wrapper { position: relative; display: flex; align-items: center; border-bottom: 2px solid rgba(59, 130, 246, 0.2); padding-bottom: 15px; transition: 0.4s; }
+        #os-main-input { width: 100%; background: transparent; border: none; outline: none; font-family: 'Outfit', sans-serif; font-size: 1.8rem; color: #fff; padding-left: 15px; }
+        .os-content-scroll { flex: 1; overflow-y: auto; padding: 20px 60px 40px; }
+        .ai-response-block { margin-top: 20px; display: none; }
+        .thinking-loader { display: flex; gap: 5px; margin-bottom: 15px; }
+        .thinking-dot { width: 6px; height: 6px; background: #3b82f6; border-radius: 50%; animation: thinking 1.4s infinite; }
+        @keyframes thinking { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-5px); } }
+        .response-text { font-size: 1.1rem; line-height: 1.7; color: rgba(255,255,255,0.9); margin-bottom: 25px; }
+        .os-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; margin-top: 30px; }
+        .os-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 20px; border-radius: 20px; cursor: pointer; transition: 0.3s; }
+        .os-card:hover { background: rgba(59, 130, 246, 0.1); border-color: #3b82f6; transform: translateY(-5px); }
+        .os-card i { font-size: 1.2rem; margin-bottom: 12px; display: block; color: #3b82f6; }
+        .suggestion-pill { display: inline-block; padding: 8px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; font-size: 0.75rem; color: rgba(255,255,255,0.6); margin: 0 8px 8px 0; cursor: pointer; }
+        .os-footer { padding: 15px 40px; background: rgba(0,0,0,0.2); display: flex; justify-content: space-between; align-items: center; font-size: 0.65rem; color: rgba(255,255,255,0.3); font-weight: 700; }
+
+        /* Mobile Tuning (360px - 768px) */
+        @media (max-width: 768px) {
+            #cursor-light { display: none !important; }
+            .li-post-card { border-radius: 20px; }
+            .li-card-actions { flex-direction: column; }
+            .li-card-actions > * { width: 100%; }
+            .filter-pill { padding: 8px 12px; font-size: 9.5px; }
+        }
+    </style>
+
+    <meta name="description" content="Live LinkedIn Hiring Feed & US IT Staffing Updates by Thummala Joel Ruthvik — active C2C & W2 enterprise IT roles across Data & AI, Cloud & DevOps, Architecture, and QA Engineering.">
+    <meta property="og:title" content="Live LinkedIn Hiring Feed | Joel Ruthvik — Talent Acquisition Specialist">
+    <meta property="og:description" content="Explore active US IT staffing openings (C2C / W2) and direct candidate/vendor submission channels with Joel Ruthvik.">
+    <meta property="og:url" content="https://joelruthvik.com/updates.html">
+    <meta name="keywords" content="Joel Ruthvik, US IT Staffing, C2C, W2, Live Hiring Feed, LinkedIn Recruitment, Technical Recruiter, Talent Acquisition Specialist">
+    <link rel="canonical" href="https://joelruthvik.com/updates.html">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/favicon.png">
+    <link rel="stylesheet" href="site-core.css">
 </head>
 <body>
 
-	<div id="bg-canvas"></div>
+    <div id="bg-canvas"></div>
     <div id="cursor-light" class="ambient-light"></div>
 
-<!-- =============================================================== -->
-<!-- NEW CODE ADDED - 11 JULY 2024 : JOEL AI OPERATING SYSTEM START -->
-<!-- =============================================================== -->
-<div id="joel-ai-os">
-    <div class="os-container" id="os-modal">
-        <div class="os-header">
-            <div class="os-status-tag">
-                <div class="status-pulse-ring"></div>
-                <div>
-                    <h3 class="text-[10px] font-black tracking-[0.2em] text-white uppercase">Joel Intelligence System</h3>
-                    <p class="text-[8px] font-bold text-blue-500 uppercase">OS V3.0.1 // Active Node: Updates</p>
+    <!-- =============================================================== -->
+    <!-- JOEL AI OPERATING SYSTEM MODAL                                  -->
+    <!-- =============================================================== -->
+    <div id="joel-ai-os">
+        <div class="os-container" id="os-modal">
+            <div class="os-header">
+                <div class="os-status-tag">
+                    <div class="status-pulse-ring"></div>
+                    <div>
+                        <h3 class="text-[10px] font-black tracking-[0.2em] text-white uppercase">Joel Intelligence System</h3>
+                        <p class="text-[8px] font-bold text-blue-500 uppercase">OS V3.0.1 // Active Node: Updates (Live Hiring Feed)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeJoelOS()" aria-label="Close Joel Intelligence System" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-red-500/20 hover:text-red-500 transition-all"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="os-search-area">
+                <div class="os-input-wrapper">
+                    <i class="fa-solid fa-bolt text-blue-500 text-xl"></i>
+                    <input type="text" id="os-main-input" placeholder="Ask anything about Joel..." autocomplete="off">
+                </div>
+                <div id="os-suggestions" class="mt-4 opacity-60"></div>
+            </div>
+            <div class="os-content-scroll no-scrollbar">
+                <div id="os-response-block" class="ai-response-block">
+                    <div class="thinking-loader" id="os-loader"><div class="thinking-dot"></div><div class="thinking-dot"></div><div class="thinking-dot"></div></div>
+                    <div id="os-text-target" class="response-text"></div>
+                    <div id="os-action-links" class="flex flex-wrap gap-3"></div>
+                </div>
+                <div id="os-init-view">
+                    <p class="text-[9px] font-black text-gray-500 uppercase tracking-[0.2em] mb-6">System Directory</p>
+                    <div class="os-grid">
+                        <div class="os-card" onclick="handleOSCardSelect('index.html')"><i class="fa-solid fa-house"></i><h4>01. Home</h4></div>
+                        <div class="os-card" onclick="handleOSCardSelect('about.html')"><i class="fa-solid fa-user-tie"></i><h4>02. About Me</h4></div>
+                        <div class="os-card" onclick="handleOSCardSelect('experience.html')"><i class="fa-solid fa-briefcase"></i><h4>03. Experience</h4></div>
+                        <div class="os-card" onclick="handleOSCardSelect('skills.html')"><i class="fa-solid fa-microchip"></i><h4>04. Tech Stack</h4></div>
+                        <div class="os-card" onclick="handleOSCardSelect('clients.html')"><i class="fa-solid fa-globe"></i><h4>05. Clients</h4></div>
+                        <div class="os-card" onclick="handleOSCardSelect('services.html')"><i class="fa-solid fa-handshake"></i><h4>06. Services</h4></div>
+                        <div class="os-card" onclick="handleOSCardSelect('portfolio.html')"><i class="fa-solid fa-laptop-code"></i><h4>07. Web Portfolio</h4></div>
+                        <div class="os-card" onclick="handleOSCardSelect('certifications.html')"><i class="fa-solid fa-certificate"></i><h4>08. Certs</h4></div>
+                        <div class="os-card" onclick="handleOSCardSelect('education.html')"><i class="fa-solid fa-graduation-cap"></i><h4>09. Education</h4></div>
+                        <div class="os-card" onclick="handleOSCardSelect('achievements.html')"><i class="fa-solid fa-trophy"></i><h4>10. Achievements</h4></div>
+                        <div class="os-card" onclick="handleOSCardSelect('networking.html')"><i class="fa-solid fa-share-nodes"></i><h4>11. Networking</h4></div>
+                        <div class="os-card os-active" onclick="handleOSCardSelect('updates.html')"><i class="fa-solid fa-briefcase"></i><h4>12. Updates</h4></div>
+                        <div class="os-card" onclick="handleOSCardSelect('contact.html')"><i class="fa-solid fa-paper-plane"></i><h4>13. Contact</h4></div>
+                    </div>
                 </div>
             </div>
-            <button onclick="closeJoelOS()" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-red-500/20 hover:text-red-500 transition-all"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="os-search-area">
-            <div class="os-input-wrapper">
-                <i class="fa-solid fa-bolt text-blue-500 text-xl"></i>
-                <input type="text" id="os-main-input" placeholder="Ask anything about Joel..." autocomplete="off">
+            <div class="os-footer">
+                <div><i class="fa-solid fa-database mr-2"></i> 13 NODES INDEXED // CTRL + K</div>
+                <div class="flex gap-4"><span>ESC TO CLOSE</span><span class="text-blue-500/50">SECURE LINK ACTIVE</span></div>
             </div>
-            <div id="os-suggestions" class="mt-4 opacity-60"></div>
-        </div>
-        <div class="os-content-scroll no-scrollbar">
-            <div id="os-response-block" class="ai-response-block">
-                <div class="thinking-loader" id="os-loader"><div class="thinking-dot"></div><div class="thinking-dot"></div><div class="thinking-dot"></div></div>
-                <div id="os-text-target" class="response-text"></div>
-                <div id="os-action-links" class="flex flex-wrap gap-3"></div>
-            </div>
-            <div id="os-init-view">
-                <p class="text-[9px] font-black text-gray-500 uppercase tracking-[0.2em] mb-6">System Directory</p>
-                <div class="os-grid">
-                    <div class="os-card" onclick="handleOSCardSelect('index.html')"><i class="fa-solid fa-house"></i><h4>01. Home</h4></div>
-                    <div class="os-card" onclick="handleOSCardSelect('about.html')"><i class="fa-solid fa-user-tie"></i><h4>02. About Me</h4></div>
-                    <div class="os-card" onclick="handleOSCardSelect('experience.html')"><i class="fa-solid fa-briefcase"></i><h4>03. Experience</h4></div>
-                    <div class="os-card" onclick="handleOSCardSelect('skills.html')"><i class="fa-solid fa-microchip"></i><h4>04. Tech Stack</h4></div>
-                    <div class="os-card" onclick="handleOSCardSelect('clients.html')"><i class="fa-solid fa-globe"></i><h4>05. Clients</h4></div>
-                    <div class="os-card" onclick="handleOSCardSelect('services.html')"><i class="fa-solid fa-handshake"></i><h4>06. Services</h4></div>
-                    <div class="os-card" onclick="handleOSCardSelect('portfolio.html')"><i class="fa-solid fa-laptop-code"></i><h4>07. Web Portfolio</h4></div>
-                    <div class="os-card" onclick="handleOSCardSelect('certifications.html')"><i class="fa-solid fa-certificate"></i><h4>08. Certs</h4></div>
-                    <div class="os-card" onclick="handleOSCardSelect('education.html')"><i class="fa-solid fa-graduation-cap"></i><h4>09. Education</h4></div>
-                    <div class="os-card" onclick="handleOSCardSelect('achievements.html')"><i class="fa-solid fa-trophy"></i><h4>10. Achievements</h4></div>
-                    <div class="os-card" onclick="handleOSCardSelect('networking.html')"><i class="fa-solid fa-share-nodes"></i><h4>11. Networking</h4></div>
-                    <div class="os-card os-active" onclick="handleOSCardSelect('updates.html')"><i class="fa-solid fa-newspaper"></i><h4>12. Updates</h4></div>
-                    <div class="os-card" onclick="handleOSCardSelect('contact.html')"><i class="fa-solid fa-paper-plane"></i><h4>13. Contact</h4></div>
-                </div>
-            </div>
-        </div>
-        <div class="os-footer">
-            <div><i class="fa-solid fa-database mr-2"></i> 13 NODES INDEXED // CTRL + K</div>
-            <div class="flex gap-4"><span>ESC TO CLOSE</span><span class="text-blue-500/50">SECURE LINK ACTIVE</span></div>
         </div>
     </div>
-</div>
-<!-- =============================================================== -->
-<!-- NEW CODE ADDED - 11 JULY 2024 : JOEL AI OPERATING SYSTEM END -->
-<!-- =============================================================== -->    
+
     <!-- MAIN NAVIGATION -->
     <nav class="fixed top-0 w-full z-[1000] glass border-b border-white/5">
         <div class="px-8 py-4 flex justify-between items-center">
             <div class="flex items-center gap-4">
+                <img
+                    src="https://i.pinimg.com/736x/84/d5/d5/84d5d53aa436d932e6ed317d8bffd279.jpg"
+                    alt="Joel Ruthvik Logo"
+                    class="h-14 w-auto rounded-xl shadow-lg shadow-blue-600/30"
+                />
+                <div>
+                    <p class="text-[9px] font-bold tracking-[0.3em] text-blue-500 uppercase">
+                        Executive Intelligence
+                    </p>
+                    <h2 class="text-sm font-black uppercase tracking-tighter">
+                        THUMMALA Joel Ruthvik
+                    </h2>
+                </div>
+            </div>
 
-   
- 
-   <img 
-        src="https://i.pinimg.com/736x/84/d5/d5/84d5d53aa436d932e6ed317d8bffd279.jpg" 
-        alt="Joel Ruthvik Logo"
-        class="h-14 w-auto rounded-xl shadow-lg shadow-blue-600/30"
-    />
-
-    <div>
-        <p class="text-[9px] font-bold tracking-[0.3em] text-blue-500 uppercase">
-            Executive Intelligence
-        </p>
-
-        <h2 class="text-sm font-black uppercase tracking-tighter">
-            THUMMALA Joel Ruthvik
-        </h2>
-    </div>
-
-</div>
-
-                                 <button onclick="openJoelOS()" class="glass px-5 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest border-blue-500/30 text-blue-400 flex items-center gap-3">
-    <span class="flex h-2 w-2 relative">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-    </span>
-    AI Operating System <span class="opacity-40 ml-2 hidden md:inline">Ctrl + K</span>
-</button>
+            <button type="button" onclick="openJoelOS()" class="glass px-5 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest border-blue-500/30 text-blue-400 flex items-center gap-3">
+                <span class="flex h-2 w-2 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                </span>
+                AI Operating System <span class="opacity-40 ml-2 hidden md:inline">Ctrl + K</span>
+            </button>
         </div>
         <div class="overflow-x-auto border-t border-white/5 bg-black/20 no-scrollbar">
-<div class="flex px-8 py-3 space-x-10 min-w-max">
-<a href="index.html" class="nav-link">Home</a>
-<a href="about.html" class="nav-link">About Me</a>
-<a href="experience.html" class="nav-link">Experience</a>
-<a href="skills.html" class="nav-link">Skills</a>
-<a href="clients.html" class="nav-link">Clients & Domains</a>
-<a href="services.html" class="nav-link">Services</a>
-<a href="portfolio.html" class="nav-link">Web Portfolio</a>
-<a href="certifications.html" class="nav-link">Certifications</a>
-<a href="education.html" class="nav-link">Education</a>
-<a href="achievements.html" class="nav-link">Achievements</a>
-<a href="networking.html" class="nav-link">Networking</a>
-<a href="updates.html" class="nav-link active" aria-current="page">Updates</a>
-<a href="contact.html" class="nav-link">Contact</a>
-</div>
-</div>
+            <div class="flex px-8 py-3 space-x-10 min-w-max">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Me</a>
+                <a href="experience.html" class="nav-link">Experience</a>
+                <a href="skills.html" class="nav-link">Skills</a>
+                <a href="clients.html" class="nav-link">Clients & Domains</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="portfolio.html" class="nav-link">Web Portfolio</a>
+                <a href="certifications.html" class="nav-link">Certifications</a>
+                <a href="education.html" class="nav-link">Education</a>
+                <a href="achievements.html" class="nav-link">Achievements</a>
+                <a href="networking.html" class="nav-link">Networking</a>
+                <a href="updates.html" class="nav-link active" aria-current="page">Updates</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+        </div>
     </nav>
 
-  
-<!-- =========================================================
-         12. BLOG & LATEST UPDATES PAGE (RE-ENGINEERED)
+    <!-- =========================================================
+         12. LIVE LINKEDIN HIRING & RECRUITMENT BOARD
          ========================================================= -->
-	<section id="blog" class="page pt-[140px] pb-[100px] min-h-screen px-6 lg:px-20 overflow-hidden relative">
-        <!-- Cinematic Hero Section -->
-        <div class="max-w-7xl mx-auto py-32 text-center relative z-10">
-            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-blue-600/5 blur-[120px] pointer-events-none rounded-full"></div>
-            <div class="inline-block glass px-6 py-2 rounded-full text-[12px] font-black text-blue-500 uppercase tracking-[0.4em] mb-8 blog-hero-badge">Thought Leadership</div>
-            <h1 class="text-8xl lg:text-[10rem] font-black tracking-tighter mb-8 leading-none blog-hero-title">BLOG & LATEST <br><span class="gradient-text italic">UPDATES</span></h1>
-            <p class="text-2xl text-gray-400 max-w-4xl mx-auto leading-relaxed reveal-blog-sub font-light">
-                Sharing recruitment insights, hiring trends, professional experiences, technology updates, and industry knowledge from the evolving world of talent acquisition.
-            </p>
-            <div class="flex flex-wrap justify-center gap-6 mt-16">
-                <a href="#featured-articles" class="bg-blue-600 px-10 py-4 rounded-2xl font-bold uppercase text-[11px] tracking-widest shadow-2xl shadow-blue-600/40 hover:scale-105 transition-all inline-flex items-center justify-center">Read Latest Posts</a>
-                <a href="#latest-insights" class="glass px-10 py-4 rounded-2xl font-bold uppercase text-[11px] tracking-widest hover:bg-white/10 transition-all border border-white/10 inline-flex items-center justify-center">Hiring Insights</a>
-                <a href="#content-categories" class="glass px-10 py-4 rounded-2xl font-bold uppercase text-[11px] tracking-widest hover:bg-white/10 transition-all border border-white/10 inline-flex items-center justify-center">Recruitment Trends</a>
-                <a href="#featured-articles" class="glass px-10 py-4 rounded-2xl font-bold uppercase text-[11px] tracking-widest hover:bg-white/10 transition-all border border-white/10 inline-flex items-center justify-center">Explore Articles</a>
-            </div>
-        </div>
+    <section id="hiring-board" class="page pt-[136px] pb-[96px] min-h-screen px-4 sm:px-6 lg:px-14 relative z-10">
+        <div class="max-w-7xl mx-auto">
 
-        <!-- Featured Articles Section -->
-        <div id="featured-articles" class="max-w-7xl mx-auto py-40">
-            <div class="flex flex-col items-center mb-24">
-                <h2 class="text-5xl font-black uppercase italic mb-4">Featured <span class="text-blue-500 not-italic uppercase">Articles</span></h2>
-                <div class="w-24 h-1 bg-blue-600 rounded-full"></div>
-            </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <!-- Large Blog Card 1 -->
-                <div class="glass p-10 rounded-[4rem] group hover:border-blue-500 transition-all relative overflow-hidden">
-                    <div class="h-[300px] w-full bg-blue-600/10 rounded-[3rem] mb-8 relative overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1551288049-bbda3865c670?q=80&w=2070&auto=format&fit=crop" alt="Hiring Trends in IT Staffing" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-50 grayscale hover:grayscale-0">
-                    </div>
-                    <span class="metric-badge mb-4">Recruitment Trends</span>
-                    <h3 class="text-4xl font-black mb-4">Top Hiring Trends in IT Staffing 2026</h3>
-                    <p class="text-gray-500 leading-relaxed mb-10">An in-depth look at how remote hiring and technical vetting are redefining the US staffing landscape this year.</p>
-                    <div class="flex justify-between items-center">
-                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Oct 24, 2024</span>
-                        <button type="button" onclick="openArticleModal('trends2026')" class="text-blue-500 font-black uppercase text-[10px] tracking-widest group-hover:underline">Read More <i class="fa-solid fa-arrow-right-long ml-2"></i></button>
-                    </div>
+            <!-- OS Status Node Breadcrumb -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/25">
+                    <span class="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_10px_#3b82f6]"></span>
+                    <span class="text-[10px] font-black uppercase tracking-[0.2em] text-blue-300">OS V3.0.1 // Active Node: Updates (Live Hiring Feed)</span>
                 </div>
-                <!-- Large Blog Card 2 -->
-                <div class="glass p-10 rounded-[4rem] group hover:border-blue-500 transition-all relative overflow-hidden">
-                    <div class="h-[300px] w-full bg-blue-600/10 rounded-[3rem] mb-8 relative overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=2070&auto=format&fit=crop" alt="AI in Talent Acquisition" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-50 grayscale hover:grayscale-0">
-                    </div>
-                    <span class="metric-badge mb-4">AI in Recruitment</span>
-                    <h3 class="text-4xl font-black mb-4">How AI is Changing Talent Acquisition</h3>
-                    <p class="text-gray-500 leading-relaxed mb-10">From candidate matching to predictive analytics—AI is no longer just a tool, it's a recruiter's digital co-pilot.</p>
-                    <div class="flex justify-between items-center">
-                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Sep 12, 2024</span>
-                        <button type="button" onclick="openArticleModal('aiTa')" class="text-blue-500 font-black uppercase text-[10px] tracking-widest group-hover:underline">Read More <i class="fa-solid fa-arrow-right-long ml-2"></i></button>
-                    </div>
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="openPostUpdateModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-blue-500/15 border border-white/10 hover:border-blue-500/45 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-300 hover:text-blue-300 transition">
+                        <i class="fa-solid fa-plus text-blue-400"></i>
+                        <span>Post New Hiring Update</span>
+                    </button>
                 </div>
             </div>
-        </div>
 
-        <!-- Latest Recruitment Insights (Smaller cards) -->
-        <div id="latest-insights" class="max-w-7xl mx-auto py-20">
-             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Card Topic List -->
-                <div class="glass p-8 rounded-[3rem] border border-white/5 hover:border-blue-500/30 transition-all">
-                    <p class="text-blue-500 font-black text-[10px] uppercase mb-2">Technical Recruitment</p>
-                    <h4 class="text-xl font-bold mb-4">How Technical Recruitment is Evolving in 2026</h4>
-                    <p class="text-sm text-gray-500 mb-6">Navigating complex skillsets in the age of rapid technology iteration.</p>
-                    <button type="button" onclick="openArticleModal('techRecruit')" class="text-[10px] font-black uppercase text-blue-500 hover:text-white transition">Read Insight →</button>
-                </div>
-                <div class="glass p-8 rounded-[3rem] border border-white/5 hover:border-blue-500/30 transition-all">
-                    <p class="text-blue-500 font-black text-[10px] uppercase mb-2">Candidate Experience</p>
-                    <h4 class="text-xl font-bold mb-4">Building Strong Candidate Relationships</h4>
-                    <p class="text-sm text-gray-500 mb-6">Why human-centric communication is the ultimate competitive advantage.</p>
-                    <button type="button" onclick="openArticleModal('candidateExp')" class="text-[10px] font-black uppercase text-blue-500 hover:text-white transition">Read Insight →</button>
-                </div>
-                <div class="glass p-8 rounded-[3rem] border border-white/5 hover:border-blue-500/30 transition-all">
-                    <p class="text-blue-500 font-black text-[10px] uppercase mb-2">Operations</p>
-                    <h4 class="text-xl font-bold mb-4">Modern Recruitment Workflow Optimization</h4>
-                    <p class="text-sm text-gray-500 mb-6">Trimming the fat: streamlining submissions for enterprise clients.</p>
-                    <button type="button" onclick="openArticleModal('workflowOps')" class="text-[10px] font-black uppercase text-blue-500 hover:text-white transition">Read Insight →</button>
-                </div>
-            </div>
-        </div>
+            <!-- TOP LINKEDIN CREATOR & LIVE HIRING COMMAND BANNER -->
+            <div class="hiring-banner rounded-[30px] p-6 sm:p-8 lg:p-10 mb-8">
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+                    <!-- Left: Creator Identity & Headline -->
+                    <div class="max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <span class="live-hiring-pill">
+                                <span class="live-hiring-dot"></span>
+                                ACTIVELY HIRING • US IT STAFFING &amp; ENTERPRISE ROLES
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0a66c2]/20 border border-[#0a66c2]/45 text-[10px] font-extrabold uppercase tracking-[0.14em] text-sky-300">
+                                <i class="fa-brands fa-linkedin text-xs"></i>
+                                linkedin.com/in/joelruthvik
+                            </span>
+                        </div>
 
-        <!-- Content Categories Grid -->
-        <div id="content-categories" class="max-w-7xl mx-auto py-40">
-            <h2 class="text-center text-3xl font-black uppercase tracking-[0.5em] mb-24 text-blue-500">Content <span class="text-white">Categories</span></h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
-                <!-- 12 categories -->
-                <div class="category-card glass p-8 rounded-[2.5rem] text-center border border-white/5">
-                    <i class="fa-solid fa-users-rays text-3xl text-blue-500 mb-6"></i>
-                    <h5 class="text-[9px] font-black uppercase tracking-widest">Talent Acquisition</h5>
-                </div>
-                <div class="category-card glass p-8 rounded-[2.5rem] text-center border border-white/5">
-                    <i class="fa-solid fa-laptop-code text-3xl text-blue-500 mb-6"></i>
-                    <h5 class="text-[9px] font-black uppercase tracking-widest">Tech Recruitment</h5>
-                </div>
-                <div class="category-card glass p-8 rounded-[2.5rem] text-center border border-white/5">
-                    <i class="fa-solid fa-flag-usa text-3xl text-blue-500 mb-6"></i>
-                    <h5 class="text-[9px] font-black uppercase tracking-widest">IT Staffing</h5>
-                </div>
-                <div class="category-card glass p-8 rounded-[2.5rem] text-center border border-white/5">
-                    <i class="fa-solid fa-up-long text-3xl text-blue-500 mb-6"></i>
-                    <h5 class="text-[9px] font-black uppercase tracking-widest">Career Growth</h5>
-                </div>
-                <div class="category-card glass p-8 rounded-[2.5rem] text-center border border-white/5">
-                    <i class="fa-solid fa-gears text-3xl text-blue-500 mb-6"></i>
-                    <h5 class="text-[9px] font-black uppercase tracking-widest">Recruitment Ops</h5>
-                </div>
-                <div class="category-card glass p-8 rounded-[2.5rem] text-center border border-white/5">
-                    <i class="fa-solid fa-building-user text-3xl text-blue-500 mb-6"></i>
-                    <h5 class="text-[9px] font-black uppercase tracking-widest">Enterprise Hiring</h5>
-                </div>
-                <div class="category-card glass p-8 rounded-[2.5rem] text-center border border-white/5">
-                    <i class="fa-solid fa-user-check text-3xl text-blue-500 mb-6"></i>
-                    <h5 class="text-[9px] font-black uppercase tracking-widest">HR Coordination</h5>
-                </div>
-                <div class="category-card glass p-8 rounded-[2.5rem] text-center border border-white/5">
-                    <i class="fa-solid fa-chalkboard-user text-3xl text-blue-500 mb-6"></i>
-                    <h5 class="text-[9px] font-black uppercase tracking-widest">Leadership Dev</h5>
-                </div>
-                <div class="category-card glass p-8 rounded-[2.5rem] text-center border border-white/5">
-                    <i class="fa-solid fa-comment-dots text-3xl text-blue-500 mb-6"></i>
-                    <h5 class="text-[9px] font-black uppercase tracking-widest">Communication Skills</h5>
-                </div>
-                <div class="category-card glass p-8 rounded-[2.5rem] text-center border border-white/5">
-                    <i class="fa-solid fa-robot text-3xl text-blue-500 mb-6"></i>
-                    <h5 class="text-[9px] font-black uppercase tracking-widest">AI & Tech</h5>
-                </div>
-                <div class="category-card glass p-8 rounded-[2.5rem] text-center border border-white/5">
-                    <i class="fa-solid fa-id-badge text-3xl text-blue-500 mb-6"></i>
-                    <h5 class="text-[9px] font-black uppercase tracking-widest">Digital Branding</h5>
-                </div>
-                <div class="category-card glass p-8 rounded-[2.5rem] text-center border border-white/5">
-                    <i class="fa-solid fa-chart-line text-3xl text-blue-500 mb-6"></i>
-                    <h5 class="text-[9px] font-black uppercase tracking-widest">Industry Trends</h5>
-                </div>
-            </div>
-        </div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <img
+                                src="https://i.pinimg.com/736x/84/d5/d5/84d5d53aa436d932e6ed317d8bffd279.jpg"
+                                alt="Thummala Joel Ruthvik"
+                                class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-blue-400/40 shadow-lg shadow-blue-600/20 flex-shrink-0"
+                            />
+                            <div class="min-w-0">
+                                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.05] text-white">
+                                    Live <span class="gradient-text">LinkedIn Hiring</span> Feed
+                                </h1>
+                                <p class="text-xs sm:text-sm text-slate-300 mt-1.5 font-medium">
+                                    <strong class="text-white">Thummala Joel Ruthvik</strong> &bull; Talent Acquisition Specialist &bull; Direct US IT Requisitions (C2C &amp; W2)
+                                </p>
+                            </div>
+                        </div>
 
-        <!-- Live Updates & Announcements (Ticker & Board) -->
-        <div class="max-w-7xl mx-auto py-20">
-            <div class="glass p-1 rounded-full mb-10 relative overflow-hidden border border-blue-500/20">
-                <div class="ticker-container flex items-center bg-black/40 rounded-full px-6 py-4">
-                    <span class="bg-blue-600 px-4 py-1 rounded-full text-[9px] font-black uppercase mr-6">Live Updates</span>
-                    <p class="ticker-text text-[10px] font-bold uppercase tracking-widest text-gray-400">
-                        • NEW JOB OPENING: Senior Java Full Stack Developer (IBM) • LATEST BLOG: "How AI is changing the technical interview" • RECRUITMENT MILESTONE: Joel Ruthvik reaches 500+ global placements • HIRING ALERT: Banking Domain experts needed for Barclays projects •
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Recruitment Thought Leadership (Dashboard) -->
-        <div class="max-w-7xl mx-auto py-40 border-t border-white/5">
-            <div class="glass p-16 lg:p-24 rounded-[5rem] relative overflow-hidden">
-                <div class="absolute -top-20 -right-20 w-96 h-96 bg-blue-600/10 blur-[100px] rounded-full"></div>
-                <div class="grid lg:grid-cols-2 gap-20 items-center">
-                    <div>
-                        <h2 class="text-5xl lg:text-7xl font-black italic mb-10 leading-tight">Thought <br><span class="text-blue-500 not-italic uppercase">Leadership</span></h2>
-                        <p class="text-xl text-gray-400 leading-relaxed mb-12">
-                            Establishing a modern recruitment perspective through consistent real-world experience sharing, mentoring, and workforce transformation strategies.
+                        <p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl">
+                            Real-time enterprise staffing desk for consultants, bench sales recruiters, and prime vendor partners. Review priority openings, copy formatted job specs in one click, or submit vetted profiles directly via Email or WhatsApp.
                         </p>
-                        <div class="grid gap-4">
-                             <div class="glass p-6 rounded-3xl flex items-center gap-6 border border-white/5">
-                                <i class="fa-solid fa-pen-nib text-blue-500"></i>
-                                <p class="text-xs font-bold uppercase tracking-widest">Real-world experience sharing</p>
-                             </div>
-                             <div class="glass p-6 rounded-3xl flex items-center gap-6 border border-white/5">
-                                <i class="fa-solid fa-magnifying-glass-plus text-blue-500"></i>
-                                <p class="text-xs font-bold uppercase tracking-widest">Industry innovation & learning</p>
-                             </div>
+
+                        <!-- Enterprise Client Strip -->
+                        <div class="flex flex-wrap items-center gap-2 mt-5">
+                            <span class="text-[9px] font-black uppercase tracking-[0.18em] text-slate-500 mr-1">Account Delivery Focus:</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[10px] font-bold text-slate-300">Tata Elxsi</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[10px] font-bold text-slate-300">IBM</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[10px] font-bold text-slate-300">Capgemini</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[10px] font-bold text-slate-300">Barclays</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[10px] font-bold text-slate-300">Comcast</span>
                         </div>
                     </div>
-                    <div class="grid grid-cols-2 gap-6">
-                        <div class="stat-card glass p-10 rounded-[3rem] text-center border-b-4 border-blue-600">
-                             <h4 class="text-4xl font-black mb-2">7+</h4><p class="text-[10px] font-bold text-blue-500 uppercase">Years Expertise</p>
+
+                    <!-- Right: Active Requisitions Counter & Primary LinkedIn CTAs -->
+                    <div class="flex flex-col sm:flex-row lg:flex-col gap-3.5 lg:min-w-[270px] flex-shrink-0">
+                        <div class="grid grid-cols-2 gap-3 keep-2-col">
+                            <div class="rounded-2xl bg-black/45 border border-blue-500/25 p-4 text-center">
+                                <p id="totalReqsCount" class="text-3xl sm:text-4xl font-black text-white font-heading leading-none">6</p>
+                                <p class="text-[9px] font-extrabold uppercase tracking-[0.16em] text-blue-400 mt-1.5">Active Reqs</p>
+                            </div>
+                            <div class="rounded-2xl bg-black/45 border border-emerald-500/25 p-4 text-center">
+                                <p class="text-xl sm:text-2xl font-black text-emerald-400 font-heading leading-none mt-1">EST/CST</p>
+                                <p class="text-[9px] font-extrabold uppercase tracking-[0.16em] text-slate-400 mt-2">US Delivery</p>
+                            </div>
                         </div>
-                        <div class="stat-card glass p-10 rounded-[3rem] text-center">
-                             <h4 class="text-4xl font-black mb-2">12+</h4><p class="text-[10px] font-bold text-blue-500 uppercase">Core Domains</p>
-                        </div>
-                        <div class="stat-card glass p-10 rounded-[3rem] text-center">
-                             <h4 class="text-4xl font-black mb-2">F500</h4><p class="text-[10px] font-bold text-blue-500 uppercase">Enterprise Insights</p>
-                        </div>
-                        <div class="stat-card glass p-10 rounded-[3rem] text-center border-b-4 border-blue-600">
-                             <h4 class="text-4xl font-black mb-2">Elite</h4><p class="text-[10px] font-bold text-blue-500 uppercase">Network Reach</p>
-                        </div>
+
+                        <a
+                            href="https://www.linkedin.com/in/joelruthvik"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#0a66c2] hover:bg-[#0958a8] text-white text-[11px] font-black uppercase tracking-[0.14em] shadow-xl shadow-[#0a66c2]/30 transition"
+                        >
+                            <i class="fa-brands fa-linkedin text-base"></i>
+                            <span>Follow / Connect on LinkedIn &#8599;</span>
+                        </a>
+
+                        <a
+                            href="https://www.linkedin.com/in/joelruthvik/recent-activity/all/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 text-[10px] font-extrabold uppercase tracking-[0.14em] transition"
+                        >
+                            <i class="fa-solid fa-rss text-blue-400"></i>
+                            <span>View All LinkedIn Activity &#8599;</span>
+                        </a>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Engage With Content (CTAs) -->
-        <div class="max-w-7xl mx-auto py-40">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-                <a href="https://www.linkedin.com/in/joelruthvik" target="_blank" rel="noopener noreferrer" class="glass p-10 rounded-[3rem] text-center hover:bg-blue-600 transition-all group">
-                    <i class="fa-brands fa-linkedin text-3xl mb-4 group-hover:text-white text-blue-500"></i>
-                    <p class="text-[9px] font-black uppercase tracking-widest">Follow LinkedIn</p>
-                </a>
-                <a href="services.html" class="glass p-10 rounded-[3rem] text-center hover:bg-blue-600 transition-all group">
-                    <i class="fa-solid fa-briefcase text-3xl mb-4 group-hover:text-white text-blue-500"></i>
-                    <p class="text-[9px] font-black uppercase tracking-widest">Hire Services</p>
-                </a>
-                <a href="#featured-articles" class="glass p-10 rounded-[3rem] text-center hover:bg-blue-600 transition-all group">
-                    <i class="fa-solid fa-book-open-reader text-3xl mb-4 group-hover:text-white text-blue-500"></i>
-                    <p class="text-[9px] font-black uppercase tracking-widest">Read Insights</p>
-                </a>
-                <a href="contact.html" class="glass p-10 rounded-[3rem] text-center hover:bg-blue-600 transition-all group">
-                    <i class="fa-solid fa-handshake text-3xl mb-4 group-hover:text-white text-blue-500"></i>
-                    <p class="text-[9px] font-black uppercase tracking-widest">Collaborate</p>
-                </a>
-                <a href="contact.html" class="glass p-10 rounded-[3rem] text-center hover:bg-blue-600 transition-all group">
-                    <i class="fa-solid fa-bell text-3xl mb-4 group-hover:text-white text-blue-500"></i>
-                    <p class="text-[9px] font-black uppercase tracking-widest">Subscribe</p>
-                </a>
+            <!-- SMART SEARCH & INSTANT FILTER BAR -->
+            <div class="glass rounded-[24px] p-4 sm:p-5 mb-8 border border-white/10">
+                <div class="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+                    <!-- Search Input -->
+                    <div class="hiring-search-box flex items-center gap-3 px-4 py-2.5 rounded-2xl flex-1 max-w-full lg:max-w-md">
+                        <i class="fa-solid fa-magnifying-glass text-blue-400 text-sm flex-shrink-0"></i>
+                        <input
+                            type="text"
+                            id="hiringSearchInput"
+                            placeholder="Search by role, skill, visa, or location..."
+                            autocomplete="off"
+                            class="w-full bg-transparent text-sm text-white placeholder-slate-500 outline-none"
+                        />
+                        <button
+                            type="button"
+                            id="clearSearchBtn"
+                            onclick="clearHiringSearch()"
+                            aria-label="Clear search"
+                            class="hidden text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded-md transition"
+                        >
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <!-- Engagement Model Filter Tags -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[9px] font-black uppercase tracking-[0.16em] text-slate-500 mr-1">Engagement:</span>
+                        <button type="button" class="engagement-pill is-active" data-engagement="All" onclick="setEngagementFilter('All')">All Models</button>
+                        <button type="button" class="engagement-pill" data-engagement="C2C" onclick="setEngagementFilter('C2C')">C2C</button>
+                        <button type="button" class="engagement-pill" data-engagement="W2" onclick="setEngagementFilter('W2')">W2</button>
+                        <button type="button" class="engagement-pill" data-engagement="Remote / Hybrid" onclick="setEngagementFilter('Remote / Hybrid')">Remote / Hybrid</button>
+                    </div>
+                </div>
+
+                <!-- Category Pill Filters -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-4 border-t border-white/[0.06]">
+                    <div class="flex flex-wrap items-center gap-2" id="categoryFilterBar" role="tablist" aria-label="Role categories">
+                        <button type="button" class="filter-pill is-active" data-category="All" onclick="setCategoryFilter('All')">
+                            <i class="fa-solid fa-layer-group text-[10px]"></i>
+                            <span>All Updates</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-category="Cloud & DevOps" onclick="setCategoryFilter('Cloud & DevOps')">
+                            <i class="fa-solid fa-cloud text-[10px]"></i>
+                            <span>Cloud &amp; DevOps</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-category="Data & AI" onclick="setCategoryFilter('Data & AI')">
+                            <i class="fa-solid fa-database text-[10px]"></i>
+                            <span>Data &amp; AI</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-category="Architecture & Strategy" onclick="setCategoryFilter('Architecture & Strategy')">
+                            <i class="fa-solid fa-sitemap text-[10px]"></i>
+                            <span>Architecture &amp; Strategy</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-category="QA & Engineering" onclick="setCategoryFilter('QA & Engineering')">
+                            <i class="fa-solid fa-vial-circle-check text-[10px]"></i>
+                            <span>QA &amp; Engineering</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-3 text-[11px] text-slate-400">
+                        <span id="filteredStatusText">Showing 6 of 6 active requisitions</span>
+                        <button type="button" id="resetCustomPostsBtn" onclick="resetCustomHiringPosts()" class="hidden text-[10px] font-bold uppercase tracking-wider text-amber-400 hover:text-amber-300 underline">
+                            Reset Custom
+                        </button>
+                    </div>
+                </div>
             </div>
-            <div class="mt-20 text-center text-gray-500">
-                <p class="text-[10px] font-black uppercase tracking-widest">hello@joelruthvik.com • Professional Communications Only</p>
+
+            <!-- LINKEDIN-STYLE HIRING FEED GRID -->
+            <div id="hiringFeedGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+
+            <!-- Empty State when Search / Filters Match Nothing -->
+            <div id="hiringEmptyState" class="hidden glass rounded-[26px] p-10 text-center border border-white/10 mt-4">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-blue-400 text-xl">
+                    <i class="fa-solid fa-filter-circle-xmark"></i>
+                </div>
+                <h3 class="text-xl font-black text-white mb-2">No Matching Requisitions Found</h3>
+                <p class="text-sm text-slate-400 max-w-md mx-auto mb-6">
+                    Try clearing your search keyword or switching category and engagement filters to view all active US IT openings.
+                </p>
+                <button type="button" onclick="resetAllFilters()" class="li-action-btn li-action-primary px-6">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Show All Active Roles</span>
+                </button>
             </div>
-        </div>
 
-        <!-- Cinematic Quote -->
-        <div class="max-w-6xl mx-auto text-center py-48 border-t border-white/5">
-            <h2 class="text-6xl lg:text-7xl font-black italic leading-tight blog-quote">
-                “Knowledge shared with purpose creates <span class="text-blue-500">opportunities</span>, inspires growth, and builds stronger professional communities.”
-            </h2>
-        </div>
-
-        <!-- Article Reader Modal -->
-        <div id="articleModal" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden items-center justify-center z-[9999] p-4 sm:p-6">
-            <div class="glass max-w-3xl w-full rounded-[28px] p-6 sm:p-8 relative bg-[#0a101f]/95 border border-blue-500/30">
-                <button type="button" onclick="closeArticleModal()" aria-label="Close Article" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/5 hover:bg-red-500/20 flex items-center justify-center text-white text-xl transition">✕</button>
-                <p id="articleTag" class="text-[10px] font-black uppercase tracking-[0.25em] text-blue-400 mb-2"></p>
-                <h3 id="articleTitle" class="text-2xl sm:text-3xl font-black text-white mb-5 pr-12"></h3>
-                <div id="articleBody" class="text-gray-300 text-sm sm:text-base leading-relaxed max-h-[65vh] overflow-y-auto pr-2 space-y-4"></div>
+            <!-- DIRECT CANDIDATE & BENCH SALES HOTLINE STRIP -->
+            <div class="mt-12 glass rounded-[28px] p-6 sm:p-8 border border-blue-500/20">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-[0.22em] text-blue-400 mb-2">Direct Submission Desk</p>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">
+                            Bench Sales Recruiters &amp; Candidates — Fast-Track Your Profile
+                        </h2>
+                        <p class="text-sm text-slate-400 mt-2 max-w-2xl">
+                            Share updated resumes, visa status, hourly C2C/W2 rate expectations, and LinkedIn profiles directly for rapid EST/CST client submittals.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a
+                            href="mailto:joelruthvik@gmail.com?subject=US%20IT%20Staffing%20%E2%80%94%20Candidate%20Profile%20Submission"
+                            class="li-action-btn li-action-primary px-5"
+                        >
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>joelruthvik@gmail.com</span>
+                        </a>
+                        <a
+                            href="https://wa.me/918897865414?text=Hi%20Joel%2C%20I%20saw%20your%20Live%20LinkedIn%20Hiring%20Feed%20and%20would%20like%20to%20share%20a%20candidate%20profile."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="li-action-btn li-action-secondary px-5 hover:!border-emerald-500/50 hover:!text-emerald-300"
+                        >
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                            <span>+91 8897865414</span>
+                        </a>
+                        <a
+                            href="https://www.linkedin.com/in/joelruthvik/recent-activity/all/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="li-action-btn li-action-secondary px-5"
+                        >
+                            <i class="fa-brands fa-linkedin text-sky-400 text-sm"></i>
+                            <span>LinkedIn Activity &#8599;</span>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
-<script>
-const UPDATES_ARTICLES = {
-    trends2026: {
-        tag: 'Recruitment Trends',
-        title: 'Top Hiring Trends in IT Staffing 2026',
-        body: [
-            'Enterprise US IT staffing is shifting decisively toward precision technical vetting, faster turnaround times, and cross-functional cloud and data engineering specialists.',
-            'Account teams supporting organizations like Tata Elxsi, IBM, Capgemini, Barclays, and Comcast prioritize transparent rate alignment, verified work authorization readiness, and structured EST/CST interview coordination.'
-        ]
-    },
-    aiTa: {
-        tag: 'AI in Recruitment',
-        title: 'How AI is Changing Talent Acquisition',
-        body: [
-            'AI-assisted screening and productivity workflows—such as automated call transcription with Otter.ai and structured resume parsing—free recruiters to spend more time on human calibration and stakeholder alignment.',
-            'The highest-performing TA specialists combine intelligent tooling with empathetic candidate communication and rigorous compliance standards.'
-        ]
-    },
-    techRecruit: {
-        tag: 'Technical Recruitment',
-        title: 'How Technical Recruitment is Evolving in 2026',
-        body: [
-            'Evaluating modern engineering talent requires moving beyond keyword matching toward real domain exposure, architecture depth, and hands-on delivery history.',
-            'Close collaboration with hiring managers and account leads ensures every submission aligns tightly with priority skills and timeline expectations.'
-        ]
-    },
-    candidateExp: {
-        tag: 'Candidate Experience',
-        title: 'Building Strong Candidate Relationships',
-        body: [
-            'Clear feedback loops, proactive interview preparation, and honest communication around C2C/W2 engagement terms build enduring trust with IT consultants.',
-            'Strong consultant relationships directly improve offer acceptance rates and long-term talent network referrals.'
-        ]
-    },
-    workflowOps: {
-        tag: 'Operations',
-        title: 'Modern Recruitment Workflow Optimization',
-        body: [
-            'Structured submission trackers, rate-confirmation (RC) sheets, and standardized BGV and onboarding checklists eliminate bottlenecks across HR, Legal, Immigration, and Payroll teams.',
-            'Consistent pipeline hygiene keeps submission-to-placement conversion visible and predictable.'
-        ]
-    }
-};
-function openArticleModal(key) {
-    const data = UPDATES_ARTICLES[key];
-    const modal = document.getElementById('articleModal');
-    if (!data || !modal) return;
-    document.getElementById('articleTag').textContent = data.tag;
-    document.getElementById('articleTitle').textContent = data.title;
-    document.getElementById('articleBody').innerHTML = data.body.map(p => `<p>${p}</p>`).join('');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    if (typeof window.syncBodyScrollLock === 'function') window.syncBodyScrollLock();
-}
-function closeArticleModal() {
-    const modal = document.getElementById('articleModal');
-    if (!modal) return;
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-    if (typeof window.syncBodyScrollLock === 'function') window.syncBodyScrollLock();
-}
-const _artModal = document.getElementById('articleModal');
-if (_artModal) {
-    _artModal.addEventListener('click', (e) => { if (e.target === _artModal) closeArticleModal(); });
-}
-</script>
 
-                 
-<footer class="py-12 text-center text-gray-600 text-[10px] font-bold uppercase tracking-[0.5em] border-t border-white/5">
-    <p>THUMMALA JOEL RUTHVIK • RECRUITMENT EXCELLENCE</p>
-</footer>
+    <!-- =========================================================
+         QUICK-SUBMISSION / INQUIRY MODAL (#hiringApplyModal)
+         ========================================================= -->
+    <div id="hiringApplyModal" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden items-center justify-center z-[9999] p-4 sm:p-6">
+        <div class="glass max-w-xl w-full rounded-[28px] p-6 sm:p-7 relative bg-[#0a101f]/95 border border-blue-500/35 shadow-2xl overflow-y-auto max-h-[90dvh]">
+            <button
+                type="button"
+                onclick="closeHiringApplyModal()"
+                aria-label="Close submission modal"
+                class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/5 hover:bg-red-500/20 hover:text-red-400 flex items-center justify-center text-white transition"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
 
-<script>
-/**
- * JOEL RUTHVIK | PREMIER ANIMATION ENGINE (v2.0)
- * Optimized for 60FPS Performance & Corporate UI Style
- */
+            <div class="pr-10 mb-5">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span id="applyModalRoleId" class="px-2.5 py-1 rounded-md bg-blue-500/15 border border-blue-500/35 text-[10px] font-black uppercase tracking-widest text-blue-300">REQ-2026-01</span>
+                    <span id="applyModalMeta" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">C2C / W2 • US • EST / CST</span>
+                </div>
+                <h3 id="applyModalTitle" class="text-xl sm:text-2xl font-black text-white leading-snug">Submit Resume / Inquire</h3>
+                <p class="text-xs text-slate-400 mt-1">Direct reach to Thummala Joel Ruthvik — submit on page, via Email, or via WhatsApp.</p>
+            </div>
 
-// Initialize GSAP Plugins
-gsap.registerPlugin(ScrollTrigger, TextPlugin);
+            <form id="hiringApplyForm" class="space-y-3.5" onsubmit="handleHiringApplySubmit(event)">
+                <input type="hidden" id="applyHiddenRoleId" />
+                <input type="hidden" id="applyHiddenRoleTitle" />
 
-// Global State / Configuration
-const CONFIG = {
-    ease: "power3.out",
-    duration: 1.2,
-    stagger: 0.1,
-    mobileBreakpoint: 1024
-};
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="applyName" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Candidate / Recruiter Name *</label>
+                        <input type="text" id="applyName" required placeholder="Full Name" class="os-field" oninput="syncQuickReachLinks()" />
+                    </div>
+                    <div>
+                        <label for="applyContact" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Email or Phone *</label>
+                        <input type="text" id="applyContact" required placeholder="name@email.com / +1..." class="os-field" oninput="syncQuickReachLinks()" />
+                    </div>
+                </div>
 
-/**
- * 1. HIGH-PERFORMANCE CURSOR ENGINE
- * Uses quickTo for direct GPU updates bypassing the standard render loop
- */
-const initCursor = () => {
-    const light = document.querySelector('#cursor-light');
-    if (!light) return;
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="applyVisa" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Visa / Work Auth</label>
+                        <select id="applyVisa" class="os-field" onchange="syncQuickReachLinks()">
+                            <option value="US Citizen">US Citizen</option>
+                            <option value="Green Card">Green Card</option>
+                            <option value="H1B (C2C / Transfer)">H1B (C2C / Transfer)</option>
+                            <option value="H4-EAD / GC-EAD">H4-EAD / GC-EAD</option>
+                            <option value="TN / E3">TN / E3</option>
+                            <option value="Other / Bench Candidate">Other / Bench Candidate</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="applyModel" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Engagement &amp; Target Rate</label>
+                        <input type="text" id="applyModel" placeholder="e.g. C2C — $75/hr or W2" class="os-field" oninput="syncQuickReachLinks()" />
+                    </div>
+                </div>
 
-    const xTo = gsap.quickTo(light, "x", { duration: 0.8, ease: "power3" });
-    const yTo = gsap.quickTo(light, "y", { duration: 0.8, ease: "power3" });
+                <div>
+                    <label for="applyResumeLink" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">LinkedIn Profile / Resume URL (Optional)</label>
+                    <input type="url" id="applyResumeLink" placeholder="https://linkedin.com/in/... or Drive link" class="os-field" oninput="syncQuickReachLinks()" />
+                </div>
 
-    window.addEventListener("mousemove", e => {
-        xTo(e.clientX - 400);
-        yTo(e.clientY - 400);
-    });
-};
+                <div>
+                    <label for="applyNotes" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Key Experience / Availability Notes</label>
+                    <textarea id="applyNotes" rows="3" placeholder="Highlight core tech stack, location, and notice period..." class="os-field resize-none" oninput="syncQuickReachLinks()"></textarea>
+                </div>
 
-/**
- * 2. UNIVERSAL ENTRANCE ANIMATION (Individual Trigger System)
- * Replaces generic selectors with specific scoping
- */
-const animateSection = (sectionId, itemSelector, type = "up") => {
-    const items = gsap.utils.toArray(`${sectionId} ${itemSelector}`);
-    
-    items.forEach((item) => {
-        let vars = {
-            scrollTrigger: {
-                trigger: item,
-                start: "top 90%",
-                once: true,
-                invalidateOnRefresh: true
-            },
-            autoAlpha: 1,
-            duration: CONFIG.duration,
-            ease: CONFIG.ease,
-            clearProps: "transform,opacity"
+                <!-- Primary On-Page Submit + Direct Email & WhatsApp Reach -->
+                <div class="pt-2 space-y-2.5">
+                    <button type="submit" class="w-full li-action-btn li-action-primary py-3 text-[11px]">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Submit Profile Directly on Page</span>
+                    </button>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <a
+                            id="applyEmailDirectLink"
+                            href="mailto:joelruthvik@gmail.com"
+                            class="li-action-btn li-action-secondary w-full"
+                        >
+                            <i class="fa-solid fa-envelope text-blue-400"></i>
+                            <span>Send via Email</span>
+                        </a>
+                        <a
+                            id="applyWhatsappDirectLink"
+                            href="https://wa.me/918897865414"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="li-action-btn li-action-secondary w-full hover:!border-emerald-500/50 hover:!text-emerald-300"
+                        >
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                            <span>Send via WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         ADMIN QUICK-COMPOSER MODAL (#postUpdateModal)
+         ========================================================= -->
+    <div id="postUpdateModal" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden items-center justify-center z-[9999] p-4 sm:p-6">
+        <div class="glass max-w-xl w-full rounded-[28px] p-6 sm:p-7 relative bg-[#0a101f]/95 border border-blue-500/35 shadow-2xl overflow-y-auto max-h-[90dvh]">
+            <button
+                type="button"
+                onclick="closePostUpdateModal()"
+                aria-label="Close post composer modal"
+                class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/5 hover:bg-red-500/20 hover:text-red-400 flex items-center justify-center text-white transition"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="pr-10 mb-5">
+                <span class="px-2.5 py-1 rounded-md bg-blue-500/15 border border-blue-500/35 text-[10px] font-black uppercase tracking-widest text-blue-300">Admin Quick Composer</span>
+                <h3 class="text-xl sm:text-2xl font-black text-white mt-2">Post New Hiring Update</h3>
+                <p class="text-xs text-slate-400 mt-1">Publish a new US IT requirement live to the board or copy a ready-to-paste <code class="text-blue-300">HIRING_UPDATES</code> JS entry.</p>
+            </div>
+
+            <form id="postUpdateForm" class="space-y-3.5" onsubmit="handlePublishNewPost(event)">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label for="newPostTitle" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Job Title *</label>
+                        <input type="text" id="newPostTitle" required placeholder="e.g. Senior Java Microservices Lead" class="os-field" />
+                    </div>
+                    <div>
+                        <label for="newPostId" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Role ID</label>
+                        <input type="text" id="newPostId" placeholder="REQ-2026-07" class="os-field" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="newPostCategory" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Category *</label>
+                        <select id="newPostCategory" class="os-field">
+                            <option value="Data & AI">Data &amp; AI</option>
+                            <option value="Cloud & DevOps">Cloud &amp; DevOps</option>
+                            <option value="Architecture & Strategy">Architecture &amp; Strategy</option>
+                            <option value="QA & Engineering">QA &amp; Engineering</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="newPostEngagement" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Engagement Model</label>
+                        <select id="newPostEngagement" class="os-field">
+                            <option value="C2C / W2">C2C / W2</option>
+                            <option value="C2C">C2C Only</option>
+                            <option value="W2">W2 Only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="newPostLocation" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Location &amp; Timezone</label>
+                        <input type="text" id="newPostLocation" value="US • EST / CST" class="os-field" />
+                    </div>
+                    <div>
+                        <label for="newPostWorkMode" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Work Arrangement</label>
+                        <select id="newPostWorkMode" class="os-field">
+                            <option value="Remote / Hybrid">Remote / Hybrid</option>
+                            <option value="Remote">Remote</option>
+                            <option value="Hybrid">Hybrid</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="newPostSkills" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Key Tech Stack (comma-separated) *</label>
+                    <input type="text" id="newPostSkills" required placeholder="AWS, Kubernetes, Terraform, Python, SQL" class="os-field" />
+                </div>
+
+                <div>
+                    <label for="newPostSummary" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Requirement Summary *</label>
+                    <textarea id="newPostSummary" rows="3" required placeholder="Brief LinkedIn-style requirement highlight, priority skills, and interview turnaround..." class="os-field resize-none"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                    <button type="submit" class="li-action-btn li-action-primary w-full py-3">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Publish Live to Feed</span>
+                    </button>
+                    <button type="button" onclick="copyNewPostAsJS()" class="li-action-btn li-action-secondary w-full py-3">
+                        <i class="fa-solid fa-code text-blue-400"></i>
+                        <span>Copy JS Array Object</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="py-12 text-center text-gray-600 text-[10px] font-bold uppercase tracking-[0.5em] border-t border-white/5">
+        <p>THUMMALA JOEL RUTHVIK • RECRUITMENT EXCELLENCE</p>
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           SELF-SERVICE HIRING DATA ARRAY
+           To add, edit, or archive active requisitions permanently, simply update
+           the objects inside HIRING_UPDATES below.
+           ========================================================================== */
+        const RECRUITER_CONTACT = {
+            name: 'Thummala Joel Ruthvik',
+            headline: 'Talent Acquisition Specialist • US IT Staffing & Recruitment Operations',
+            email: 'joelruthvik@gmail.com',
+            whatsappNumber: '918897865414',
+            whatsappDisplay: '+91 8897865414',
+            linkedinProfile: 'https://www.linkedin.com/in/joelruthvik',
+            linkedinActivity: 'https://www.linkedin.com/in/joelruthvik/recent-activity/all/'
         };
 
-        // Directional Logic (Slide Only)
-        if (type === "up") vars.y = 0;
-        if (type === "left") vars.x = 0;
-        if (type === "right") vars.x = 0;
-
-        // Set initial states via GSAP to prevent flash
-        if (type === "up") gsap.set(item, { y: 40, autoAlpha: 0 });
-        if (type === "left") gsap.set(item, { x: -40, autoAlpha: 0 });
-        if (type === "right") gsap.set(item, { x: 40, autoAlpha: 0 });
-
-        gsap.to(item, vars);
-    });
-};
-
-/**
- * 3. PAGE-SPECIFIC ENGINES
- */
-
-// HOME SECTION
-const runHomeAnimations = () => {
-    const tl = gsap.timeline();
-    tl.to("#home .portrait-frame", { autoAlpha: 1, y: 0, duration: 1.5, ease: CONFIG.ease })
-      .to("#home h1", { autoAlpha: 1, y: 0, duration: 1 }, "-=1")
-      .to("#typing-hero", {
-          duration: 2.5,
-          text: "Bridging the gap between top-tier tech talent and industry leaders. 7+ years of expertise in IT Staffing.",
-          ease: "none"
-      }, "-=0.5")
-      .to("#hero-paragraph", { autoAlpha: 1, y: 0, duration: 1 }, "-=1");
-};
-
-// EXPERIENCE SECTION (Museum Style)
-const runExperienceAnimations = () => {
-    // Reveal Cards
-    animateSection("#experience", ".premium-glow-card", "up");
-    
-    // Counters
-    const counters = gsap.utils.toArray('.museum-counter');
-    counters.forEach(counter => {
-        const target = +counter.getAttribute('data-target');
-        gsap.to(counter, {
-            innerText: target,
-            duration: 2,
-            snap: { innerText: 1 },
-            scrollTrigger: {
-                trigger: counter,
-                start: "top 90%"
+        const HIRING_UPDATES = [
+            {
+                id: 'REQ-2026-01',
+                title: 'Forward Deployed Engineer (Looker & BigQuery)',
+                category: 'Data & AI',
+                engagement: 'C2C / W2',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
+                workMode: 'Remote / Hybrid',
+                location: 'US • EST / CST',
+                postedAt: 'Active • Priority Req',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: ['GCP', 'Looker', 'LookML', 'BigQuery', 'SQL', 'Data Visualization'],
+                summary: 'Seeking a hands-on Forward Deployed Engineer to partner directly with enterprise stakeholders on GCP analytics architecture, LookML semantic modeling, and high-performance BigQuery pipelines. Immediate EST/CST client interviews.'
+            },
+            {
+                id: 'REQ-2026-02',
+                title: 'Data Engineering Lead / Snowflake Data Modeler',
+                category: 'Data & AI',
+                engagement: 'C2C / W2',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
+                workMode: 'Remote / Hybrid',
+                location: 'US • EST / CST',
+                postedAt: 'Active • Priority Req',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: ['Snowflake', 'ETL / ELT', 'Data Architecture', 'Data Modeling', 'SQL', 'Python'],
+                summary: 'Hiring a senior Data Engineering Lead & Snowflake Data Modeler to design scalable dimensional data models, optimize Snowpipe/warehouse workloads, and govern enterprise ETL migrations across cloud analytics teams.'
+            },
+            {
+                id: 'REQ-2026-03',
+                title: 'Senior DevOps Engineer',
+                category: 'Cloud & DevOps',
+                engagement: 'C2C / W2',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
+                workMode: 'Remote / Hybrid',
+                location: 'US • EST / CST',
+                postedAt: 'Active • Fast Track',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: ['AWS', 'Kubernetes', 'Terraform', 'CI/CD', 'Docker', 'GitHub Actions'],
+                summary: 'Looking for a Senior DevOps Engineer experienced in multi-account AWS cloud infrastructure, production EKS/Kubernetes orchestration, modular Terraform IaC, and zero-downtime CI/CD automation for enterprise platforms.'
+            },
+            {
+                id: 'REQ-2026-04',
+                title: 'Solution Architect / Solution Lead',
+                category: 'Architecture & Strategy',
+                engagement: 'C2C / W2',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
+                workMode: 'Remote / Hybrid',
+                location: 'US • EST / CST',
+                postedAt: 'Active • Enterprise Account',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: ['Enterprise Cloud', 'Digital Transformation', 'Microservices', 'AWS / Azure', 'API Architecture'],
+                summary: 'Leading enterprise engagement seeking a Solution Architect / Solution Lead to own end-to-end cloud modernization blueprints, technical governance, and executive client discovery across complex digital transformation programs.'
+            },
+            {
+                id: 'REQ-2026-05',
+                title: 'IT Change Management Advisor',
+                category: 'Architecture & Strategy',
+                engagement: 'C2C / W2',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
+                workMode: 'Remote / Hybrid',
+                location: 'US • EST / CST',
+                postedAt: 'Active • Governance Desk',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: ['Enterprise Governance', 'Organizational Change', 'ITSM', 'PROSCI / ADKAR', 'Stakeholder Alignment'],
+                summary: 'Experienced IT Change Management Advisor required to drive enterprise technology adoption, CAB/ITSM governance workflows, executive communication plans, and risk mitigation across large-scale US IT rollouts.'
+            },
+            {
+                id: 'REQ-2026-06',
+                title: 'QA Automation Engineer',
+                category: 'QA & Engineering',
+                engagement: 'C2C / W2',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
+                workMode: 'Remote / Hybrid',
+                location: 'US • EST / CST',
+                postedAt: 'Active • Immediate Interviews',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: ['Selenium', 'Playwright', 'API Automation', 'REST Assured', 'CI/CD', 'Java / TypeScript'],
+                summary: 'Hiring a QA Automation Engineer proficient in building resilient UI and API test frameworks with Selenium, Playwright, and Postman/REST Assured integrated cleanly into agile CI/CD release pipelines.'
             }
-        });
-    });
-};
+        ];
 
-// BLOG / UPDATES SECTION
-const runBlogAnimations = () => {
-    // Hero
-    gsap.to(".blog-hero-title", { autoAlpha: 1, y: 0, duration: 1.2, ease: CONFIG.ease });
-    
-    // Featured Articles (Slide Left/Right)
-    const cards = gsap.utils.toArray("#blog .glass.p-10.group");
-    if(cards[0]) gsap.to(cards[0], { 
-        x: 0, autoAlpha: 1, scrollTrigger: cards[0], duration: 1.2, ease: CONFIG.ease 
-    });
-    if(cards[1]) gsap.to(cards[1], { 
-        x: 0, autoAlpha: 1, scrollTrigger: cards[1], duration: 1.2, ease: CONFIG.ease 
-    });
+        /* ==========================================================================
+           LIVE HIRING BOARD STATE & STORAGE
+           ========================================================================== */
+        const CUSTOM_POSTS_KEY = 'joel_hiring_updates_custom_v1';
 
-    // Category Grid (Staggered Fade)
-    animateSection("#blog", ".category-card", "up");
-};
+        const boardState = {
+            search: '',
+            category: 'All',
+            engagement: 'All'
+        };
 
-// SERVICES SECTION
-const runServicesAnimations = () => {
-    animateSection("#services", ".service-reveal-card", "up");
-    animateSection("#services", ".stat-card", "up");
-};
-
-// CONTACT SECTION
-const runContactAnimations = () => {
-    const items = ["#contact-matrix", "#contact-form-container", "#collaboration-grid"];
-    items.forEach(id => {
-        const el = document.querySelector(id);
-        if(el) gsap.to(el, {
-            autoAlpha: 1,
-            y: 0,
-            scrollTrigger: { trigger: el, start: "top 85%", once: true },
-            duration: 1.2,
-            ease: CONFIG.ease
-        });
-    });
-};
-
-/**
- * 4. SYSTEM INITIALIZATION
- */
-
-// Master Load Event
-window.addEventListener("load", () => {
-    initCursor();
-    
-    // Check if we are on a standalone page (like updates.html) or index.html
-    const isStandaloneBlog = document.querySelector('#blog.active-page') || document.body.contains(document.querySelector('#blog'));
-    
-    if (document.querySelector('#home')) {
-        // We are on index.html, initialize default view
-        if(!sessionStorage.getItem('introPlayed')) {
-            // Intro Logic handled by overlay script, otherwise:
-            runHomeAnimations();
-        } else {
-            runHomeAnimations();
-        }
-    } else if (isStandaloneBlog) {
-        // We are on updates.html
-        runBlogAnimations();
-    }
-
-    // Refresh triggers to ensure scroll height is correct
-    ScrollTrigger.refresh();
-});
-
-// Mobile Menu Toggle
-function toggleMobileMenu() {
-    const menu = document.getElementById('mobile-menu');
-    if(menu) {
-        const isHidden = menu.classList.contains('hidden');
-        if(isHidden) {
-            menu.classList.remove('hidden');
-            gsap.from("#mobile-menu a", { autoAlpha: 0, y: 20, stagger: 0.05, duration: 0.5 });
-        } else {
-            menu.classList.add('hidden');
-        }
-    }
-}
-
-/**
- * 5. PERFORMANCE OPTIMIZATION
- * Resize Throttling
- */
-let resizeTimer;
-window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-        ScrollTrigger.refresh();
-    }, 250);
-});
-
-// Clean Props Helper
-const clearGSAP = (el) => gsap.set(el, { clearProps: "all" });
-
-</script>
-
-<script>
-/* ==========================================================
-   UPDATES PAGE | RESPONSIVE UI & GSAP OPTIMIZATION
-   Safe Version - Desktop Unaffected
-========================================================== */
-
-(function () {
-
-    function optimizeUpdatesPage() {
-
-        const isMobile = window.innerWidth <= 1024;
-        const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-
-        if (typeof ScrollTrigger !== "undefined") {
-            ScrollTrigger.refresh(true);
+        function loadCustomPosts() {
+            try {
+                const raw = localStorage.getItem(CUSTOM_POSTS_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
         }
 
-        if (isMobile) {
+        function saveCustomPosts(posts) {
+            try {
+                localStorage.setItem(CUSTOM_POSTS_KEY, JSON.stringify(posts));
+            } catch (e) {
+                // Ignore storage quota issues gracefully
+            }
+        }
 
-            /* Disable cursor light on touch devices */
-            const cursorLight = document.getElementById("cursor-light");
+        function getAllHiringPosts() {
+            return [...loadCustomPosts(), ...HIRING_UPDATES];
+        }
 
-            if (cursorLight) {
-                cursorLight.style.opacity = "0";
-                cursorLight.style.pointerEvents = "none";
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getCategoryBadgeClass(category) {
+            switch (category) {
+                case 'Data & AI':
+                    return 'bg-indigo-500/15 border-indigo-400/35 text-indigo-300';
+                case 'Cloud & DevOps':
+                    return 'bg-sky-500/15 border-sky-400/35 text-sky-300';
+                case 'Architecture & Strategy':
+                    return 'bg-violet-500/15 border-violet-400/35 text-violet-300';
+                case 'QA & Engineering':
+                    return 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300';
+                default:
+                    return 'bg-blue-500/15 border-blue-400/35 text-blue-300';
+            }
+        }
+
+        /* ==========================================================================
+           FILTERING & FEED RENDERING
+           ========================================================================== */
+        function renderHiringFeed() {
+            const allPosts = getAllHiringPosts();
+            const customCount = loadCustomPosts().length;
+
+            const totalCounter = document.getElementById('totalReqsCount');
+            if (totalCounter) totalCounter.textContent = String(allPosts.length);
+
+            const resetCustomBtn = document.getElementById('resetCustomPostsBtn');
+            if (resetCustomBtn) {
+                resetCustomBtn.classList.toggle('hidden', customCount === 0);
             }
 
-            /* Prevent reveal overflow */
-            if (typeof gsap !== "undefined") {
-                gsap.utils.toArray(".reveal-left, .reveal-right").forEach((el) => {
-                    gsap.set(el, {
-                        clearProps: "transform"
-                    });
-                });
-            }
+            const q = boardState.search.trim().toLowerCase();
+            const filtered = allPosts.filter((post) => {
+                const matchesCategory = boardState.category === 'All' || post.category === boardState.category;
 
-            /* Mobile Marquee Speed */
-            const marquee = document.querySelector(".marquee-content");
-
-            if (marquee) {
-                marquee.style.animationDuration = "60s";
-            }
-
-        }
-
-        /* Safari Glass Fix */
-        const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-
-        if (isSafari) {
-
-            document.querySelectorAll(".glass").forEach((card) => {
-
-                card.style.backgroundColor = "rgba(10,16,31,.70)";
-
-            });
-
-        }
-
-    }
-
-    /* ---------- Initial Load ---------- */
-
-    window.addEventListener("load", function () {
-
-        setTimeout(function () {
-
-            optimizeUpdatesPage();
-
-        }, 400);
-
-    });
-
-    /* ---------- Resize ---------- */
-
-    let updatesResizeTimer;
-
-    window.addEventListener("resize", function () {
-
-        clearTimeout(updatesResizeTimer);
-
-        updatesResizeTimer = setTimeout(function () {
-
-            optimizeUpdatesPage();
-
-        }, 300);
-
-    });
-
-    /* ---------- Orientation ---------- */
-
-    window.addEventListener("orientationchange", function () {
-
-        requestAnimationFrame(function () {
-
-            optimizeUpdatesPage();
-
-        });
-
-    });
-
-    /* ---------- Browser Back ---------- */
-
-    window.addEventListener("pageshow", function () {
-
-        if (typeof ScrollTrigger !== "undefined") {
-
-            ScrollTrigger.refresh(true);
-
-        }
-
-    });
-
-    /* ---------- Smooth Anchor Scroll ---------- */
-
-    document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
-
-        anchor.addEventListener("click",function(e){
-
-            const href=this.getAttribute("href");
-
-            if(href==="#") return;
-
-            const target=document.querySelector(href);
-
-            if(!target) return;
-
-            e.preventDefault();
-
-            const offset=140;
-
-            const top=target.getBoundingClientRect().top+window.pageYOffset-offset;
-
-            window.scrollTo({
-
-                top:top,
-
-                behavior:"smooth"
-
-            });
-
-            const menu=document.getElementById("mobile-menu");
-
-            if(menu && !menu.classList.contains("hidden")){
-
-                if(typeof toggleMobileMenu==="function"){
-
-                    toggleMobileMenu();
-
+                let matchesEngagement = true;
+                if (boardState.engagement !== 'All') {
+                    const tags = Array.isArray(post.engagementTags) ? post.engagementTags : [];
+                    const combined = `${post.engagement} ${post.workMode} ${tags.join(' ')}`.toLowerCase();
+                    if (boardState.engagement === 'Remote / Hybrid') {
+                        matchesEngagement = combined.includes('remote') || combined.includes('hybrid');
+                    } else {
+                        matchesEngagement = combined.includes(boardState.engagement.toLowerCase());
+                    }
                 }
 
+                let matchesSearch = true;
+                if (q) {
+                    const haystack = [
+                        post.id,
+                        post.title,
+                        post.category,
+                        post.engagement,
+                        post.workMode,
+                        post.location,
+                        post.visaNote,
+                        post.summary,
+                        ...(post.skills || [])
+                    ].join(' ').toLowerCase();
+                    matchesSearch = haystack.includes(q);
+                }
+
+                return matchesCategory && matchesEngagement && matchesSearch;
+            });
+
+            const statusEl = document.getElementById('filteredStatusText');
+            if (statusEl) {
+                statusEl.textContent = `Showing ${filtered.length} of ${allPosts.length} active requisitions`;
             }
 
-        });
+            const grid = document.getElementById('hiringFeedGrid');
+            const emptyState = document.getElementById('hiringEmptyState');
+            if (!grid || !emptyState) return;
 
-    });
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
 
-})();
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map((post) => {
+                const catClass = getCategoryBadgeClass(post.category);
+                const skillsHtml = (post.skills || []).map((skill) => `<span class="tech-chip">${escapeHtml(skill)}</span>`).join('');
+                const safeId = escapeHtml(post.id);
 
-/* ==========================================================
-   Mobile Menu Scroll Lock
-========================================================== */
+                return `
+                <article class="li-post-card p-5 sm:p-6" data-req-id="${safeId}">
+                    <div>
+                        <!-- LinkedIn Author Header -->
+                        <div class="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-white/[0.06]">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img
+                                    src="https://i.pinimg.com/736x/84/d5/d5/84d5d53aa436d932e6ed317d8bffd279.jpg"
+                                    alt="Thummala Joel Ruthvik"
+                                    class="w-11 h-11 rounded-xl object-cover border border-blue-500/35 flex-shrink-0"
+                                />
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5">
+                                        <h4 class="text-sm font-extrabold text-white truncate">${escapeHtml(RECRUITER_CONTACT.name)}</h4>
+                                        <i class="fa-brands fa-linkedin text-[#0a66c2] text-xs flex-shrink-0" title="LinkedIn Hiring Update"></i>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 truncate">Talent Acquisition Specialist • US IT Staffing</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end gap-1 flex-shrink-0">
+                                <span class="px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/10 text-[9px] font-black uppercase tracking-widest text-blue-300">${safeId}</span>
+                                <span class="text-[10px] font-semibold text-emerald-400 flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                    ${escapeHtml(post.postedAt || 'Active Role')}
+                                </span>
+                            </div>
+                        </div>
 
-const originalToggleMobileMenu = window.toggleMobileMenu;
+                        <!-- Role Badges -->
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg border text-[10px] font-extrabold uppercase tracking-wider ${catClass}">
+                                ${escapeHtml(post.category)}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-500/15 border border-blue-500/35 text-[10px] font-extrabold uppercase tracking-wider text-blue-200">
+                                ${escapeHtml(post.engagement)}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-[10px] font-bold text-slate-300">
+                                <i class="fa-solid fa-location-dot text-blue-400 mr-1"></i>${escapeHtml(post.location)} • ${escapeHtml(post.workMode)}
+                            </span>
+                        </div>
 
-window.toggleMobileMenu = function () {
+                        <!-- Role Title & Summary -->
+                        <h3 class="text-xl sm:text-2xl font-black text-white leading-snug mb-2.5">
+                            ${escapeHtml(post.title)}
+                        </h3>
+                        <p class="text-sm text-slate-300/90 leading-relaxed mb-4">
+                            ${escapeHtml(post.summary)}
+                        </p>
 
-    const menu = document.getElementById("mobile-menu");
+                        <!-- Visa & Tech Stack -->
+                        <div class="mb-5">
+                            <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 mb-2">
+                                Tech Stack &amp; Work Auth <span class="text-slate-400 font-semibold normal-case tracking-normal ml-1">(${escapeHtml(post.visaNote || 'USC / GC / H1B / H4-EAD')})</span>
+                            </p>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${skillsHtml}
+                            </div>
+                        </div>
+                    </div>
 
-    if (menu) {
-
-        const open = menu.classList.contains("hidden");
-
-        if (open) {
-
-            document.documentElement.style.overflow = "hidden";
-            document.body.style.overflow = "hidden";
-
-        } else {
-
-            document.documentElement.style.overflow = "";
-            document.body.style.overflow = "";
-
+                    <!-- One-Click Reachability Actions -->
+                    <div class="li-card-actions pt-4 border-t border-white/[0.06] flex flex-wrap items-center gap-2.5">
+                        <button
+                            type="button"
+                            onclick="openHiringApplyModal('${safeId}')"
+                            class="li-action-btn li-action-primary flex-1"
+                        >
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                            <span>Submit Resume / Inquire</span>
+                        </button>
+                        <button
+                            type="button"
+                            id="copy-btn-${safeId}"
+                            onclick="copyJobDetails('${safeId}', this)"
+                            class="li-action-btn li-action-secondary"
+                        >
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copy Job Details</span>
+                        </button>
+                        <a
+                            href="${RECRUITER_CONTACT.linkedinActivity}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="li-action-btn li-action-secondary"
+                        >
+                            <i class="fa-brands fa-linkedin text-sky-400 text-xs"></i>
+                            <span>View LinkedIn Activity &#8599;</span>
+                        </a>
+                    </div>
+                </article>`;
+            }).join('');
         }
 
-    }
+        /* ==========================================================================
+           FILTER HANDLERS
+           ========================================================================== */
+        function setCategoryFilter(category) {
+            boardState.category = category;
+            document.querySelectorAll('#categoryFilterBar .filter-pill').forEach((btn) => {
+                btn.classList.toggle('is-active', btn.dataset.category === category);
+            });
+            renderHiringFeed();
+        }
 
-    if (typeof originalToggleMobileMenu === "function") {
+        function setEngagementFilter(model) {
+            boardState.engagement = model;
+            document.querySelectorAll('.engagement-pill').forEach((btn) => {
+                btn.classList.toggle('is-active', btn.dataset.engagement === model);
+            });
+            renderHiringFeed();
+        }
 
-        originalToggleMobileMenu();
+        function clearHiringSearch() {
+            const input = document.getElementById('hiringSearchInput');
+            if (input) input.value = '';
+            boardState.search = '';
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (clearBtn) clearBtn.classList.add('hidden');
+            renderHiringFeed();
+        }
 
-    }
+        function resetAllFilters() {
+            clearHiringSearch();
+            setCategoryFilter('All');
+            setEngagementFilter('All');
+        }
 
-};
-</script>
+        const searchInput = document.getElementById('hiringSearchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                boardState.search = e.target.value || '';
+                const clearBtn = document.getElementById('clearSearchBtn');
+                if (clearBtn) clearBtn.classList.toggle('hidden', !boardState.search.trim());
+                renderHiringFeed();
+            });
+        }
 
+        /* ==========================================================================
+           ONE-CLICK COPY JOB DETAILS
+           ========================================================================== */
+        function findPostById(reqId) {
+            return getAllHiringPosts().find((item) => item.id === reqId) || null;
+        }
 
-<script src="site-core.js"></script>
+        function copyTextToClipboard(text) {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                return navigator.clipboard.writeText(text);
+            }
+            return new Promise((resolve, reject) => {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    resolve();
+                } catch (err) {
+                    reject(err);
+                }
+            });
+        }
 
+        function copyJobDetails(reqId, btnEl) {
+            const post = findPostById(reqId);
+            if (!post) return;
+
+            const formatted = [
+                `HOT US IT REQUIREMENT — ${post.title} [${post.id}]`,
+                `Category: ${post.category}`,
+                `Engagement: ${post.engagement} | Work Mode: ${post.workMode}`,
+                `Location / Timezone: ${post.location}`,
+                `Work Auth: ${post.visaNote || 'USC / GC / H1B / H4-EAD'}`,
+                `Core Skills: ${(post.skills || []).join(', ')}`,
+                ``,
+                `Summary: ${post.summary}`,
+                ``,
+                `Direct Submission Contact:`,
+                `${RECRUITER_CONTACT.name} | Talent Acquisition Specialist`,
+                `Email: ${RECRUITER_CONTACT.email}`,
+                `WhatsApp: ${RECRUITER_CONTACT.whatsappDisplay}`,
+                `LinkedIn: ${RECRUITER_CONTACT.linkedinProfile}`
+            ].join('\n');
+
+            copyTextToClipboard(formatted).then(() => {
+                if (btnEl) {
+                    const originalHtml = btnEl.innerHTML;
+                    btnEl.classList.add('li-action-copied');
+                    btnEl.innerHTML = '<i class="fa-solid fa-check"></i><span>Copied</span>';
+                    setTimeout(() => {
+                        btnEl.classList.remove('li-action-copied');
+                        btnEl.innerHTML = originalHtml;
+                    }, 2000);
+                }
+                if (typeof window.showSiteToast === 'function') {
+                    window.showSiteToast(`Copied ${post.id} (${post.title}) + contact details to clipboard.`, 'success');
+                }
+            }).catch(() => {
+                if (typeof window.showSiteToast === 'function') {
+                    window.showSiteToast('Unable to access clipboard automatically. Please use Submit Resume / Inquire.', 'error');
+                }
+            });
+        }
+
+        /* ==========================================================================
+           QUICK-SUBMISSION MODAL (#hiringApplyModal)
+           ========================================================================== */
+        let activeApplyPost = null;
+
+        function openHiringApplyModal(reqId) {
+            const post = findPostById(reqId);
+            const modal = document.getElementById('hiringApplyModal');
+            if (!post || !modal) return;
+
+            activeApplyPost = post;
+            document.getElementById('applyModalRoleId').textContent = post.id;
+            document.getElementById('applyModalMeta').textContent = `${post.engagement} • ${post.location} • ${post.workMode}`;
+            document.getElementById('applyModalTitle').textContent = post.title;
+            document.getElementById('applyHiddenRoleId').value = post.id;
+            document.getElementById('applyHiddenRoleTitle').value = post.title;
+
+            syncQuickReachLinks();
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (typeof window.syncBodyScrollLock === 'function') window.syncBodyScrollLock();
+        }
+
+        window.closeHiringApplyModal = function () {
+            const modal = document.getElementById('hiringApplyModal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (typeof window.syncBodyScrollLock === 'function') window.syncBodyScrollLock();
+        };
+
+        function syncQuickReachLinks() {
+            if (!activeApplyPost) return;
+            const name = (document.getElementById('applyName')?.value || '').trim();
+            const contact = (document.getElementById('applyContact')?.value || '').trim();
+            const visa = (document.getElementById('applyVisa')?.value || '').trim();
+            const model = (document.getElementById('applyModel')?.value || '').trim();
+            const resumeUrl = (document.getElementById('applyResumeLink')?.value || '').trim();
+            const notes = (document.getElementById('applyNotes')?.value || '').trim();
+
+            const subject = `Resume Submission [${activeApplyPost.id}] — ${activeApplyPost.title}`;
+            const bodyLines = [
+                `Hi Joel,`,
+                ``,
+                `I am submitting a profile / inquiry for: ${activeApplyPost.title} (${activeApplyPost.id}).`,
+                name ? `Name: ${name}` : null,
+                contact ? `Contact: ${contact}` : null,
+                visa ? `Work Authorization: ${visa}` : null,
+                model ? `Engagement / Rate: ${model}` : `Engagement: ${activeApplyPost.engagement}`,
+                resumeUrl ? `LinkedIn / Resume URL: ${resumeUrl}` : null,
+                notes ? `Notes: ${notes}` : null,
+                ``,
+                `Looking forward to connecting.`
+            ].filter((line) => line !== null).join('\n');
+
+            const emailLink = document.getElementById('applyEmailDirectLink');
+            if (emailLink) {
+                emailLink.href = `mailto:${RECRUITER_CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+            }
+
+            const waLink = document.getElementById('applyWhatsappDirectLink');
+            if (waLink) {
+                waLink.href = `https://wa.me/${RECRUITER_CONTACT.whatsappNumber}?text=${encodeURIComponent(bodyLines)}`;
+            }
+        }
+
+        function handleHiringApplySubmit(event) {
+            event.preventDefault();
+            if (!activeApplyPost) return;
+
+            const name = (document.getElementById('applyName')?.value || '').trim();
+            const contact = (document.getElementById('applyContact')?.value || '').trim();
+            if (!name || !contact) {
+                if (typeof window.showSiteToast === 'function') {
+                    window.showSiteToast('Please enter your name and contact email or phone.', 'error');
+                }
+                return;
+            }
+
+            const submittedRole = `${activeApplyPost.id} — ${activeApplyPost.title}`;
+            document.getElementById('hiringApplyForm').reset();
+            window.closeHiringApplyModal();
+
+            if (typeof window.showSiteToast === 'function') {
+                window.showSiteToast(`Profile inquiry logged for ${submittedRole}. You can also follow up directly at ${RECRUITER_CONTACT.email}.`, 'success');
+            }
+        }
+
+        /* ==========================================================================
+           ADMIN QUICK-COMPOSER MODAL (#postUpdateModal)
+           ========================================================================== */
+        function openPostUpdateModal() {
+            const modal = document.getElementById('postUpdateModal');
+            if (!modal) return;
+
+            const nextNum = String(getAllHiringPosts().length + 1).padStart(2, '0');
+            const idInput = document.getElementById('newPostId');
+            if (idInput && !idInput.value.trim()) {
+                idInput.value = `REQ-2026-${nextNum}`;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (typeof window.syncBodyScrollLock === 'function') window.syncBodyScrollLock();
+        }
+
+        window.closePostUpdateModal = function () {
+            const modal = document.getElementById('postUpdateModal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (typeof window.syncBodyScrollLock === 'function') window.syncBodyScrollLock();
+        };
+
+        function buildNewPostObjectFromForm() {
+            const title = (document.getElementById('newPostTitle')?.value || '').trim();
+            const nextNum = String(getAllHiringPosts().length + 1).padStart(2, '0');
+            const id = (document.getElementById('newPostId')?.value || '').trim() || `REQ-2026-${nextNum}`;
+            const category = document.getElementById('newPostCategory')?.value || 'Data & AI';
+            const engagement = document.getElementById('newPostEngagement')?.value || 'C2C / W2';
+            const location = (document.getElementById('newPostLocation')?.value || '').trim() || 'US • EST / CST';
+            const workMode = document.getElementById('newPostWorkMode')?.value || 'Remote / Hybrid';
+            const rawSkills = (document.getElementById('newPostSkills')?.value || '').trim();
+            const skills = rawSkills.split(',').map((s) => s.trim()).filter(Boolean);
+            const summary = (document.getElementById('newPostSummary')?.value || '').trim();
+
+            const engagementTags = [];
+            if (engagement.includes('C2C')) engagementTags.push('C2C');
+            if (engagement.includes('W2')) engagementTags.push('W2');
+            if (workMode.toLowerCase().includes('remote') || workMode.toLowerCase().includes('hybrid')) {
+                engagementTags.push('Remote / Hybrid');
+            }
+
+            return {
+                id,
+                title,
+                category,
+                engagement,
+                engagementTags,
+                workMode,
+                location,
+                postedAt: 'Posted Just Now',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: skills.length ? skills : ['Enterprise IT'],
+                summary
+            };
+        }
+
+        function handlePublishNewPost(event) {
+            event.preventDefault();
+            const newPost = buildNewPostObjectFromForm();
+            if (!newPost.title || !newPost.summary) {
+                if (typeof window.showSiteToast === 'function') {
+                    window.showSiteToast('Please complete the Job Title and Requirement Summary.', 'error');
+                }
+                return;
+            }
+
+            const existingCustom = loadCustomPosts();
+            existingCustom.unshift(newPost);
+            saveCustomPosts(existingCustom);
+
+            document.getElementById('postUpdateForm').reset();
+            window.closePostUpdateModal();
+            resetAllFilters();
+
+            if (typeof window.showSiteToast === 'function') {
+                window.showSiteToast(`Published "${newPost.title}" (${newPost.id}) live to the Hiring Feed.`, 'success');
+            }
+        }
+
+        function copyNewPostAsJS() {
+            const newPost = buildNewPostObjectFromForm();
+            if (!newPost.title) {
+                if (typeof window.showSiteToast === 'function') {
+                    window.showSiteToast('Enter a Job Title first to generate a JS entry.', 'error');
+                }
+                return;
+            }
+            const jsSnippet = JSON.stringify(newPost, null, 4);
+            copyTextToClipboard(jsSnippet).then(() => {
+                if (typeof window.showSiteToast === 'function') {
+                    window.showSiteToast('Copied JS entry! Paste it into HIRING_UPDATES in updates.html to make it permanent.', 'success');
+                }
+            });
+        }
+
+        function resetCustomHiringPosts() {
+            saveCustomPosts([]);
+            renderHiringFeed();
+            if (typeof window.showSiteToast === 'function') {
+                window.showSiteToast('Restored default 6 verified hiring requisitions.', 'info');
+            }
+        }
+
+        // Backdrop click-to-close for both modals
+        ['hiringApplyModal', 'postUpdateModal'].forEach((modalId) => {
+            const el = document.getElementById(modalId);
+            if (!el) return;
+            el.addEventListener('click', (e) => {
+                if (e.target === el) {
+                    if (modalId === 'hiringApplyModal') window.closeHiringApplyModal();
+                    if (modalId === 'postUpdateModal') window.closePostUpdateModal();
+                }
+            });
+        });
+
+        /* ==========================================================================
+           AMBIENT CURSOR & INITIAL RENDER
+           ========================================================================== */
+        (function initUpdatesBoard() {
+            renderHiringFeed();
+
+            const light = document.querySelector('#cursor-light');
+            if (light && typeof gsap !== 'undefined' && window.innerWidth > 768) {
+                const xTo = gsap.quickTo(light, 'x', { duration: 0.8, ease: 'power3' });
+                const yTo = gsap.quickTo(light, 'y', { duration: 0.8, ease: 'power3' });
+                window.addEventListener('mousemove', (e) => {
+                    xTo(e.clientX - 400);
+                    yTo(e.clientY - 400);
+                }, { passive: true });
+            }
+        })();
+    </script>
+
+    <script src="site-core.js"></script>
 </body>
 </html>
-
