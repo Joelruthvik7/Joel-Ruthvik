@@ -266,16 +266,20 @@
             align-items: center;
             justify-content: center;
             gap: 7px;
-            min-height: 40px;
+            min-height: 42px;
             padding: 9px 14px;
             border-radius: 12px;
             font-size: 10px;
             font-weight: 800;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
+            line-height: 1.2;
+            white-space: nowrap;
+            text-align: center;
             transition: all 0.22s ease;
             cursor: pointer;
             text-decoration: none;
+            box-sizing: border-box;
         }
         .li-action-primary {
             background: linear-gradient(135deg, #2563eb, #3b82f6);
@@ -354,8 +358,9 @@
         @media (max-width: 768px) {
             #cursor-light { display: none !important; }
             .li-post-card { border-radius: 20px; }
-            .li-card-actions { flex-direction: column; }
+            .li-card-actions { flex-direction: column; align-items: stretch; }
             .li-card-actions > * { width: 100%; }
+            .li-action-btn { white-space: normal; }
             .filter-pill { padding: 8px 12px; font-size: 9.5px; }
         }
     </style>
@@ -548,8 +553,8 @@
                     <div class="flex flex-col sm:flex-row lg:flex-col gap-3.5 lg:min-w-[270px] flex-shrink-0">
                         <div class="grid grid-cols-2 gap-3 keep-2-col">
                             <div class="rounded-2xl bg-black/45 border border-blue-500/25 p-4 text-center">
-                                <p id="totalReqsCount" class="text-3xl sm:text-4xl font-black text-white font-heading leading-none">6</p>
-                                <p class="text-[9px] font-extrabold uppercase tracking-[0.16em] text-blue-400 mt-1.5">Active Reqs</p>
+                                <p id="totalReqsCount" class="text-3xl sm:text-4xl font-black text-white font-heading leading-none">15</p>
+                                <p class="text-[9px] font-extrabold uppercase tracking-[0.16em] text-blue-400 mt-1.5">Active Roles</p>
                             </div>
                             <div class="rounded-2xl bg-black/45 border border-emerald-500/25 p-4 text-center">
                                 <p class="text-xl sm:text-2xl font-black text-emerald-400 font-heading leading-none mt-1">EST/CST</p>
@@ -568,7 +573,7 @@
                         </a>
 
                         <a
-                            href="https://www.linkedin.com/in/joelruthvik/recent-activity/all/"
+                            href="https://www.linkedin.com/in/joelruthvik"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 text-[10px] font-extrabold uppercase tracking-[0.14em] transition"
@@ -611,6 +616,7 @@
                         <button type="button" class="engagement-pill" data-engagement="C2C" onclick="setEngagementFilter('C2C')">C2C</button>
                         <button type="button" class="engagement-pill" data-engagement="W2" onclick="setEngagementFilter('W2')">W2</button>
                         <button type="button" class="engagement-pill" data-engagement="Remote / Hybrid" onclick="setEngagementFilter('Remote / Hybrid')">Remote / Hybrid</button>
+                        <button type="button" class="engagement-pill" data-engagement="Onsite" onclick="setEngagementFilter('Onsite')">Onsite</button>
                     </div>
                 </div>
 
@@ -621,26 +627,30 @@
                             <i class="fa-solid fa-layer-group text-[10px]"></i>
                             <span>All Updates</span>
                         </button>
+                        <button type="button" class="filter-pill" data-category="Data & AI" onclick="setCategoryFilter('Data & AI')">
+                            <i class="fa-solid fa-database text-[10px]"></i>
+                            <span>Data &amp; AI</span>
+                        </button>
                         <button type="button" class="filter-pill" data-category="Cloud & DevOps" onclick="setCategoryFilter('Cloud & DevOps')">
                             <i class="fa-solid fa-cloud text-[10px]"></i>
                             <span>Cloud &amp; DevOps</span>
                         </button>
-                        <button type="button" class="filter-pill" data-category="Data & AI" onclick="setCategoryFilter('Data & AI')">
-                            <i class="fa-solid fa-database text-[10px]"></i>
-                            <span>Data &amp; AI</span>
+                        <button type="button" class="filter-pill" data-category="Full Stack & Enterprise" onclick="setCategoryFilter('Full Stack & Enterprise')">
+                            <i class="fa-solid fa-code text-[10px]"></i>
+                            <span>Full Stack &amp; Enterprise</span>
                         </button>
                         <button type="button" class="filter-pill" data-category="Architecture & Strategy" onclick="setCategoryFilter('Architecture & Strategy')">
                             <i class="fa-solid fa-sitemap text-[10px]"></i>
                             <span>Architecture &amp; Strategy</span>
                         </button>
-                        <button type="button" class="filter-pill" data-category="QA & Engineering" onclick="setCategoryFilter('QA & Engineering')">
-                            <i class="fa-solid fa-vial-circle-check text-[10px]"></i>
-                            <span>QA &amp; Engineering</span>
+                        <button type="button" class="filter-pill" data-category="QA & Security" onclick="setCategoryFilter('QA & Security')">
+                            <i class="fa-solid fa-shield-halved text-[10px]"></i>
+                            <span>QA &amp; Security</span>
                         </button>
                     </div>
 
                     <div class="flex items-center gap-3 text-[11px] text-slate-400">
-                        <span id="filteredStatusText">Showing 6 of 6 active requisitions</span>
+                        <span id="filteredStatusText">Showing 15 of 15 active roles</span>
                         <button type="button" id="resetCustomPostsBtn" onclick="resetCustomHiringPosts()" class="hidden text-[10px] font-bold uppercase tracking-wider text-amber-400 hover:text-amber-300 underline">
                             Reset Custom
                         </button>
@@ -658,7 +668,7 @@
                 </div>
                 <h3 class="text-xl font-black text-white mb-2">No Matching Requisitions Found</h3>
                 <p class="text-sm text-slate-400 max-w-md mx-auto mb-6">
-                    Try clearing your search keyword or switching category and engagement filters to view all active US IT openings.
+                    Try clearing your search keyword or switching category and engagement filters to view all 15 active US IT openings.
                 </p>
                 <button type="button" onclick="resetAllFilters()" class="li-action-btn li-action-primary px-6">
                     <i class="fa-solid fa-rotate-left"></i>
@@ -668,40 +678,47 @@
 
             <!-- DIRECT CANDIDATE & BENCH SALES HOTLINE STRIP -->
             <div class="mt-12 glass rounded-[28px] p-6 sm:p-8 border border-blue-500/20">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                    <div>
+                <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+                    <div class="min-w-0 max-w-2xl">
                         <p class="text-[10px] font-black uppercase tracking-[0.22em] text-blue-400 mb-2">Direct Submission Desk</p>
                         <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">
                             Bench Sales Recruiters &amp; Candidates — Fast-Track Your Profile
                         </h2>
-                        <p class="text-sm text-slate-400 mt-2 max-w-2xl">
+                        <p class="text-sm text-slate-400 mt-2">
                             Share updated resumes, visa status, hourly C2C/W2 rate expectations, and LinkedIn profiles directly for rapid EST/CST client submittals.
                         </p>
                     </div>
-                    <div class="flex flex-wrap items-center gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full xl:w-auto xl:min-w-[440px] flex-shrink-0">
                         <a
                             href="mailto:joelruthvik@gmail.com?subject=US%20IT%20Staffing%20%E2%80%94%20Candidate%20Profile%20Submission"
-                            class="li-action-btn li-action-primary px-5"
+                            class="li-action-btn li-action-primary w-full px-4"
                         >
-                            <i class="fa-solid fa-envelope"></i>
+                            <i class="fa-solid fa-envelope flex-shrink-0"></i>
                             <span>joelruthvik@gmail.com</span>
                         </a>
                         <a
-                            href="https://wa.me/918897865414?text=Hi%20Joel%2C%20I%20saw%20your%20Live%20LinkedIn%20Hiring%20Feed%20and%20would%20like%20to%20share%20a%20candidate%20profile."
+                            href="https://wa.me/919666889775?text=Hi%20Joel%2C%20I%20saw%20your%20Live%20LinkedIn%20Hiring%20Feed%20and%20would%20like%20to%20share%20a%20candidate%20profile."
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="li-action-btn li-action-secondary px-5 hover:!border-emerald-500/50 hover:!text-emerald-300"
+                            class="li-action-btn li-action-secondary w-full px-4 hover:!border-emerald-500/50 hover:!text-emerald-300"
                         >
-                            <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
-                            <span>+91 8897865414</span>
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-sm flex-shrink-0"></i>
+                            <span>WhatsApp +91 9666889775</span>
                         </a>
                         <a
-                            href="https://www.linkedin.com/in/joelruthvik/recent-activity/all/"
+                            href="tel:+919666889775"
+                            class="li-action-btn li-action-secondary w-full px-4"
+                        >
+                            <i class="fa-solid fa-phone text-blue-400 text-xs flex-shrink-0"></i>
+                            <span>Call +91 9666889775</span>
+                        </a>
+                        <a
+                            href="https://www.linkedin.com/in/joelruthvik"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="li-action-btn li-action-secondary px-5"
+                            class="li-action-btn li-action-secondary w-full px-4"
                         >
-                            <i class="fa-brands fa-linkedin text-sky-400 text-sm"></i>
+                            <i class="fa-brands fa-linkedin text-sky-400 text-sm flex-shrink-0"></i>
                             <span>LinkedIn Activity &#8599;</span>
                         </a>
                     </div>
@@ -794,13 +811,18 @@
                         </a>
                         <a
                             id="applyWhatsappDirectLink"
-                            href="https://wa.me/918897865414"
+                            href="https://wa.me/919666889775"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="li-action-btn li-action-secondary w-full hover:!border-emerald-500/50 hover:!text-emerald-300"
                         >
                             <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
-                            <span>Send via WhatsApp</span>
+                            <span>WhatsApp +91 9666889775</span>
+                        </a>
+                    </div>
+                    <div class="text-center pt-1">
+                        <a href="tel:+919666889775" class="text-[11px] font-bold text-slate-400 hover:text-blue-400 transition">
+                            <i class="fa-solid fa-phone text-blue-400 mr-1.5"></i>Direct Phone: +91 9666889775
                         </a>
                     </div>
                 </div>
@@ -836,7 +858,7 @@
                     </div>
                     <div>
                         <label for="newPostId" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Role ID</label>
-                        <input type="text" id="newPostId" placeholder="REQ-2026-07" class="os-field" />
+                        <input type="text" id="newPostId" placeholder="REQ-2026-16" class="os-field" />
                     </div>
                 </div>
 
@@ -846,8 +868,9 @@
                         <select id="newPostCategory" class="os-field">
                             <option value="Data & AI">Data &amp; AI</option>
                             <option value="Cloud & DevOps">Cloud &amp; DevOps</option>
+                            <option value="Full Stack & Enterprise">Full Stack &amp; Enterprise</option>
                             <option value="Architecture & Strategy">Architecture &amp; Strategy</option>
-                            <option value="QA & Engineering">QA &amp; Engineering</option>
+                            <option value="QA & Security">QA &amp; Security</option>
                         </select>
                     </div>
                     <div>
@@ -863,14 +886,15 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="newPostLocation" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Location &amp; Timezone</label>
-                        <input type="text" id="newPostLocation" value="US • EST / CST" class="os-field" />
+                        <input type="text" id="newPostLocation" value="Remote (US • EST/CST)" class="os-field" />
                     </div>
                     <div>
                         <label for="newPostWorkMode" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Work Arrangement</label>
                         <select id="newPostWorkMode" class="os-field">
-                            <option value="Remote / Hybrid">Remote / Hybrid</option>
                             <option value="Remote">Remote</option>
-                            <option value="Hybrid">Hybrid</option>
+                            <option value="Remote / Hybrid">Remote / Hybrid</option>
+                            <option value="Onsite / Hybrid">Onsite / Hybrid</option>
+                            <option value="Onsite">Onsite</option>
                         </select>
                     </div>
                 </div>
@@ -913,10 +937,11 @@
             name: 'Thummala Joel Ruthvik',
             headline: 'Talent Acquisition Specialist • US IT Staffing & Recruitment Operations',
             email: 'joelruthvik@gmail.com',
-            whatsappNumber: '918897865414',
-            whatsappDisplay: '+91 8897865414',
+            whatsappNumber: '919666889775',
+            whatsappDisplay: '+91 9666889775',
+            telHref: 'tel:+919666889775',
             linkedinProfile: 'https://www.linkedin.com/in/joelruthvik',
-            linkedinActivity: 'https://www.linkedin.com/in/joelruthvik/recent-activity/all/'
+            linkedinActivity: 'https://www.linkedin.com/in/joelruthvik'
         };
 
         const HIRING_UPDATES = [
@@ -926,77 +951,194 @@
                 category: 'Data & AI',
                 engagement: 'C2C / W2',
                 engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
-                workMode: 'Remote / Hybrid',
-                location: 'US • EST / CST',
+                workMode: 'Remote',
+                location: 'Remote (US • EST/CST)',
                 postedAt: 'Active • Priority Req',
                 visaNote: 'USC / GC / H1B / H4-EAD',
-                skills: ['GCP', 'Looker', 'LookML', 'BigQuery', 'SQL', 'Data Visualization'],
+                skills: ['GCP', 'Looker', 'LookML', 'BigQuery', 'SQL'],
                 summary: 'Seeking a hands-on Forward Deployed Engineer to partner directly with enterprise stakeholders on GCP analytics architecture, LookML semantic modeling, and high-performance BigQuery pipelines. Immediate EST/CST client interviews.'
             },
             {
                 id: 'REQ-2026-02',
-                title: 'Data Engineering Lead / Snowflake Data Modeler',
+                title: 'Forward Deployed Architect (Google Cloud Looker)',
                 category: 'Data & AI',
                 engagement: 'C2C / W2',
                 engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
-                workMode: 'Remote / Hybrid',
-                location: 'US • EST / CST',
+                workMode: 'Remote',
+                location: 'Remote (US • EST/CST)',
                 postedAt: 'Active • Priority Req',
                 visaNote: 'USC / GC / H1B / H4-EAD',
-                skills: ['Snowflake', 'ETL / ELT', 'Data Architecture', 'Data Modeling', 'SQL', 'Python'],
-                summary: 'Hiring a senior Data Engineering Lead & Snowflake Data Modeler to design scalable dimensional data models, optimize Snowpipe/warehouse workloads, and govern enterprise ETL migrations across cloud analytics teams.'
+                skills: ['Looker Activation', 'GCP Data Architecture', 'BigQuery', 'LookML', 'Cloud Analytics'],
+                summary: 'Hiring a senior Forward Deployed Architect specializing in Google Cloud Looker activation, enterprise semantic layer governance, and scalable BigQuery data architectures for multi-business-unit US deployments.'
             },
             {
                 id: 'REQ-2026-03',
-                title: 'Senior DevOps Engineer',
-                category: 'Cloud & DevOps',
+                title: 'Data Engineering Lead / Snowflake Data Modeler',
+                category: 'Data & AI',
                 engagement: 'C2C / W2',
-                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
-                workMode: 'Remote / Hybrid',
-                location: 'US • EST / CST',
-                postedAt: 'Active • Fast Track',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid', 'Onsite'],
+                workMode: 'Onsite / Hybrid',
+                location: 'Houston, TX (Onsite / Hybrid)',
+                postedAt: 'Active • Priority Req',
                 visaNote: 'USC / GC / H1B / H4-EAD',
-                skills: ['AWS', 'Kubernetes', 'Terraform', 'CI/CD', 'Docker', 'GitHub Actions'],
-                summary: 'Looking for a Senior DevOps Engineer experienced in multi-account AWS cloud infrastructure, production EKS/Kubernetes orchestration, modular Terraform IaC, and zero-downtime CI/CD automation for enterprise platforms.'
+                skills: ['Snowflake', 'dbt', 'Dimensional Modeling', 'ETL Pipelines', 'SQL'],
+                summary: 'Leading a Houston-based enterprise data modernization team to design dimensional Snowflake models, build production dbt transformations, and optimize high-throughput ETL/ELT pipelines.'
             },
             {
                 id: 'REQ-2026-04',
-                title: 'Solution Architect / Solution Lead',
+                title: 'Solution Architect / Solution Lead (Project Polaris Analytics)',
                 category: 'Architecture & Strategy',
                 engagement: 'C2C / W2',
-                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
-                workMode: 'Remote / Hybrid',
-                location: 'US • EST / CST',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid', 'Onsite'],
+                workMode: 'Onsite / Hybrid',
+                location: 'Houston, TX (Onsite / Hybrid)',
                 postedAt: 'Active • Enterprise Account',
                 visaNote: 'USC / GC / H1B / H4-EAD',
-                skills: ['Enterprise Cloud', 'Digital Transformation', 'Microservices', 'AWS / Azure', 'API Architecture'],
-                summary: 'Leading enterprise engagement seeking a Solution Architect / Solution Lead to own end-to-end cloud modernization blueprints, technical governance, and executive client discovery across complex digital transformation programs.'
+                skills: ['Enterprise Data', 'Cloud Analytics', 'Solution Governance', 'Architecture Blueprints', 'Stakeholder Leadership'],
+                summary: 'Direct enterprise program (Project Polaris Analytics) seeking a Solution Architect / Solution Lead to own end-to-end cloud analytics design, solution governance, and cross-functional delivery alignment in Houston, TX.'
             },
             {
                 id: 'REQ-2026-05',
                 title: 'IT Change Management Advisor',
                 category: 'Architecture & Strategy',
                 engagement: 'C2C / W2',
-                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
-                workMode: 'Remote / Hybrid',
-                location: 'US • EST / CST',
+                engagementTags: ['C2C', 'W2', 'Onsite'],
+                workMode: 'Onsite',
+                location: 'Houston, TX (Onsite)',
                 postedAt: 'Active • Governance Desk',
                 visaNote: 'USC / GC / H1B / H4-EAD',
-                skills: ['Enterprise Governance', 'Organizational Change', 'ITSM', 'PROSCI / ADKAR', 'Stakeholder Alignment'],
-                summary: 'Experienced IT Change Management Advisor required to drive enterprise technology adoption, CAB/ITSM governance workflows, executive communication plans, and risk mitigation across large-scale US IT rollouts.'
+                skills: ['Prosci ADKAR', 'Enterprise IT Transformation', 'Stakeholder Adoption', 'Change Readiness', 'Executive Comms'],
+                summary: 'Experienced IT Change Management Advisor required onsite in Houston, TX to lead Prosci ADKAR adoption roadmaps, stakeholder readiness assessments, and enterprise IT transformation rollouts.'
             },
             {
                 id: 'REQ-2026-06',
-                title: 'QA Automation Engineer',
-                category: 'QA & Engineering',
+                title: 'Senior DevOps & Kubernetes Engineer',
+                category: 'Cloud & DevOps',
                 engagement: 'C2C / W2',
                 engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
                 workMode: 'Remote / Hybrid',
-                location: 'US • EST / CST',
+                location: 'Remote / Hybrid (EST)',
+                postedAt: 'Active • Fast Track',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: ['AWS', 'EKS / Kubernetes', 'Terraform', 'GitHub Actions', 'CI/CD'],
+                summary: 'Looking for a Senior DevOps & Kubernetes Engineer experienced in multi-account AWS cloud infrastructure, production EKS orchestration, modular Terraform IaC, and automated GitHub Actions CI/CD delivery.'
+            },
+            {
+                id: 'REQ-2026-07',
+                title: 'Cloud Security & IAM Architect',
+                category: 'Cloud & DevOps',
+                engagement: 'C2C / W2',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
+                workMode: 'Hybrid',
+                location: 'Charlotte, NC / Hybrid (EST)',
+                postedAt: 'Active • Financial Services',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: ['Azure / AWS Security', 'Zero Trust', 'IAM', 'SOC2 Compliance', 'Cloud Governance'],
+                summary: 'Enterprise banking & financial technology client seeking a Cloud Security & IAM Architect to enforce Zero Trust controls, federated identity architecture, and continuous SOC2 security compliance across AWS and Azure.'
+            },
+            {
+                id: 'REQ-2026-08',
+                title: 'Senior Site Reliability Engineer (SRE)',
+                category: 'Cloud & DevOps',
+                engagement: 'C2C / W2',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
+                workMode: 'Remote',
+                location: 'Remote (US • CST/EST)',
+                postedAt: 'Active • Fast Track',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: ['Linux', 'Prometheus', 'Grafana', 'Terraform', 'Python', 'AWS'],
+                summary: 'Hiring a Senior SRE to strengthen high-availability production workloads through observability dashboards (Prometheus/Grafana), automated incident remediation in Python, Linux performance tuning, and Terraform IaC.'
+            },
+            {
+                id: 'REQ-2026-09',
+                title: 'Senior Java Full Stack Developer (Microservices)',
+                category: 'Full Stack & Enterprise',
+                engagement: 'C2C / W2',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
+                workMode: 'Hybrid',
+                location: 'Dallas, TX / Hybrid (CST)',
+                postedAt: 'Active • Priority Req',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: ['Java 17', 'Spring Boot', 'React / Angular', 'Kafka', 'AWS'],
+                summary: 'Seeking a Senior Java Full Stack Developer to architect event-driven Spring Boot microservices with Kafka messaging, responsive React/Angular frontends, and cloud-native AWS deployments in Dallas, TX.'
+            },
+            {
+                id: 'REQ-2026-10',
+                title: 'Senior .NET Core & Azure Solutions Developer',
+                category: 'Full Stack & Enterprise',
+                engagement: 'C2C / W2',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
+                workMode: 'Hybrid',
+                location: 'New York, NY / Hybrid (EST)',
+                postedAt: 'Active • Enterprise Account',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: ['C#', '.NET 8', 'Azure Functions', 'SQL Server', 'REST APIs'],
+                summary: 'Hiring a Senior .NET Core & Azure Solutions Developer for a New York enterprise modernization initiative building high-throughput C# / .NET 8 REST APIs, serverless Azure Functions, and optimized SQL Server backends.'
+            },
+            {
+                id: 'REQ-2026-11',
+                title: 'Guidewire PolicyCenter / ClaimCenter Lead',
+                category: 'Full Stack & Enterprise',
+                engagement: 'C2C / W2',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
+                workMode: 'Remote / Hybrid',
+                location: 'Hartford, CT / Remote (EST)',
+                postedAt: 'Active • Insurance Domain',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: ['Guidewire InsuranceSuite', 'Gosu', 'Java', 'P&C Insurance', 'PolicyCenter / ClaimCenter'],
+                summary: 'P&C Insurance technology team looking for a Guidewire PolicyCenter / ClaimCenter Lead skilled in Gosu configuration, Java integration plugins, and InsuranceSuite cloud upgrade initiatives.'
+            },
+            {
+                id: 'REQ-2026-12',
+                title: 'SAP S/4HANA FICO / MM Functional Consultant',
+                category: 'Full Stack & Enterprise',
+                engagement: 'C2C / W2',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
+                workMode: 'Hybrid',
+                location: 'Chicago, IL / Hybrid (CST)',
+                postedAt: 'Active • ERP Transformation',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: ['SAP S/4HANA', 'FICO', 'MM', 'Integration', 'Enterprise Rollouts'],
+                summary: 'Enterprise ERP rollout in Chicago, IL requiring an experienced SAP S/4HANA FICO / MM Functional Consultant to lead finance/procurement configuration, cross-module integration testing, and cutover support.'
+            },
+            {
+                id: 'REQ-2026-13',
+                title: 'Senior Python & GenAI / LLM Engineer',
+                category: 'Data & AI',
+                engagement: 'C2C / W2',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
+                workMode: 'Remote',
+                location: 'Remote (US • EST/PST)',
+                postedAt: 'Active • Hot AI Req',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: ['Python', 'LangChain', 'RAG Pipelines', 'Vector DBs', 'Vertex AI / OpenAI'],
+                summary: 'Building production enterprise generative AI applications — seeking a Senior Python & GenAI Engineer with hands-on experience designing RAG retrieval pipelines, vector database indexing, and Vertex AI / OpenAI orchestration.'
+            },
+            {
+                id: 'REQ-2026-14',
+                title: 'Lead QA Automation Engineer (Playwright & API)',
+                category: 'QA & Security',
+                engagement: 'C2C / W2',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
+                workMode: 'Hybrid',
+                location: 'Atlanta, GA / Hybrid (EST)',
                 postedAt: 'Active • Immediate Interviews',
                 visaNote: 'USC / GC / H1B / H4-EAD',
-                skills: ['Selenium', 'Playwright', 'API Automation', 'REST Assured', 'CI/CD', 'Java / TypeScript'],
-                summary: 'Hiring a QA Automation Engineer proficient in building resilient UI and API test frameworks with Selenium, Playwright, and Postman/REST Assured integrated cleanly into agile CI/CD release pipelines.'
+                skills: ['Playwright', 'Selenium', 'Java / TypeScript', 'REST Assured', 'CI/CD'],
+                summary: 'Hiring a Lead QA Automation Engineer in Atlanta, GA to architect scalable end-to-end UI and API test automation suites using Playwright, Selenium, and REST Assured integrated seamlessly into enterprise CI/CD pipelines.'
+            },
+            {
+                id: 'REQ-2026-15',
+                title: 'Salesforce Technical Architect / Senior Developer',
+                category: 'Full Stack & Enterprise',
+                engagement: 'C2C / W2',
+                engagementTags: ['C2C', 'W2', 'Remote / Hybrid'],
+                workMode: 'Remote',
+                location: 'San Francisco, CA / Remote',
+                postedAt: 'Active • CRM Practice',
+                visaNote: 'USC / GC / H1B / H4-EAD',
+                skills: ['Apex', 'LWC', 'Salesforce CPQ', 'Integration Cloud', 'Enterprise CRM'],
+                summary: 'Seeking a Salesforce Technical Architect / Senior Developer with deep command of Apex, Lightning Web Components (LWC), Salesforce CPQ quoting workflows, and enterprise API Integration Cloud patterns.'
             }
         ];
 
@@ -1048,8 +1190,11 @@
                     return 'bg-indigo-500/15 border-indigo-400/35 text-indigo-300';
                 case 'Cloud & DevOps':
                     return 'bg-sky-500/15 border-sky-400/35 text-sky-300';
+                case 'Full Stack & Enterprise':
+                    return 'bg-amber-500/15 border-amber-400/35 text-amber-300';
                 case 'Architecture & Strategy':
                     return 'bg-violet-500/15 border-violet-400/35 text-violet-300';
+                case 'QA & Security':
                 case 'QA & Engineering':
                     return 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300';
                 default:
@@ -1108,7 +1253,7 @@
 
             const statusEl = document.getElementById('filteredStatusText');
             if (statusEl) {
-                statusEl.textContent = `Showing ${filtered.length} of ${allPosts.length} active requisitions`;
+                statusEl.textContent = `Showing ${filtered.length} of ${allPosts.length} active roles`;
             }
 
             const grid = document.getElementById('hiringFeedGrid');
@@ -1164,7 +1309,7 @@
                                 ${escapeHtml(post.engagement)}
                             </span>
                             <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-[10px] font-bold text-slate-300">
-                                <i class="fa-solid fa-location-dot text-blue-400 mr-1"></i>${escapeHtml(post.location)} • ${escapeHtml(post.workMode)}
+                                <i class="fa-solid fa-location-dot text-blue-400 mr-1"></i>${escapeHtml(post.location)}
                             </span>
                         </div>
 
@@ -1309,7 +1454,7 @@
                 `Direct Submission Contact:`,
                 `${RECRUITER_CONTACT.name} | Talent Acquisition Specialist`,
                 `Email: ${RECRUITER_CONTACT.email}`,
-                `WhatsApp: ${RECRUITER_CONTACT.whatsappDisplay}`,
+                `Phone / WhatsApp: ${RECRUITER_CONTACT.whatsappDisplay}`,
                 `LinkedIn: ${RECRUITER_CONTACT.linkedinProfile}`
             ].join('\n');
 
@@ -1345,7 +1490,7 @@
 
             activeApplyPost = post;
             document.getElementById('applyModalRoleId').textContent = post.id;
-            document.getElementById('applyModalMeta').textContent = `${post.engagement} • ${post.location} • ${post.workMode}`;
+            document.getElementById('applyModalMeta').textContent = `${post.engagement} • ${post.location}`;
             document.getElementById('applyModalTitle').textContent = post.title;
             document.getElementById('applyHiddenRoleId').value = post.id;
             document.getElementById('applyHiddenRoleTitle').value = post.title;
@@ -1467,6 +1612,10 @@
                 engagementTags.push('Remote / Hybrid');
             }
 
+            if (workMode.toLowerCase().includes('onsite')) {
+                engagementTags.push('Onsite');
+            }
+
             return {
                 id,
                 title,
@@ -1525,7 +1674,7 @@
             saveCustomPosts([]);
             renderHiringFeed();
             if (typeof window.showSiteToast === 'function') {
-                window.showSiteToast('Restored default 6 verified hiring requisitions.', 'info');
+                window.showSiteToast('Restored default 15 verified hiring requisitions.', 'info');
             }
         }
 
