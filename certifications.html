@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Joel Ruthvik | Talent Acquisition Manager & Web Designer </title>    
+    <title>Certifications | Joel Ruthvik — Talent Acquisition Specialist & Web Designer</title>    
 
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;900&family=Plus+Jakarta+Sans:wght@300;400;700&family=Inter:wght@400;600;800&family=Poppins:wght@300;400;600;900&display=swap" rel="stylesheet">
@@ -15,8 +15,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
+<style>
         :root {
             --matte-black: #05070a;
             --deep-navy: #0a101f;
@@ -402,12 +401,13 @@ content="https://joelruthvik.com/">
 content="Joel Ruthvik, Talent Acquisition Manager, IT Staffing, Technical Recruitment, Recruitment Operations, Web Designer">
 
 
-<link rel="canonical" href="https://joelruthvik.com/">
+<link rel="canonical" href="https://joelruthvik.com/certifications.html">
 
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="192x192" href="/favicon.png">
+<link rel="stylesheet" href="site-core.css">
 </head>
 <body>
 
@@ -425,14 +425,14 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                 <div class="status-pulse-ring"></div>
                 <div>
                     <h3 class="text-[10px] font-black tracking-[0.2em] text-white uppercase">Joel Intelligence System</h3>
-                    <p class="text-[8px] font-bold text-blue-500 uppercase">OS V3.0.1 // Active Node: About</p>
+                    <p class="text-[8px] font-bold text-blue-500 uppercase">OS V3.0.1 // Active Node: Certifications</p>
                 </div>
             </div>
             <button onclick="closeJoelOS()" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-red-500/20 hover:text-red-500 transition-all"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="os-search-area">
             <div class="os-input-wrapper">
-                <i class="fa-solid fa-sparkles text-blue-500 text-xl"></i>
+                <i class="fa-solid fa-bolt text-blue-500 text-xl"></i>
                 <input type="text" id="os-main-input" placeholder="Ask anything about Joel..." autocomplete="off">
             </div>
             <div id="os-suggestions" class="mt-4 opacity-60"></div>
@@ -446,19 +446,19 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
             <div id="os-init-view">
                 <p class="text-[9px] font-black text-gray-500 uppercase tracking-[0.2em] mb-6">System Directory</p>
                 <div class="os-grid">
-                    <div class="os-card" onclick="handleOSQuery('Go to home')"><i class="fa-solid fa-house"></i><h4>01. Home</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Tell me about yourself')"><i class="fa-solid fa-user-tie"></i><h4>02. About Me</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Show your experience')"><i class="fa-solid fa-briefcase"></i><h4>03. Experience</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('What are your skills?')"><i class="fa-solid fa-microchip"></i><h4>04. Tech Stack</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Who are your clients?')"><i class="fa-solid fa-globe"></i><h4>05. Clients</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Services provide')"><i class="fa-solid fa-handshake"></i><h4>06. Services</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Show web portfolio')"><i class="fa-solid fa-browser"></i><h4>07. Web Portfolio</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Show certifications')"><i class="fa-solid fa-certificate"></i><h4>08. Certs</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Education details')"><i class="fa-solid fa-graduation-cap"></i><h4>09. Education</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Your achievements')"><i class="fa-solid fa-trophy"></i><h4>10. Achievements</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Networking links')"><i class="fa-solid fa-share-nodes"></i><h4>11. Networking</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Latest updates')"><i class="fa-solid fa-newspaper"></i><h4>12. Updates</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('How to contact?')"><i class="fa-solid fa-paper-plane"></i><h4>13. Contact</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('index.html')"><i class="fa-solid fa-house"></i><h4>01. Home</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('about.html')"><i class="fa-solid fa-user-tie"></i><h4>02. About Me</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('experience.html')"><i class="fa-solid fa-briefcase"></i><h4>03. Experience</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('skills.html')"><i class="fa-solid fa-microchip"></i><h4>04. Tech Stack</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('clients.html')"><i class="fa-solid fa-globe"></i><h4>05. Clients</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('services.html')"><i class="fa-solid fa-handshake"></i><h4>06. Services</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('portfolio.html')"><i class="fa-solid fa-laptop-code"></i><h4>07. Web Portfolio</h4></div>
+                    <div class="os-card os-active" onclick="handleOSCardSelect('certifications.html')"><i class="fa-solid fa-certificate"></i><h4>08. Certs</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('education.html')"><i class="fa-solid fa-graduation-cap"></i><h4>09. Education</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('achievements.html')"><i class="fa-solid fa-trophy"></i><h4>10. Achievements</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('networking.html')"><i class="fa-solid fa-share-nodes"></i><h4>11. Networking</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('updates.html')"><i class="fa-solid fa-newspaper"></i><h4>12. Updates</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('contact.html')"><i class="fa-solid fa-paper-plane"></i><h4>13. Contact</h4></div>
                 </div>
             </div>
         </div>
@@ -513,7 +513,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 <a href="clients.html" class="nav-link">Clients & Domains</a>
 <a href="services.html" class="nav-link">Services</a>
 <a href="portfolio.html" class="nav-link">Web Portfolio</a>
-<a href="certifications.html" class="nav-link active">Certifications</a>
+<a href="certifications.html" class="nav-link active" aria-current="page">Certifications</a>
 <a href="education.html" class="nav-link">Education</a>
 <a href="achievements.html" class="nav-link">Achievements</a>
 <a href="networking.html" class="nav-link">Networking</a>
@@ -539,8 +539,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
     <!-- PRESTIGIOUS AWARD HIGHLIGHT -->
     <div class="max-w-7xl mx-auto pb-40">
-    <a href="#"
-   onclick="openCertificate('https://joelruthvik.com/assets/certificates/TeckwizcentricRockstar.jpg'); return false;"
+    <a href="assets/certificates/TeckwizcentricRockstar.jpg"
+   onclick="openCertificate('assets/certificates/TeckwizcentricRockstar.jpg'); return false;"
    class="block group">
 
             <div class="relative glass p-12 lg:p-20 rounded-[4rem] border border-blue-500/30 overflow-hidden transition-all duration-700 hover:border-blue-400 hover:shadow-[0_0_50px_rgba(37,99,235,0.2)]">
@@ -590,8 +590,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             <!-- Cert 1: Google -->
-            <a href="#"
-   onclick="openCertificate('https://joelruthvik7.github.io/Joel-Ruthvik/assets/certificates/AndroidDeveloper.jpg'); return false;"
+            <a href="assets/certificates/AndroidDeveloper.jpg"
+   onclick="openCertificate('assets/certificates/AndroidDeveloper.jpg'); return false;"
    class="cert-card glass p-10 rounded-[3.5rem] border border-white/5 hover:border-blue-500/40 group transition-all duration-500 relative overflow-hidden block">
 
     <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-600/5 blur-3xl group-hover:bg-blue-600/20 transition-all"></div>
@@ -621,8 +621,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 </a>
 
           <!-- Cert 2: Cisco -->
-<a href="#"
-   onclick="openCertificate('https://joelruthvik.com/assets/certificates/CybersecurityEC.jpg'); return false;"
+<a href="assets/certificates/CybersecurityEC.jpg"
+   onclick="openCertificate('assets/certificates/CybersecurityEC.jpg'); return false;"
    class="cert-card glass p-10 rounded-[3.5rem] border border-white/5 hover:border-blue-500/40 group transition-all duration-500 relative overflow-hidden block">
 
                 <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-600/5 blur-3xl group-hover:bg-blue-600/20 transition-all"></div>
@@ -638,8 +638,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
             </a>
 
             <!-- Cert 3: Typing -->
-            <a href="#"
-   onclick="openCertificate('https://joelruthvik.com/assets/certificates/RATATYPE.png'); return false;" class="cert-card glass p-10 rounded-[3.5rem] border border-white/5 hover:border-blue-500/40 group transition-all duration-500 relative overflow-hidden block">
+            <a href="assets/certificates/RATATYPE.png"
+   onclick="openCertificate('assets/certificates/RATATYPE.png'); return false;" class="cert-card glass p-10 rounded-[3.5rem] border border-white/5 hover:border-blue-500/40 group transition-all duration-500 relative overflow-hidden block">
                 <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-600/5 blur-3xl group-hover:bg-blue-600/20 transition-all"></div>
                 <div class="service-icon-box mb-8"><i class="fa-solid fa-keyboard"></i></div>
                 <h3 class="text-2xl font-bold mb-1">Silver Badge Typing</h3>
@@ -653,8 +653,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
             </a>
 
             <!-- Cert 4: EF SET -->
-            <a href="#"
-   onclick="openCertificate('https://joelruthvik.com/assets/certificates/EFSETCertificate.jpg'); return false;" class="cert-card glass p-10 rounded-[3.5rem] border border-white/5 hover:border-blue-500/40 group transition-all duration-500 relative overflow-hidden block">
+            <a href="assets/certificates/EFSETCertificate.jpg"
+   onclick="openCertificate('assets/certificates/EFSETCertificate.jpg'); return false;" class="cert-card glass p-10 rounded-[3.5rem] border border-white/5 hover:border-blue-500/40 group transition-all duration-500 relative overflow-hidden block">
                 <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-600/5 blur-3xl group-hover:bg-blue-600/20 transition-all"></div>
                 <div class="service-icon-box mb-8"><i class="fa-solid fa-earth-americas"></i></div>
                 <h3 class="text-2xl font-bold mb-1">EF SET English Certificate</h3>
@@ -668,8 +668,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
             </a>
 
             <!-- Cert 5: Wheebox -->
-            <a href="#"
-   onclick="openCertificate('https://joelruthvik.com/assets/certificates/WEST.pdf'); return false;" class="cert-card glass p-10 rounded-[3.5rem] border border-white/5 hover:border-blue-500/40 group transition-all duration-500 relative overflow-hidden block">
+            <a href="assets/certificates/WEST.pdf"
+   onclick="openCertificate('assets/certificates/WEST.pdf'); return false;" class="cert-card glass p-10 rounded-[3.5rem] border border-white/5 hover:border-blue-500/40 group transition-all duration-500 relative overflow-hidden block">
                 <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-600/5 blur-3xl group-hover:bg-blue-600/20 transition-all"></div>
                 <div class="service-icon-box mb-8"><i class="fa-solid fa-user-graduate"></i></div>
                 <h3 class="text-2xl font-bold mb-1">Employability Skills Test (WEST)</h3>
@@ -683,8 +683,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
             </a>
 
             <!-- Cert 6: HR Talent Acquisition -->
-            <a href="#"
-   onclick="openCertificate('https://joelruthvik.com/assets/certificates/HR%20Talent%20Acquisition.jpg'); return false;"
+            <a href="assets/certificates/HR%20Talent%20Acquisition.jpg"
+   onclick="openCertificate('assets/certificates/HR%20Talent%20Acquisition.jpg'); return false;"
    class="cert-card glass p-10 rounded-[3.5rem] border border-white/5 hover:border-blue-500/40 group transition-all duration-500 relative overflow-hidden block">
 
                 <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-600/5 blur-3xl group-hover:bg-blue-600/20 transition-all"></div>
@@ -816,13 +816,19 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         }
     });
 
-    // 4. CERTIFICATE MODAL SYSTEM (INTERNAL VIEWER)
+    // 4. CERTIFICATE MODAL SYSTEM (INTERNAL VIEWER FOR IMAGES & PDFS)
     function ensureModalExists() {
         if (!document.getElementById('certificateModal')) {
             const modalHTML = `
-                <div id="certificateModal" class="fixed inset-0 bg-black/95 z-[9999] hidden items-center justify-center p-6 backdrop-blur-xl">
-                    <button onclick="closeCertificate()" class="absolute top-8 right-8 text-white text-6xl hover:text-blue-500 transition-all z-[10000]">&times;</button>
-                    <img id="certificateImage" src="" class="max-w-full max-h-[90vh] rounded-2xl shadow-[0_0_50px_rgba(59,130,246,0.3)] border border-white/10 object-contain">
+                <div id="certificateModal" class="fixed inset-0 bg-black/95 z-[9999] hidden items-center justify-center p-4 sm:p-6 backdrop-blur-xl">
+                    <button type="button" onclick="closeCertificate()" aria-label="Close Certificate" class="absolute top-5 right-5 w-12 h-12 rounded-full bg-white/10 text-white text-3xl hover:text-blue-400 transition-all z-[10000] flex items-center justify-center">&times;</button>
+                    <img id="certificateImage" src="" alt="Certificate Preview" class="hidden max-w-full max-h-[88vh] rounded-2xl shadow-[0_0_50px_rgba(59,130,246,0.3)] border border-white/10 object-contain">
+                    <div id="certificatePdfWrap" class="hidden w-full max-w-4xl h-[82vh] flex-col gap-3">
+                        <iframe id="certificatePdfFrame" src="" title="Certificate Document" class="w-full flex-1 rounded-2xl border border-white/10 bg-white"></iframe>
+                        <div class="text-center">
+                            <a id="certificatePdfDownload" href="" download class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold uppercase tracking-widest px-6 py-3 rounded-xl transition"><i class="fa-solid fa-download"></i> Download Certificate PDF</a>
+                        </div>
+                    </div>
                 </div>
             `;
             document.body.insertAdjacentHTML('beforeend', modalHTML);
@@ -835,22 +841,40 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
     function openCertificate(src) {
         ensureModalExists();
-        if (src.toLowerCase().endsWith('.pdf')) {
-            window.open(src, '_blank');
-            return;
-        }
         const modal = document.getElementById('certificateModal');
         const modalImg = document.getElementById('certificateImage');
-        modalImg.src = src;
+        const pdfWrap = document.getElementById('certificatePdfWrap');
+        const pdfFrame = document.getElementById('certificatePdfFrame');
+        const pdfDownload = document.getElementById('certificatePdfDownload');
+
+        if (src.toLowerCase().endsWith('.pdf')) {
+            modalImg.classList.add('hidden');
+            pdfWrap.classList.remove('hidden');
+            pdfWrap.classList.add('flex');
+            pdfFrame.src = src;
+            pdfDownload.href = src;
+        } else {
+            pdfWrap.classList.add('hidden');
+            pdfWrap.classList.remove('flex');
+            pdfFrame.src = '';
+            modalImg.src = src;
+            modalImg.classList.remove('hidden');
+        }
+
         modal.classList.remove('hidden');
         modal.classList.add('flex');
-        gsap.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.5 });
+        if (typeof window.syncBodyScrollLock === 'function') window.syncBodyScrollLock();
+        gsap.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.35 });
     }
 
     function closeCertificate() {
         const modal = document.getElementById('certificateModal');
+        if (!modal) return;
         modal.classList.add('hidden');
         modal.classList.remove('flex');
+        const pdfFrame = document.getElementById('certificatePdfFrame');
+        if (pdfFrame) pdfFrame.src = '';
+        if (typeof window.syncBodyScrollLock === 'function') window.syncBodyScrollLock();
     }
 
     // 5. CORE ANIMATION ENGINE (FIXED: NO HIDDEN STATES)
@@ -996,88 +1020,7 @@ optimizeCertificationsMobile();
 </script>
 
 
-<script>
-
-/* =============================================================== */
-/* NEW CODE ADDED - 11 JULY 2024 : JOEL AI OPERATING SYSTEM START */
-/* =============================================================== */
-const JOEL_INTEL = [
-    { id: "index.html", keywords: ["home", "main", "start"], answer: "Heading to the Command Center home page.", actions: ["Go Home"] },
-    { id: "about.html", keywords: ["about", "bio", "who is"], answer: "You are currently on the About Me node. Joel is an Executive TA Manager.", actions: ["Stay Here"] },
-    { id: "experience.html", keywords: ["experience", "years", "work", "career"], answer: "Joel has 7+ years in IT Staffing and Talent Acquisition.", actions: ["View Experience"] },
-    { id: "skills.html", keywords: ["skills", "expertise", "tech stack"], answer: "Expertise in Recruitment Operations and High-End Web Design.", actions: ["View Skills"] },
-    { id: "clients.html", keywords: ["clients", "domains", "industries"], answer: "Delivered solutions for IBM, Capgemini, and Barclays.", actions: ["View Clients"] },
-    { id: "services.html", keywords: ["services", "hire", "consulting"], answer: "Providing Recruitment Strategy and Premium Web Development.", actions: ["View Services"] },
-    { id: "portfolio.html", keywords: ["portfolio", "projects", "web"], answer: "Explore Joel's interactive digital missions and web builds.", actions: ["View Portfolio"] },
-    { id: "certifications.html", keywords: ["certifications", "certs", "certified"], answer: "View Joel's credentials in Talent Management and Web Tech.", actions: ["View Certs"] },
-    { id: "education.html", keywords: ["education", "degree", "university"], answer: "Academic foundation in IT and Human Resources.", actions: ["View Education"] },
-    { id: "achievements.html", keywords: ["achievements", "awards", "success"], answer: "Top Performer recognized for recruitment excellence.", actions: ["View Achievements"] },
-    { id: "networking.html", keywords: ["networking", "social", "linkedin"], answer: "Connect with Joel on LinkedIn (15k+ professionals).", actions: ["View Networking"] },
-    { id: "updates.html", keywords: ["updates", "insights", "blog"], answer: "Read the latest insights on AI Staffing and UI trends.", actions: ["View Updates"] },
-    { id: "contact.html", keywords: ["contact", "email", "reach"], answer: "Initiate secure transmission via the contact form.", actions: ["View Contact"] }
-];
-
-let osMemory = null;
-const SUGGESTIONS = ["How many years of experience?", "Show me your web portfolio", "Contact information", "Tell me about Joel"];
-
-function openJoelOS() {
-    const os = document.getElementById('joel-ai-os');
-    os.style.display = 'flex';
-    gsap.to(os, { opacity: 1, duration: 0.4 });
-    gsap.fromTo("#os-modal", { scale: 0.9, y: 30, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.6, ease: "expo.out" });
-    setTimeout(() => document.getElementById('os-main-input').focus(), 300);
-    renderSuggestions();
-}
-
-function closeJoelOS() {
-    const os = document.getElementById('joel-ai-os');
-    gsap.to("#os-modal", { scale: 0.95, y: 20, opacity: 0, duration: 0.3 });
-    gsap.to(os, { opacity: 0, duration: 0.3, delay: 0.1, onComplete: () => { os.style.display = 'none'; resetOS(); }});
-}
-
-function renderSuggestions() {
-    document.getElementById('os-suggestions').innerHTML = SUGGESTIONS.map(s => `<span class="suggestion-pill" onclick="handleOSQuery('${s}')">${s}</span>`).join('');
-}
-
-function handleOSQuery(query) {
-    document.getElementById('os-main-input').value = query;
-    const loader = document.getElementById('os-loader'), textT = document.getElementById('os-text-target'), linksT = document.getElementById('os-action-links'), initV = document.getElementById('os-init-view'), respB = document.getElementById('os-response-block');
-    initV.style.display = 'none'; respB.style.display = 'block'; textT.innerHTML = ""; linksT.innerHTML = ""; loader.style.display = 'flex';
-
-    setTimeout(() => {
-        loader.style.display = 'none';
-        const q = query.toLowerCase();
-        let match = JOEL_INTEL.find(n => q.includes(n.id.split('.')[0]) || n.keywords.some(k => q.includes(k)));
-        
-        if (match) {
-            osMemory = match.id;
-            gsap.to(textT, { duration: 1, text: match.answer });
-            const btn = document.createElement('button');
-            btn.className = "bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-black px-6 py-3 rounded-xl transition uppercase tracking-widest mt-4";
-            btn.innerHTML = `<i class="fa-solid fa-arrow-right mr-2"></i> ${match.actions[0]}`;
-            btn.onclick = () => { window.location.href = match.id; };
-            linksT.appendChild(btn);
-        } else {
-            gsap.to(textT, { duration: 1, text: "I couldn't find that in my database. Try asking about skills or experience." });
-        }
-    }, 800);
-}
-
-function resetOS() {
-    document.getElementById('os-main-input').value = "";
-    document.getElementById('os-response-block').style.display = 'none';
-    document.getElementById('os-init-view').style.display = 'block';
-}
-
-document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openJoelOS(); }
-    if (e.key === 'Escape') closeJoelOS();
-    if (e.key === 'Enter' && document.activeElement.id === 'os-main-input') { handleOSQuery(document.activeElement.value); }
-});
-/* =============================================================== */
-/* NEW CODE ADDED - 11 JULY 2024 : JOEL AI OPERATING SYSTEM END */
-/* =============================================================== */
-</script>
+<script src="site-core.js"></script>
 
 </body>
 </html>

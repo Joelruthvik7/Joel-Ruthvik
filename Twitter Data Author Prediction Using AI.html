@@ -339,6 +339,7 @@
             .confidence-meter { width: 150px; height: 150px; }
             .confidence-val { font-size: 1.8rem; }
             .scan-line { display: none; } /* Better performance on mobile */
+            #analyze-btn { padding: 16px 24px; font-size: 0.95rem; letter-spacing: 2px; white-space: normal; }
         }
 
         /* Safari smooth scroll fix */
@@ -533,7 +534,18 @@
         document.getElementById('analyze-btn').onclick = () => {
             const t1 = document.getElementById('textA').value;
             const t2 = document.getElementById('textB').value;
-            if(!t1.trim() || !t2.trim()) return alert("System requires dual text input for Manhattan Probe.");
+            let errEl = document.getElementById('probe-error-banner');
+            if (!t1.trim() || !t2.trim()) {
+                if (!errEl) {
+                    errEl = document.createElement('p');
+                    errEl.id = 'probe-error-banner';
+                    errEl.style.cssText = 'color:#f87171;font-size:0.85rem;margin-top:10px;text-align:center;font-weight:600;';
+                    document.getElementById('analyze-btn').insertAdjacentElement('afterend', errEl);
+                }
+                errEl.textContent = "System requires dual text input for Manhattan Probe.";
+                return;
+            }
+            if (errEl) errEl.textContent = "";
 
             startProcessing();
         };

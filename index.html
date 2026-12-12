@@ -13,7 +13,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
     <style>
         :root {
@@ -595,6 +594,7 @@ content="Joel Ruthvik, Talent Acquisition Manager, IT Staffing, Technical Recrui
 
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="site-core.css">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" sizes="192x192" href="favicon.png">
 </head>
@@ -657,14 +657,14 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                 <div class="status-pulse-ring"></div>
                 <div>
                     <h3 class="text-[10px] font-black tracking-[0.2em] text-white uppercase">Joel Intelligence System</h3>
-                    <p class="text-[8px] font-bold text-blue-500 uppercase">OS V3.0.1 // Active Node: About</p>
+                    <p class="text-[8px] font-bold text-blue-500 uppercase">OS V3.0.1 // Active Node: Home</p>
                 </div>
             </div>
-            <button onclick="closeJoelOS()" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-red-500/20 hover:text-red-500 transition-all"><i class="fa-solid fa-xmark"></i></button>
+            <button onclick="closeJoelOS()" aria-label="Close Joel Intelligence System" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-red-500/20 hover:text-red-500 transition-all"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="os-search-area">
             <div class="os-input-wrapper">
-                <i class="fa-solid fa-sparkles text-blue-500 text-xl"></i>
+                <i class="fa-solid fa-bolt text-blue-500 text-xl"></i>
                 <input type="text" id="os-main-input" placeholder="Ask anything about Joel..." autocomplete="off">
             </div>
             <div id="os-suggestions" class="mt-4 opacity-60"></div>
@@ -678,19 +678,19 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
             <div id="os-init-view">
                 <p class="text-[9px] font-black text-gray-500 uppercase tracking-[0.2em] mb-6">System Directory</p>
                 <div class="os-grid">
-                    <div class="os-card" onclick="handleOSQuery('Go to home')"><i class="fa-solid fa-house"></i><h4>01. Home</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Tell me about yourself')"><i class="fa-solid fa-user-tie"></i><h4>02. About Me</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Show your experience')"><i class="fa-solid fa-briefcase"></i><h4>03. Experience</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('What are your skills?')"><i class="fa-solid fa-microchip"></i><h4>04. Tech Stack</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Who are your clients?')"><i class="fa-solid fa-globe"></i><h4>05. Clients</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Services provide')"><i class="fa-solid fa-handshake"></i><h4>06. Services</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Show web portfolio')"><i class="fa-solid fa-browser"></i><h4>07. Web Portfolio</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Show certifications')"><i class="fa-solid fa-certificate"></i><h4>08. Certs</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Education details')"><i class="fa-solid fa-graduation-cap"></i><h4>09. Education</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Your achievements')"><i class="fa-solid fa-trophy"></i><h4>10. Achievements</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Networking links')"><i class="fa-solid fa-share-nodes"></i><h4>11. Networking</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Latest updates')"><i class="fa-solid fa-newspaper"></i><h4>12. Updates</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('How to contact?')"><i class="fa-solid fa-paper-plane"></i><h4>13. Contact</h4></div>
+                    <div class="os-card os-active" onclick="handleOSCardSelect('index.html')"><i class="fa-solid fa-house"></i><h4>01. Home</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('about.html')"><i class="fa-solid fa-user-tie"></i><h4>02. About Me</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('experience.html')"><i class="fa-solid fa-briefcase"></i><h4>03. Experience</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('skills.html')"><i class="fa-solid fa-microchip"></i><h4>04. Tech Stack</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('clients.html')"><i class="fa-solid fa-globe"></i><h4>05. Clients</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('services.html')"><i class="fa-solid fa-handshake"></i><h4>06. Services</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('portfolio.html')"><i class="fa-solid fa-laptop-code"></i><h4>07. Web Portfolio</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('certifications.html')"><i class="fa-solid fa-certificate"></i><h4>08. Certs</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('education.html')"><i class="fa-solid fa-graduation-cap"></i><h4>09. Education</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('achievements.html')"><i class="fa-solid fa-trophy"></i><h4>10. Achievements</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('networking.html')"><i class="fa-solid fa-share-nodes"></i><h4>11. Networking</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('updates.html')"><i class="fa-solid fa-newspaper"></i><h4>12. Updates</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('contact.html')"><i class="fa-solid fa-paper-plane"></i><h4>13. Contact</h4></div>
                 </div>
             </div>
         </div>
@@ -744,7 +744,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         </div>
         <div class="overflow-x-auto border-t border-white/5 bg-black/20 no-scrollbar">
 <div class="flex px-8 py-3 space-x-10 min-w-max">
-<a href="index.html" class="nav-link">Home</a>
+<a href="index.html" class="nav-link active" aria-current="page">Home</a>
 <a href="about.html" class="nav-link">About Me</a>
 <a href="experience.html" class="nav-link">Experience</a>
 <a href="skills.html" class="nav-link">Skills</a>
@@ -776,9 +776,9 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                 <h2 class="text-2xl font-light text-gray-400">Talent Acquisition Specialist | Web Designer & Developer</h2>
                 <div class="max-w-xl">
                     <p class="text-lg text-blue-400 font-medium mb-6 min-h-[4em] italic">“<span id="typing-hero"></span>”</p>
-                    <p id="hero-paragraph" class="text-gray-400 text-sm leading-relaxed opacity-0">Results-driven Talent Acquisition Specialist with extensive expertise in IT Staffing, Technical Recruitment, Recruitment Operations, and Enterprise Hiring Solutions. Experienced in Fortune 500 lifecycles for IBM, Capgemini, Barclays, and Comcast.</p>
+                    <p id="hero-paragraph" class="text-gray-400 text-sm leading-relaxed opacity-0">Results-driven Talent Acquisition Specialist with extensive expertise in IT Staffing, Technical Recruitment, Recruitment Operations, and Enterprise Hiring Solutions. Experienced in Fortune 500 lifecycles for Tata Elxsi, IBM, Capgemini, Barclays, and Comcast.</p>
                 </div>
-                <div class="flex flex-wrap gap-4 pt-6"><button onclick="showPage('experience')" class="bg-blue-600 px-8 py-3 rounded-xl font-bold uppercase text-[10px] tracking-widest shadow-xl shadow-blue-600/30">Explore Portfolio</button><button class="glass px-8 py-3 rounded-xl font-bold uppercase text-[10px] tracking-widest">View Resume</button></div>
+                <div class="flex flex-wrap gap-4 pt-6"><a href="portfolio.html" class="bg-blue-600 hover:bg-blue-500 transition px-8 py-3 rounded-xl font-bold uppercase text-[10px] tracking-widest shadow-xl shadow-blue-600/30 inline-flex items-center justify-center">Explore Portfolio</a><button type="button" onclick="openResumeModal()" class="glass hover:bg-white/10 transition px-8 py-3 rounded-xl font-bold uppercase text-[10px] tracking-widest inline-flex items-center justify-center gap-2"><i class="fa-solid fa-file-lines text-blue-400"></i> View Resume</button></div>
             </div>
         </div>
         <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8 mt-32 border-t border-white/5 pt-16">
@@ -832,7 +832,7 @@ Head of Operations, VentleyTech LLC" class="mt-5 text-blue-500 text-sm font-semi
                         <div>
                             <h4 class="font-bold text-lg">Abhilash Reddy</h4>
                             <p class="text-blue-500 text-sm">Head of Operations (HR and Accounts)</p>
-                            <p class="text-gray-500 text-xs">VentlyTech LLC</p>
+                            <p class="text-gray-500 text-xs">VentleyTech LLC</p>
                         </div>
                     </div>
                     <p class="text-gray-400 italic text-sm leading-relaxed">"I have had the pleasure of working with Joel Ruthvik, and I can confidently say that he is an outstanding Talent Acquisition Specialist. His ability to handle teams effortlessly and foster a positive work environment truly sets him apart."</p>
@@ -980,11 +980,81 @@ Joel helped recruit a number of people on my team. I appreciate his drive and pa
             </div>
 
 			<!-- TESTIMONIAL POPUP -->
-    <div id="testimonialModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-[9999] p-6">
-        <div class="glass max-w-3xl w-full rounded-[30px] p-8 relative">
-            <button onclick="closeTestimonial()" class="absolute top-5 right-5 text-2xl text-white">✕</button>
-            <h3 class="text-3xl font-black mb-6 text-blue-500">Professional Recommendation</h3>
-            <div id="testimonialContent" class="text-gray-300 leading-relaxed max-h-[70vh] overflow-y-auto pr-4"></div>
+    <div id="testimonialModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-[9999] p-4 sm:p-6">
+        <div class="glass max-w-3xl w-full rounded-[30px] p-6 sm:p-8 relative bg-[#0a101f]/95 border border-blue-500/25">
+            <button type="button" onclick="closeTestimonial()" aria-label="Close Recommendation" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/5 hover:bg-red-500/20 flex items-center justify-center text-xl text-white transition">✕</button>
+            <h3 class="text-2xl sm:text-3xl font-black mb-5 text-blue-500 pr-12">Professional Recommendation</h3>
+            <div id="testimonialContent" class="text-gray-300 leading-relaxed max-h-[68vh] overflow-y-auto pr-2 whitespace-pre-line text-sm sm:text-base"></div>
+        </div>
+    </div>
+
+    <!-- RESUME PREVIEW MODAL -->
+    <div id="resumeModal" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden items-center justify-center z-[9999] p-3 sm:p-6">
+        <div class="glass max-w-4xl w-full rounded-[28px] bg-[#070c17]/95 border border-blue-500/30 overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="flex items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-white/10 bg-white/[0.02]">
+                <div>
+                    <p class="text-[10px] font-black uppercase tracking-[0.25em] text-blue-400">Verified Executive Resume</p>
+                    <h3 class="text-lg sm:text-2xl font-black text-white">THUMMALA JOEL RUTHVIK</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="experience.html" class="hidden sm:inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-black uppercase tracking-widest px-4 py-2.5 rounded-xl transition">Full Experience <i class="fa-solid fa-arrow-right"></i></a>
+                    <button type="button" onclick="window.print()" class="glass hover:bg-white/10 text-white text-[10px] font-bold uppercase tracking-widest px-4 py-2.5 min-h-[44px] rounded-xl transition inline-flex items-center gap-2"><i class="fa-solid fa-print text-blue-400"></i> <span class="hidden sm:inline">Print / PDF</span></button>
+                    <button type="button" onclick="closeResumeModal()" aria-label="Close Resume Preview" class="w-11 h-11 rounded-full bg-white/5 hover:bg-red-500/20 hover:text-red-400 flex items-center justify-center text-white transition"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div class="overflow-y-auto p-5 sm:p-8 space-y-6 text-left">
+                <div class="flex flex-wrap gap-3 text-xs text-gray-300 border-b border-white/10 pb-5">
+                    <span class="exp-meta-pill"><i class="fa-solid fa-briefcase text-blue-400"></i> Talent Acquisition Specialist &amp; Web Designer</span>
+                    <span class="exp-meta-pill"><i class="fa-solid fa-envelope text-blue-400"></i> hello@joelruthvik.com</span>
+                    <span class="exp-meta-pill"><i class="fa-solid fa-phone text-blue-400"></i> +91 9666889775</span>
+                </div>
+                <div>
+                    <h4 class="text-xs font-black uppercase tracking-[0.2em] text-blue-400 mb-3">Professional Experience</h4>
+                    <div class="space-y-5">
+                        <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-white/10">
+                            <div class="flex flex-wrap justify-between gap-2 mb-2">
+                                <h5 class="font-black text-white text-sm sm:text-base">INFRONEX DIGITAL SYSTEMS PRIVATE LIMITED (VentleyTech LLC, PA)</h5>
+                                <span class="text-[11px] font-bold text-blue-400">Hyderabad | Aug 2024 – Present</span>
+                            </div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Talent Acquisition Specialist</p>
+                            <ul class="exp-bullet-list !mb-0">
+                                <li>Manage recruitment activities for US IT staffing requirements, supporting client accounts including Tata Elxsi, IBM, Capgemini, Barclays, and Comcast.</li>
+                                <li>Partner with account managers and client stakeholders on role requirements, pipelines (Dice, Monster, LinkedIn, CareerBuilder), technical screening, EST/CST interview coordination, C2C/W2 negotiations, onboarding compliance, and mentoring junior recruiters.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-white/10">
+                            <div class="flex flex-wrap justify-between gap-2 mb-2">
+                                <h5 class="font-black text-white text-sm sm:text-base">TECKWIZCENTRIC (OPC) PRIVATE LIMITED</h5>
+                                <span class="text-[11px] font-bold text-blue-400">Vijayawada | June 2022 – Aug 2024</span>
+                            </div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Talent Acquisition Specialist</p>
+                            <ul class="exp-bullet-list !mb-0">
+                                <li>Supported recruitment and people operations, initial recruiter interviews, onboarding, background verification, OPT/CPT/internship offer letters, HR/Legal/Immigration/Payroll coordination, consultant self-marketing, LinkedIn/Instagram hiring content, PF/ESI administration, and Otter.ai workflow training.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-white/10">
+                            <div class="flex flex-wrap justify-between gap-2 mb-2">
+                                <h5 class="font-black text-white text-sm sm:text-base">SOFTWORLD TECHNOLOGIES</h5>
+                                <span class="text-[11px] font-bold text-blue-400">Vijayawada | Aug 2019 – June 2022</span>
+                            </div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Talent Acquisition Specialist</p>
+                            <ul class="exp-bullet-list !mb-0">
+                                <li>Sourced, qualified, and marketed IT bench consultants for US IT staffing C2C/W2 opportunities across Dice, Corp-to-Corp, Monster, CareerBuilder, and LinkedIn; also provided systems administration support.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10">
+                        <h4 class="text-xs font-black uppercase tracking-[0.2em] text-blue-400 mb-2">Enterprise Accounts</h4>
+                        <p class="text-sm text-gray-300">Tata Elxsi, Barclays, IBM, Capgemini, Comcast</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10">
+                        <h4 class="text-xs font-black uppercase tracking-[0.2em] text-blue-400 mb-2">Education</h4>
+                        <p class="text-sm text-gray-300">B.Tech CSE (2020) • B.A. Psychology (Expected 2026)</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
         </section>	
@@ -1022,55 +1092,23 @@ Joel helped recruit a number of people on my team. I appreciate his drive and pa
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
-
     <footer class="py-12 text-center text-gray-600 text-[10px] font-bold uppercase tracking-[0.5em] border-t border-white/5">
         <p>© THUMMALA JOEL RUTHVIK • RECRUITMENT EXCELLENCE</p>
     </footer>
 
-
 <script>
-
 gsap.registerPlugin(ScrollTrigger, TextPlugin);
 
-        function showPage(pageId) {
-            const pages = document.querySelectorAll('.page');
-            const navLinks = document.querySelectorAll('.nav-link');
-            gsap.to('.active-page', {
-                opacity: 0, y: 15, duration: 0.3,
-                onComplete: () => {
-                    pages.forEach(p => p.classList.remove('active-page'));
-                    navLinks.forEach(l => l.classList.remove('active'));
-                    document.getElementById(pageId).classList.add('active-page');
-                    const link = document.querySelector(`[data-page="${pageId}"]`);
-                    if(link) link.classList.add('active');
-                    gsap.fromTo(document.getElementById(pageId), { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5 });
-                    window.scrollTo(0, 0);
-                    if(pageId === 'home') runHomeAnimations();
-                    if(pageId === 'skills') runSkillsAnimations();
-		    if(pageId === 'clients') runClientsAnimations();
-                    if(pageId === 'services') runServicesAnimations();
-		    if(pageId === 'web-portfolio') runWebPortfolioAnimations();
-                    if(pageId === 'certifications') runCertificationsAnimations();
-                    if(pageId === 'education') runEducationAnimations();
-		    if(pageId === 'contact') runContactAnimations();
-	            if(pageId === 'experience') setTimeout(runExperienceMuseumAnimations, 300);                    
-		    window.scrollTo(0, 0);
-                }
-            });
-        }
-
-    function runHomeAnimations() {
-
+function runHomeAnimations() {
+    const typingEl = document.getElementById("typing-hero");
+    if (!typingEl) return;
     gsap.killTweensOf("#typing-hero");
-
-    document.getElementById("typing-hero").textContent = "";
-
+    typingEl.textContent = "";
     gsap.to("#typing-hero", {
         duration: 3,
         text: "Bridging the gap between top-tier tech talent and industry leaders. 7+ years of expertise in IT Staffing.",
         ease: "none"
     });
-
     gsap.to("#hero-paragraph", {
         opacity: 1,
         y: 0,
@@ -1079,542 +1117,118 @@ gsap.registerPlugin(ScrollTrigger, TextPlugin);
     });
 }
 
-        function runSkillsAnimations() {
-            gsap.from(".reveal-text", { y: 100, opacity: 0, duration: 1, ease: "power4.out" });
-            gsap.from(".reveal-sub", { y: 20, opacity: 0, duration: 1, delay: 0.3 });
-            
-            // Animate progress bars
-            gsap.utils.toArray('.skill-progress-fill').forEach(bar => {
-                const targetWidth = bar.style.width;
-                bar.style.width = '0%';
-                gsap.to(bar, { width: targetWidth, duration: 2, ease: "power2.out", scrollTrigger: bar });
-            });
-
-            // Animate circular skills
-            gsap.utils.toArray('.skill-circle').forEach(circle => {
-                const offset = circle.getAttribute('stroke-dashoffset');
-                circle.style.strokeDashoffset = "364.4";
-                gsap.to(circle, { strokeDashoffset: offset, duration: 2, ease: "power2.out", scrollTrigger: circle });
-            });
-        }
-
-function runClientsAnimations() {
-
-    gsap.from(".client-title", {
-        y: 80,
-        opacity: 0,
-        duration: 1,
-        ease: "power4.out"
-    });
-
-    gsap.from(".client-reveal-card", {
-        y: 80,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.2,
-        ease: "power3.out"
-    });
-
-    gsap.from(".domain-grid-card", {
-        scale: 0.8,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.2,
-        ease: "back.out(1.7)"
-    });
-
+function openTestimonial(btn) {
+    const modal = document.getElementById('testimonialModal');
+    const content = document.getElementById('testimonialContent');
+    if (!modal || !content) return;
+    content.innerText = btn.getAttribute('data-fulltext') || '';
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    if (typeof window.syncBodyScrollLock === 'function') window.syncBodyScrollLock();
 }
 
-        function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+function closeTestimonial() {
+    const modal = document.getElementById('testimonialModal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    if (typeof window.syncBodyScrollLock === 'function') window.syncBodyScrollLock();
+}
 
-        document.addEventListener('mousemove', (e) => {
-            gsap.to('#cursor-light', { x: e.clientX - 400, y: e.clientY - 400, duration: 2 });
-        });
+function openResumeModal() {
+    const modal = document.getElementById('resumeModal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    if (typeof window.syncBodyScrollLock === 'function') window.syncBodyScrollLock();
+}
 
-        window.addEventListener("load", () => {
-
-    if(document.getElementById("typing-hero")){
-        runHomeAnimations();
-    }
-
-});
-
-function runServicesAnimations() {
-
-    gsap.from(".service-main-title", {y: 80,opacity: 0,duration: 1.2,ease: "power4.out"
-    });
-
-gsap.from(".service-hero-title", { y: 120, opacity: 0, duration: 1.5, ease: "power4.out" });
-            gsap.from(".reveal-service-sub", { opacity: 0, y: 40, duration: 1.2, delay: 0.4 });
-            
-gsap.from(".service-reveal-card", {opacity: 0,y: 100,duration: 1,stagger: 0.15,ease: "power3.out", clearProps: "opacity,transform"
-});
-            
-gsap.from(".animated-skill-border", {
-                opacity: 0, y: 50, duration: 0.8, stagger: 0.05, ease: "power3.out"
-            });
-            gsap.from(".stat-card", {
-                scale: 0.5, opacity: 0, duration: 1, stagger: 0.2, ease: "power4.out"
-            });
-            gsap.from(".service-quote", {
-                opacity: 0, scale: 0.9, duration: 2, ease: "power2.out"
-            });
-        }
-
-
-
-function runCertificationsAnimations() {
-
-```
-gsap.killTweensOf(".cert-hero-title");
-gsap.killTweensOf(".reveal-cert-sub");
-gsap.killTweensOf(".cert-card");
-
-gsap.set(".cert-hero-title", {
-    opacity: 0,
-    y: 100
-});
-
-gsap.set(".reveal-cert-sub", {
-    opacity: 0,
-    y: 40
-});
-
-gsap.set(".cert-card", {
-    opacity: 0,y: 80,scale: 0.8
-});
-
-gsap.to(".cert-hero-title", {
-    opacity: 1,y: 0,duration: 1.4,ease: "power4.out"
-});
-
-gsap.to(".reveal-cert-sub", {
-    opacity: 1,y: 0,duration: 1,delay: 0.3,ease: "power3.out"
-});
-
-gsap.to(".cert-card", {
-    opacity: 1,y: 0,scale: 1,duration: 1,stagger: 0.15,delay: 0.5,ease: "back.out(1.7)"
-});
-```
-gsap.from(".cert-quote", { opacity: 0, scale: 0.95, duration: 2, ease: "power2.out" });
-
-}   
-
-function openCertificate(src) {
-
-    // PDF files
-    if (src.toLowerCase().endsWith('.pdf')) {
-        window.open(src, '_blank');
-        return;
-    }
-
-    // Images (jpg, png, jpeg)
-    document.getElementById('certificateImage').src = src;
-    document.getElementById('certificateModal').classList.remove('hidden');
-    document.getElementById('certificateModal').classList.add('flex');
+function closeResumeModal() {
+    const modal = document.getElementById('resumeModal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    if (typeof window.syncBodyScrollLock === 'function') window.syncBodyScrollLock();
 }
 
 function closeCertificate() {
-    document.getElementById('certificateModal').classList.add('hidden');
-    document.getElementById('certificateModal').classList.remove('flex');
+    const modal = document.getElementById('certificateModal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    if (typeof window.syncBodyScrollLock === 'function') window.syncBodyScrollLock();
 }
 
-const certificateModal = document.getElementById("certificateModal");
-
-if (certificateModal) {
-    certificateModal.addEventListener("click", function(e) {
-        if (e.target === this) {
-            closeCertificate();
-        }
-    });
-}
- 
-function runEducationAnimations() {
-
-    gsap.from(".edu-hero-badge", {
-        scale: 0,opacity: 0,duration: 1
-    });
-
-
-    gsap.from(".edu-hero-title", {
-        y: 100,opacity: 0,duration: 1.5
-    });
-
-    gsap.from(".reveal-edu-sub", {
-        y: 50,opacity: 0,duration: 1,delay: 0.3
-    });
-
-    gsap.utils.toArray(".edu-card").forEach(card => {
-        gsap.from(card, {
-            scrollTrigger: {
-                trigger: card,
-                start: "top 85%"
-            },
-            y: 100,
-            opacity: 0,
-            duration: 1
-        });
-    });
-
-   gsap.utils.toArray(".edu-stage").forEach(stage => {
-        gsap.from(stage, {
-            scrollTrigger: {
-                trigger: stage,
-                start: "top 85%"
-            },
-            x: -100,
-            opacity: 0,
-            duration: 1.2
-        });
-    });
-
-gsap.from(".edu-quote", {
-    opacity: 0,scale: 0.9,duration: 2,ease: "power2.out"
-});
-
-gsap.from(".stat-card", {
-    scale: 0.5,opacity: 0,duration: 1,stagger: 0.2,ease: "power4.out"
-});
-
-}
-
-function runProjectsAnimations() {
-            gsap.from(".achievement-hero-title", { y: 100, opacity: 0, duration: 1.5, ease: "power4.out" });
-            gsap.from(".reveal-achievement-sub", { opacity: 0, y: 40, duration: 1, delay: 0.5 });
-            gsap.from(".glass", {
-                opacity: 0, y: 50, duration: 1, stagger: 0.1, ease: "power3.out"
-            });
-            gsap.from(".achievement-quote", {
-                opacity: 0, scale: 0.9, duration: 2, ease: "power2.out"
-            });
-            gsap.from(".stat-card", {
-                scale: 0.5, opacity: 0, duration: 1, stagger: 0.2, ease: "power4.out"
-            });
-        }
-
-function runSocialAnimations() {
-            gsap.from(".social-hero-title", { y: 100, opacity: 0, duration: 1.5, ease: "power4.out" });
-            gsap.from(".reveal-social-sub", { opacity: 0, y: 40, duration: 1.2, delay: 0.4 });
-            gsap.from(".glass", {
-                opacity: 0, y: 50, duration: 1, stagger: 0.1, ease: "power3.out"
-            });
-            gsap.from(".social-quote", {
-                opacity: 0, scale: 0.9, duration: 2, ease: "power2.out"
-            });
-            gsap.from(".stat-card", {
-                scale: 0.5, opacity: 0, duration: 1, stagger: 0.2, ease: "power4.out"
-            });
-        }
-
- function runBlogAnimations() {
-            gsap.from(".blog-hero-title", { y: 100, opacity: 0, duration: 1.5, ease: "power4.out" });
-            gsap.from(".reveal-blog-sub", { opacity: 0, y: 40, duration: 1.2, delay: 0.4 });
-            gsap.from(".glass", {
-                opacity: 0, y: 50, duration: 1, stagger: 0.1, ease: "power3.out"
-            });
-            gsap.from(".blog-quote", {
-                opacity: 0, scale: 0.9, duration: 2, ease: "power2.out"
-            });
-            gsap.from(".stat-card", {
-                scale: 0.5, opacity: 0, duration: 1, stagger: 0.2, ease: "power4.out"
-            });
-        }
-
-/* NEWLY ADDED CODE 13th June 2026 */
-function runContactAnimations() {
-    // Reveal Sequence
-    gsap.from(".contact-hero-title", { y: 100, opacity: 0, duration: 1.5, ease: "power4.out" });
-    gsap.from(".reveal-contact-sub", { opacity: 0, y: 40, duration: 1.2, delay: 0.4 });
-
-    // Alternating ScrollTrigger reveals
-    gsap.from("#contact-matrix", {
-        x: -100, opacity: 0, duration: 1.5, ease: "power3.out",
-        scrollTrigger: { trigger: "#contact-matrix", start: "top 80%" }
-    });
-
-    gsap.from("#contact-form-container", {
-        x: 100, opacity: 0, duration: 1.5, ease: "power3.out",
-        scrollTrigger: { trigger: "#contact-form-container", start: "top 80%" }
-    });
-
-    gsap.from("#collaboration-grid", {
-        y: 100, opacity: 0, duration: 1.5, ease: "power3.out",
-        scrollTrigger: { trigger: "#collaboration-grid", start: "top 80%" }
-    });
-    
-
-    gsap.from("#communication-philosophy", {
-        x: -100, opacity: 0, duration: 1.5, ease: "power3.out",
-        scrollTrigger: { trigger: "#communication-philosophy", start: "top 80%" }
-    });
-
-    gsap.from("#social-connectivity", {
-        x: 100, opacity: 0, duration: 1.5, ease: "power3.out",
-        scrollTrigger: { trigger: "#social-connectivity", start: "top 80%" }
-    });
-
-    gsap.from(".contact-quote", { opacity: 0, scale: 0.9, duration: 2, ease: "power2.out" });
-
-    // Luxury Beam Animation
-    gsap.to(".luxury-beam", {
-        opacity: 0.3, y: 500, duration: 10, repeat: -1, yoyo: true, stagger: 2, ease: "sine.inOut"
-    });
-
-    // Magnetic Effect for Social Links
-    document.querySelectorAll('.social-link-magnetic').forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
-            const rect = btn.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            gsap.to(btn, { x: x * 0.4, y: y * 0.4, duration: 0.3 });
-        });
-        btn.addEventListener('mouseleave', () => {
-            gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" });
-        });
-    });
-}
-
-function updateCharCount(textarea) {
-    document.getElementById('char-current').innerText = textarea.value.length;
-    if (textarea.value.length > 900) {
-        document.getElementById('char-current').classList.add('text-orange-500');
-    } else {
-        document.getElementById('char-current').classList.remove('text-orange-500');
-    }
-}
-/* NEWLY ADDED CODE ENDED HERE 13th June 2026 */
-
-/* Generic shared trigger functions for previous sections */
-        function runEducationAnimations() { gsap.from(".edu-stage", { opacity: 0, y: 50, stagger: 0.3 }); }
-        function runProjectsAnimations() { gsap.from(".animated-skill-border", { opacity: 0, scale: 0.9 }); }
-        function runSocialAnimations() { gsap.from(".social-hero-title", { y: 80, opacity: 0 }); }
-        function runBlogAnimations() { gsap.from(".blog-hero-title", { x: -50, opacity: 0 }); }
-
-/* Testimonal functions */
-		
-function openTestimonial(btn) {
-            document.getElementById('testimonialContent').innerText = btn.getAttribute('data-fulltext');
-            document.getElementById('testimonialModal').classList.remove('hidden');
-            document.getElementById('testimonialModal').classList.add('flex');
-        }
-        function closeTestimonial() {
-            document.getElementById('testimonialModal').classList.add('hidden');
-            document.getElementById('testimonialModal').classList.remove('flex');
-        }
-
-        document.addEventListener('mousemove', (e) => {
-            gsap.to('#cursor-light', { x: e.clientX - 300, y: e.clientY - 300, duration: 1.5 });
-        });
-
- /* NEWLY ADDED CODE 11th June 2026 */
-        function runExperienceMuseumAnimations() {
-            // 1. Counter Reset & Trigger
-            gsap.utils.toArray('.museum-counter').forEach(counter => {
-                const target = +counter.getAttribute('data-target');
-                gsap.to(counter, {
-                    innerText: target, duration: 2, snap: { innerText: 1 },
-                    scrollTrigger: { trigger: counter, start: "top 95%" }
-                });
-            });
-
-            // 2. Career Journey Reveal Sequence (Left, Bottom, Right)
-            const journeyTL = gsap.timeline({ scrollTrigger: { trigger: "#journey-1", start: "top 85%" } });
-            journeyTL.to("#journey-1", { opacity: 1, x: 0, duration: 1.2, ease: "power4.out" })
-                     .to("#journey-2", { opacity: 1, y: 0, duration: 1.2, ease: "power4.out" }, "-=0.8")
-                     .to("#journey-3", { opacity: 1, x: 0, duration: 1.2, ease: "power4.out" }, "-=0.8");
-
-            // 3. Original Timeline Reveal Sequence (L-to-C and R-to-C)
-            gsap.to("#timeline-1", { 
-                opacity: 1, x: 0, duration: 1.2, ease: "power3.out",
-                scrollTrigger: { trigger: "#timeline-1", start: "top 80%", toggleActions: "play none none none" }
-            });
-            gsap.to("#timeline-2", { 
-                opacity: 1, x: 0, duration: 1.2, ease: "power3.out",
-                scrollTrigger: { trigger: "#timeline-2", start: "top 80%", toggleActions: "play none none none" }
-            });
-            gsap.to("#timeline-3", { 
-                opacity: 1, x: 0, duration: 1.2, ease: "power3.out",
-                scrollTrigger: { trigger: "#timeline-3", start: "top 80%", toggleActions: "play none none none" }
-            });
-
-            // 4. Proximity Brightness Interaction
-            document.addEventListener('mousemove', (e) => {
-                const cards = document.querySelectorAll('.proximity-glow');
-                cards.forEach(card => {
-                    const rect = card.getBoundingClientRect();
-                    const cardX = rect.left + rect.width / 2;
-                    const cardY = rect.top + rect.height / 2;
-                    const dist = Math.hypot(e.clientX - cardX, e.clientY - cardY);
-                    
-                    // Executive proximity effect: brighten only when within 400px
-                    const brightness = Math.max(1, 1.4 - (dist / 600));
-                    gsap.to(card, { filter: `brightness(${brightness})`, duration: 0.4 });
-                });
-            });
-        }
-        /* NEWLY ADDED CODE ENDED HERE 11th June 2026 */
-
-
-/* GAMIFIED WEB PORTFOLIO ANIMATIONS */
-function runWebPortfolioAnimations() {
-    gsap.from(".wp-hero-title", { y: 100, opacity: 0, duration: 1.5, ease: "power4.out" });
-    gsap.from(".reveal-wp-sub", { opacity: 0, y: 40, duration: 1.2, delay: 0.4 });
-
-    // Handle Scroll Tracking for Missions
-    gsap.utils.toArray('.wp-card').forEach((card, i) => {
-        const lvl = card.getAttribute('data-lvl');
-        const xp = card.getAttribute('data-xp');
-        
-        ScrollTrigger.create({
-            trigger: card,
-            start: "top center",
-            onEnter: () => {
-                // Update Progress Header
-                document.getElementById('global-xp-bar').style.width = xp + '%';
-                document.getElementById('xp-counter').innerText = (xp * 90) + ' / 9000 XP';
-                document.getElementById('current-lvl-text').innerText = 'LVL 0' + lvl;
-                
-                // Highlight Nodes
-                document.querySelectorAll('.progress-indicator-node').forEach(node => {
-                    if(node.getAttribute('data-node') <= lvl) node.classList.add('active');
-                });
-
-                // Animate Mission Stats
-                const fills = card.querySelectorAll('.mission-stat-fill');
-                fills.forEach(fill => {
-                    const w = fill.style.width;
-                    fill.style.width = '0%';
-                    gsap.to(fill, { width: w, duration: 1.5, delay: 0.3, ease: "power4.out" });
-                });
+// Backdrop click close for modals
+['testimonialModal', 'resumeModal', 'certificateModal'].forEach((id) => {
+    const modal = document.getElementById(id);
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                if (id === 'testimonialModal') closeTestimonial();
+                if (id === 'resumeModal') closeResumeModal();
+                if (id === 'certificateModal') closeCertificate();
             }
         });
+    }
+});
 
-        // Entrance animation
-        gsap.from(card, {
-            scrollTrigger: { trigger: card, start: "top 80%" },
-            opacity: 0,
-            x: i % 2 === 0 ? -100 : 100,
-            duration: 1.2,
-            ease: "power3.out"
-        });
-    });
-
-    // Achievement Badges Animation
-    gsap.from(".wp-achievement", {
-        scrollTrigger: { trigger: ".wp-achievement", start: "top 90%" },
-        opacity: 0,
-        scale: 0.5,
-        stagger: 0.1,
-        duration: 1,
-        ease: "back.out(1.7)"
-    });
-
-    gsap.from(".wp-cta", {
-        scrollTrigger: { trigger: ".wp-cta", start: "top 85%" },
-        opacity: 0,
-        y: 100,
-        duration: 1.5,
-        ease: "power4.out"
-    });
+if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    document.addEventListener('mousemove', (e) => {
+        gsap.to('#cursor-light', { x: e.clientX - 300, y: e.clientY - 300, duration: 1.5 });
+    }, { passive: true });
 }
 
-		
-</script>
+window.addEventListener("load", () => {
+    if (document.getElementById("typing-hero")) {
+        runHomeAnimations();
+    }
+});
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-<script>
-emailjs.init("x7uRDRgp7KRALYhVz");
+if (typeof emailjs !== 'undefined') {
+    emailjs.init("x7uRDRgp7KRALYhVz");
+}
 
 const contactForm = document.getElementById("contactForm");
-
-if (contactForm) {
-
+if (contactForm && typeof emailjs !== 'undefined') {
     contactForm.addEventListener("submit", function(e) {
-
         e.preventDefault();
-
         const btn = this.querySelector('button[type="submit"]');
         const originalText = btn.innerHTML;
-
         btn.innerHTML = "TRANSMITTING...";
         btn.disabled = true;
 
-        emailjs.sendForm(
-            "service_hxmmpwv",
-            "template_ly118pc",
-            this
-        )
-        .then(() => {
-
-            btn.innerHTML = "✓ INQUIRY SENT";
-
-            const toast = document.getElementById("successToast");
-
-            if (toast) {
-                toast.classList.remove("translate-x-[500px]", "opacity-0");
-
-                setTimeout(() => {
-                    toast.classList.add("translate-x-[500px]", "opacity-0");
-                }, 5000);
-            }
-
-            this.reset();
-
-            setTimeout(() => {
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-            }, 3000);
-
-        })
-
-        .catch((error) => {
-
-            console.error(error);
-
-            btn.innerHTML = "FAILED - TRY AGAIN";
-
-            alert("Unable to send inquiry. Please try again.");
-
-            setTimeout(() => {
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-            }, 3000);
-
-        });
-
+        emailjs.sendForm("service_hxmmpwv", "template_ly118pc", this)
+            .then(() => {
+                btn.innerHTML = "✓ INQUIRY SENT";
+                const toast = document.getElementById("successToast");
+                if (toast) {
+                    toast.classList.remove("translate-x-[500px]", "opacity-0");
+                    setTimeout(() => toast.classList.add("translate-x-[500px]", "opacity-0"), 5000);
+                }
+                this.reset();
+                setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 3000);
+            })
+            .catch((error) => {
+                console.error(error);
+                btn.innerHTML = "FAILED - TRY AGAIN";
+                if (typeof window.showSiteToast === 'function') {
+                    window.showSiteToast("Unable to send inquiry right now. Please email hello@joelruthvik.com directly.", "error");
+                }
+                setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 3000);
+            });
     });
-
 }
-</script>
-			
-<div id="certificateModal"
-     class="fixed inset-0 bg-black/90 z-[9999] hidden items-center justify-center p-6">
 
-    <button onclick="closeCertificate()"
-            class="absolute top-6 right-6 text-white text-5xl">
-        ×
-    </button>
-
-    <img id="certificateImage"
-         src=""
-         class="max-w-full max-h-full rounded-2xl shadow-2xl">
-</div>
-
-<!-- Load GSAP via CDN -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
-<script>
 document.addEventListener("DOMContentLoaded", () => {
     const introOverlay = document.getElementById('intro-overlay');
-    
-    // 1. Session Storage Check
+    if (!introOverlay) return;
+
     if (sessionStorage.getItem('introPlayed')) {
         introOverlay.style.display = 'none';
         return;
     }
 
-    // Prepare UI
     document.body.classList.add('intro-active');
     const terminalText = document.getElementById('terminal-text');
     const lines = [
@@ -1628,244 +1242,90 @@ document.addEventListener("DOMContentLoaded", () => {
         "Access Complete"
     ];
 
-    // Create Particles
     const particlesContainer = document.getElementById('particles');
-    for (let i = 0; i < 30; i++) {
-        const p = document.createElement('div');
-        p.className = 'particle';
-        const size = Math.random() * 3 + 1;
-        p.style.width = `${size}px`;
-        p.style.height = `${size}px`;
-        p.style.left = `${Math.random() * 100}%`;
-        p.style.top = `${Math.random() * 100}%`;
-        particlesContainer.appendChild(p);
-        
-        gsap.to(p, {
-            y: -100,
-            opacity: 0,
-            duration: Math.random() * 2 + 1,
-            repeat: -1,
-            ease: "none",
-            delay: Math.random() * 2
-        });
+    if (particlesContainer) {
+        for (let i = 0; i < 25; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 3 + 1;
+            p.style.width = `${size}px`;
+            p.style.height = `${size}px`;
+            p.style.left = `${Math.random() * 100}%`;
+            p.style.top = `${Math.random() * 100}%`;
+            particlesContainer.appendChild(p);
+            gsap.to(p, {
+                y: -100,
+                opacity: 0,
+                duration: Math.random() * 2 + 1,
+                repeat: -1,
+                ease: "none",
+                delay: Math.random() * 2
+            });
+        }
     }
 
-    // 2. GSAP Sequence Timeline
     const tl = gsap.timeline({
-        
-onComplete: () => {
-
-    sessionStorage.setItem('introPlayed', 'true');
-
-    document.body.classList.remove('intro-active');
-
-    runHomeAnimations();
-
-    gsap.to(introOverlay,{
-        opacity:0,
-        duration:0.8,
-        ease:"power4.inOut",
-        onComplete:()=>introOverlay.remove()
+        onComplete: () => {
+            sessionStorage.setItem('introPlayed', 'true');
+            document.body.classList.remove('intro-active');
+            runHomeAnimations();
+            gsap.to(introOverlay, {
+                opacity: 0,
+                duration: 0.7,
+                ease: "power4.inOut",
+                onComplete: () => introOverlay.remove()
+            });
+        }
     });
 
-}
-
-    });
-
-    // Typewriter effect logic
-    lines.forEach((line, index) => {
+    lines.forEach((line) => {
         tl.to({}, {
-            duration: 0.15,
+            duration: 0.14,
             onStart: () => {
-                const p = document.createElement('div');
-                p.textContent = `> ${line}`;
-                terminalText.appendChild(p);
+                if (terminalText) {
+                    const p = document.createElement('div');
+                    p.textContent = `> ${line}`;
+                    terminalText.appendChild(p);
+                }
             }
         });
     });
 
-    // Transition to Main Display
-    tl.to(".terminal-container", { opacity: 0, duration: 0.3, delay: 0.2 });
+    tl.to(".terminal-container", { opacity: 0, duration: 0.25, delay: 0.15 });
     tl.set(".terminal-container", { display: "none" });
     tl.set(".main-display", { display: "block" });
-
-    tl.to(".main-display", { opacity: 1, duration: 0.5 });
-    
-    // Animate Title & Subtitles
-    tl.from(".glitch-title", { y: 20, opacity: 0, duration: 0.6, ease: "back.out" }, "-=0.3");
-    tl.from(".sub-roles span", { 
-        opacity: 0, 
-        y: 10, 
-        stagger: 0.1, 
-        duration: 0.4 
-    }, "-=0.2");
-
-    // Progress Bar Animation (Simulating Load)
+    tl.to(".main-display", { opacity: 1, duration: 0.45 });
+    tl.from(".glitch-title", { y: 20, opacity: 0, duration: 0.5, ease: "back.out" }, "-=0.25");
+    tl.from(".sub-roles span", { opacity: 0, y: 10, stagger: 0.08, duration: 0.35 }, "-=0.2");
     tl.to(".progress-bar-fill", {
         width: "100%",
-        duration: 1.2,
+        duration: 1.0,
         ease: "power2.inOut",
         onUpdate: function() {
-            const progress = Math.round(this.progress() * 100);
-            document.querySelector(".percentage").textContent = `${progress}%`;
+            const pct = document.querySelector(".percentage");
+            if (pct) pct.textContent = `${Math.round(this.progress() * 100)}%`;
         }
     });
-
-    // Access Complete & Glitch
     tl.set(".access-complete", { display: "block" });
-    tl.fromTo(".access-complete", { opacity: 0 }, { opacity: 1, duration: 0.2, repeat: 3, yoyo: true });
-    
-    // Final Glitch Effect
-    tl.to(".main-display", {
-        skewX: 20,
-        duration: 0.1,
-        ease: "power4.inOut",
-    }).to(".main-display", {
-        skewX: 0,
-        duration: 0.05
-    });
-
-    tl.to(".main-display", { scale: 1.1, opacity: 0, duration: 0.4, ease: "power2.in" });
-
+    tl.fromTo(".access-complete", { opacity: 0 }, { opacity: 1, duration: 0.2, repeat: 2, yoyo: true });
+    tl.to(".main-display", { skewX: 15, duration: 0.08, ease: "power4.inOut" })
+      .to(".main-display", { skewX: 0, duration: 0.05 })
+      .to(".main-display", { scale: 1.08, opacity: 0, duration: 0.35, ease: "power2.in" });
 });
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
 
-<script>
-/* ==========================================
-   MOBILE & TABLET RESPONSIVE OPTIMIZATION
-   (Safe - Desktop will not be affected)
-========================================== */
+<div id="certificateModal"
+     class="fixed inset-0 bg-black/90 z-[9999] hidden items-center justify-center p-6">
+    <button type="button" onclick="closeCertificate()" aria-label="Close Certificate"
+            class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 text-white text-3xl flex items-center justify-center">
+        ×
+    </button>
+    <img id="certificateImage"
+         src=""
+         alt="Certificate Preview"
+         class="max-w-full max-h-full rounded-2xl shadow-2xl">
+</div>
 
-(function () {
-
-    function initResponsiveTweaks() {
-
-        if (window.innerWidth <= 1024) {
-
-            // Optimize GSAP for Mobile
-            if (typeof ScrollTrigger !== "undefined") {
-                ScrollTrigger.config({
-                    ignoreMobileResize: true,
-                    limitCallbacks: true
-                });
-
-                ScrollTrigger.refresh();
-            }
-
-            // Reduce floating animation on mobile
-            const portrait = document.querySelector(".portrait-frame");
-            if (portrait) {
-                portrait.style.animationDuration = "8s";
-            }
-
-            // Prevent horizontal scrolling
-            document.documentElement.style.overflowX = "hidden";
-            document.body.style.overflowX = "hidden";
-        }
-    }
-
-    window.addEventListener("load", initResponsiveTweaks);
-
-    window.addEventListener("resize", function () {
-        clearTimeout(window.__mobileResizeTimer);
-
-        window.__mobileResizeTimer = setTimeout(function () {
-
-            if (window.innerWidth <= 1024 && typeof ScrollTrigger !== "undefined") {
-                ScrollTrigger.refresh();
-            }
-
-        }, 300);
-    });
-
-})();
-</script>
-
-<script>
-
-/* =============================================================== */
-/* NEW CODE ADDED - 11 JULY 2024 : JOEL AI OPERATING SYSTEM START */
-/* =============================================================== */
-const JOEL_INTEL = [
-    { id: "index.html", keywords: ["home", "main", "start"], answer: "Heading to the Command Center home page.", actions: ["Go Home"] },
-    { id: "about.html", keywords: ["about", "bio", "who is"], answer: "You are currently on the About Me node. Joel is an Executive TA Manager.", actions: ["Stay Here"] },
-    { id: "experience.html", keywords: ["experience", "years", "work", "career"], answer: "Joel has 7+ years in IT Staffing and Talent Acquisition.", actions: ["View Experience"] },
-    { id: "skills.html", keywords: ["skills", "expertise", "tech stack"], answer: "Expertise in Recruitment Operations and High-End Web Design.", actions: ["View Skills"] },
-    { id: "clients.html", keywords: ["clients", "domains", "industries"], answer: "Delivered solutions for IBM, Capgemini, and Barclays.", actions: ["View Clients"] },
-    { id: "services.html", keywords: ["services", "hire", "consulting"], answer: "Providing Recruitment Strategy and Premium Web Development.", actions: ["View Services"] },
-    { id: "portfolio.html", keywords: ["portfolio", "projects", "web"], answer: "Explore Joel's interactive digital missions and web builds.", actions: ["View Portfolio"] },
-    { id: "certifications.html", keywords: ["certifications", "certs", "certified"], answer: "View Joel's credentials in Talent Management and Web Tech.", actions: ["View Certs"] },
-    { id: "education.html", keywords: ["education", "degree", "university"], answer: "Academic foundation in IT and Human Resources.", actions: ["View Education"] },
-    { id: "achievements.html", keywords: ["achievements", "awards", "success"], answer: "Top Performer recognized for recruitment excellence.", actions: ["View Achievements"] },
-    { id: "networking.html", keywords: ["networking", "social", "linkedin"], answer: "Connect with Joel on LinkedIn (15k+ professionals).", actions: ["View Networking"] },
-    { id: "updates.html", keywords: ["updates", "insights", "blog"], answer: "Read the latest insights on AI Staffing and UI trends.", actions: ["View Updates"] },
-    { id: "contact.html", keywords: ["contact", "email", "reach"], answer: "Initiate secure transmission via the contact form.", actions: ["View Contact"] }
-];
-
-let osMemory = null;
-const SUGGESTIONS = ["How many years of experience?", "Show me your web portfolio", "Contact information", "Tell me about Joel"];
-
-function openJoelOS() {
-    const os = document.getElementById('joel-ai-os');
-    os.style.display = 'flex';
-    gsap.to(os, { opacity: 1, duration: 0.4 });
-    gsap.fromTo("#os-modal", { scale: 0.9, y: 30, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.6, ease: "expo.out" });
-    setTimeout(() => document.getElementById('os-main-input').focus(), 300);
-    renderSuggestions();
-}
-
-function closeJoelOS() {
-    const os = document.getElementById('joel-ai-os');
-    gsap.to("#os-modal", { scale: 0.95, y: 20, opacity: 0, duration: 0.3 });
-    gsap.to(os, { opacity: 0, duration: 0.3, delay: 0.1, onComplete: () => { os.style.display = 'none'; resetOS(); }});
-}
-
-function renderSuggestions() {
-    document.getElementById('os-suggestions').innerHTML = SUGGESTIONS.map(s => `<span class="suggestion-pill" onclick="handleOSQuery('${s}')">${s}</span>`).join('');
-}
-
-function handleOSQuery(query) {
-    document.getElementById('os-main-input').value = query;
-    const loader = document.getElementById('os-loader'), textT = document.getElementById('os-text-target'), linksT = document.getElementById('os-action-links'), initV = document.getElementById('os-init-view'), respB = document.getElementById('os-response-block');
-    initV.style.display = 'none'; respB.style.display = 'block'; textT.innerHTML = ""; linksT.innerHTML = ""; loader.style.display = 'flex';
-
-    setTimeout(() => {
-        loader.style.display = 'none';
-        const q = query.toLowerCase();
-        let match = JOEL_INTEL.find(n => q.includes(n.id.split('.')[0]) || n.keywords.some(k => q.includes(k)));
-        
-        if (match) {
-            osMemory = match.id;
-            gsap.to(textT, { duration: 1, text: match.answer });
-            const btn = document.createElement('button');
-            btn.className = "bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-black px-6 py-3 rounded-xl transition uppercase tracking-widest mt-4";
-            btn.innerHTML = `<i class="fa-solid fa-arrow-right mr-2"></i> ${match.actions[0]}`;
-            btn.onclick = () => { window.location.href = match.id; };
-            linksT.appendChild(btn);
-        } else {
-            gsap.to(textT, { duration: 1, text: "I couldn't find that in my database. Try asking about skills or experience." });
-        }
-    }, 800);
-}
-
-function resetOS() {
-    document.getElementById('os-main-input').value = "";
-    document.getElementById('os-response-block').style.display = 'none';
-    document.getElementById('os-init-view').style.display = 'block';
-}
-
-document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openJoelOS(); }
-    if (e.key === 'Escape') closeJoelOS();
-    if (e.key === 'Enter' && document.activeElement.id === 'os-main-input') { handleOSQuery(document.activeElement.value); }
-});
-/* =============================================================== */
-/* NEW CODE ADDED - 11 JULY 2024 : JOEL AI OPERATING SYSTEM END */
-/* =============================================================== */
-</script>
-
+<script src="site-core.js"></script>
 </body>
 </html>

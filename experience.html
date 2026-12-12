@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Joel Ruthvik | Talent Acquisition Manager & Web Designer </title>    
+    <title>Experience | Joel Ruthvik — Talent Acquisition Specialist & Web Designer</title>
 
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;900&family=Plus+Jakarta+Sans:wght@300;400;700&family=Inter:wght@400;600;800&family=Poppins:wght@300;400;600;900&display=swap" rel="stylesheet">
@@ -13,7 +13,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
     <style>
         :root {
@@ -129,13 +128,13 @@
 /* NEWLY ADDED CODE ENDED HERE */
 
         /* Experience Timeline Elements */
-        .timeline-container { position: relative; max-width: 1200px; margin: 0 auto; }
+        .timeline-container { position: relative; max-width: 1320px; margin: 0 auto; }
         .timeline-line-v { position: absolute; left: 50%; transform: translateX(-50%); width: 2px; height: 100%; background: linear-gradient(to bottom, transparent, var(--electric-blue), transparent); opacity: 0.3; }
-        .exp-section { position: relative; margin-bottom: 100px; width: 100%; display: flex; justify-content: space-between; align-items: flex-start; }
+        .exp-section { position: relative; margin-bottom: 80px; width: 100%; display: flex; justify-content: space-between; align-items: flex-start; }
         .exp-dot { position: absolute; left: 50%; transform: translateX(-50%); width: 24px; height: 24px; background: var(--matte-black); border: 4px solid var(--electric-blue); border-radius: 50%; z-index: 10; box-shadow: 0 0 20px var(--electric-blue); }
-        .exp-content { width: 45%; }
+        .exp-content { width: 47%; }
         .exp-right { margin-left: auto; }
-        .exp-left { margin-right: auto; text-align: right; }
+        .exp-left { margin-right: auto; text-align: left; }
         .metric-badge { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.2); padding: 5px 12px; border-radius: 8px; font-size: 10px; font-weight: 700; color: var(--electric-blue); text-transform: uppercase; }
 
 
@@ -149,7 +148,7 @@
         .light-sweep { position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.05), transparent); transition: 0.8s; pointer-events: none; }
         .premium-glow-card:hover .light-sweep { left: 100%; }
 
-       .career-journey-card { opacity: 0; will-change: transform, opacity; }
+       .career-journey-card { will-change: transform, opacity; }
 		
         .glass-panel-luxury { background: rgba(255, 255, 255, 0.015); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(40px); }
 
@@ -159,9 +158,7 @@
         #experience .py-40, #experience .mb-40 { padding-top: 5rem; padding-bottom: 5rem; margin-bottom: 2rem; }
         
         /* Entrance animation helpers */
-.reveal-left { transform: translateX(-100px); opacity: 0; will-change: transform, opacity; }
-.reveal-right { transform: translateX(100px); opacity: 0; will-change: transform, opacity; }
-.reveal-bottom { transform: translateY(60px); opacity: 0; will-change: transform, opacity; }
+        .reveal-left, .reveal-right, .reveal-bottom { will-change: transform, opacity; }
         
         .museum-counter { font-variant-numeric: tabular-nums; }
 /* NEWLY ADDED CODE ENDED HERE 11th June 2026 */
@@ -334,8 +331,8 @@
     .exp-left .flex-row-reverse { flex-direction: row !important; }
     .exp-left .text-right { text-align: left !important; }
     .exp-left .justify-end { justify-content: flex-start !important; }
-  /* Ensure content is centered and ready to fade in on mobile */
-.exp-right, .exp-left { transform: none; opacity: 0; }
+    /* Ensure content stays cleanly visible on mobile */
+    .exp-right, .exp-left { transform: none; opacity: 1; }
 
     /* Horizontal Scroll Prevention */
     #experience, body, html { overflow-x: hidden !important; width: 100% !important; position: relative !important; }
@@ -404,10 +401,11 @@ content="https://joelruthvik.com/">
 content="Joel Ruthvik, Talent Acquisition Manager, IT Staffing, Technical Recruitment, Recruitment Operations, Web Designer">
 
 
-<link rel="canonical" href="https://joelruthvik.com/">
+<link rel="canonical" href="https://joelruthvik.com/experience.html">
 
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="site-core.css">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="192x192" href="/favicon.png">
 </head>
@@ -427,14 +425,14 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                 <div class="status-pulse-ring"></div>
                 <div>
                     <h3 class="text-[10px] font-black tracking-[0.2em] text-white uppercase">Joel Intelligence System</h3>
-                    <p class="text-[8px] font-bold text-blue-500 uppercase">OS V3.0.1 // Active Node: About</p>
+                    <p class="text-[8px] font-bold text-blue-500 uppercase">OS V3.0.1 // Active Node: Experience</p>
                 </div>
             </div>
-            <button onclick="closeJoelOS()" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-red-500/20 hover:text-red-500 transition-all"><i class="fa-solid fa-xmark"></i></button>
+            <button onclick="closeJoelOS()" aria-label="Close Joel Intelligence System" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-red-500/20 hover:text-red-500 transition-all"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="os-search-area">
             <div class="os-input-wrapper">
-                <i class="fa-solid fa-sparkles text-blue-500 text-xl"></i>
+                <i class="fa-solid fa-bolt text-blue-500 text-xl"></i>
                 <input type="text" id="os-main-input" placeholder="Ask anything about Joel..." autocomplete="off">
             </div>
             <div id="os-suggestions" class="mt-4 opacity-60"></div>
@@ -448,19 +446,19 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
             <div id="os-init-view">
                 <p class="text-[9px] font-black text-gray-500 uppercase tracking-[0.2em] mb-6">System Directory</p>
                 <div class="os-grid">
-                    <div class="os-card" onclick="handleOSQuery('Go to home')"><i class="fa-solid fa-house"></i><h4>01. Home</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Tell me about yourself')"><i class="fa-solid fa-user-tie"></i><h4>02. About Me</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Show your experience')"><i class="fa-solid fa-briefcase"></i><h4>03. Experience</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('What are your skills?')"><i class="fa-solid fa-microchip"></i><h4>04. Tech Stack</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Who are your clients?')"><i class="fa-solid fa-globe"></i><h4>05. Clients</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Services provide')"><i class="fa-solid fa-handshake"></i><h4>06. Services</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Show web portfolio')"><i class="fa-solid fa-browser"></i><h4>07. Web Portfolio</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Show certifications')"><i class="fa-solid fa-certificate"></i><h4>08. Certs</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Education details')"><i class="fa-solid fa-graduation-cap"></i><h4>09. Education</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Your achievements')"><i class="fa-solid fa-trophy"></i><h4>10. Achievements</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Networking links')"><i class="fa-solid fa-share-nodes"></i><h4>11. Networking</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Latest updates')"><i class="fa-solid fa-newspaper"></i><h4>12. Updates</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('How to contact?')"><i class="fa-solid fa-paper-plane"></i><h4>13. Contact</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('index.html')"><i class="fa-solid fa-house"></i><h4>01. Home</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('about.html')"><i class="fa-solid fa-user-tie"></i><h4>02. About Me</h4></div>
+                    <div class="os-card os-active" onclick="handleOSCardSelect('experience.html')"><i class="fa-solid fa-briefcase"></i><h4>03. Experience</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('skills.html')"><i class="fa-solid fa-microchip"></i><h4>04. Tech Stack</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('clients.html')"><i class="fa-solid fa-globe"></i><h4>05. Clients</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('services.html')"><i class="fa-solid fa-handshake"></i><h4>06. Services</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('portfolio.html')"><i class="fa-solid fa-laptop-code"></i><h4>07. Web Portfolio</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('certifications.html')"><i class="fa-solid fa-certificate"></i><h4>08. Certs</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('education.html')"><i class="fa-solid fa-graduation-cap"></i><h4>09. Education</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('achievements.html')"><i class="fa-solid fa-trophy"></i><h4>10. Achievements</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('networking.html')"><i class="fa-solid fa-share-nodes"></i><h4>11. Networking</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('updates.html')"><i class="fa-solid fa-newspaper"></i><h4>12. Updates</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('contact.html')"><i class="fa-solid fa-paper-plane"></i><h4>13. Contact</h4></div>
                 </div>
             </div>
         </div>
@@ -514,7 +512,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 <div class="flex px-8 py-3 space-x-10 min-w-max">
 <a href="index.html" class="nav-link">Home</a>
 <a href="about.html" class="nav-link">About Me</a>
-<a href="experience.html" class="nav-link active">Experience</a>
+<a href="experience.html" class="nav-link active" aria-current="page">Experience</a>
 <a href="skills.html" class="nav-link">Skills</a>
 <a href="clients.html" class="nav-link">Clients & Domains</a>
 <a href="services.html" class="nav-link">Services</a>
@@ -577,15 +575,14 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                 <h2 class="text-5xl font-black italic tracking-tighter uppercase">The Journey <span class="text-blue-500 not-italic">Documentary</span></h2>
             </div>
             <div class="grid lg:grid-cols-3 gap-12 relative z-10">
-                <!-- NEWLY ADDED CODE 11th June 2026 -->
                 <!-- Milestone 1: Reveal Left -->
                 <div id="journey-1" class="career-journey-card reveal-left glass-panel-luxury p-12 rounded-[50px] border border-white/5 premium-glow-card group overflow-hidden proximity-glow">
                     <div class="light-sweep"></div>
                     <div class="absolute -right-5 -top-5 text-9xl font-black text-white/5 group-hover:text-blue-500/10">01</div>
                     <div class="w-16 h-16 bg-blue-600/10 rounded-2xl flex items-center justify-center text-blue-500 text-2xl mb-8"><i class="fa-solid fa-rocket"></i></div>
                     <h3 class="text-3xl font-black mb-4">THE SOURCING ERA</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-8">Specialized in US IT Bench Sales, navigating the complexities of Dice, Monster, and Corp-to-Corp negotiations.</p>
-                    <div class="pt-6 border-t border-white/10 flex gap-4"><span class="metric-badge">Market Speed</span><span class="metric-badge">C2C Expert</span></div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">Built IT bench sales pipelines at Softworld Technologies, mastering Dice, Corp-to-Corp, Monster, CareerBuilder, LinkedIn, and C2C/W2 vendor negotiations.</p>
+                    <div class="pt-6 border-t border-white/10 flex flex-wrap gap-3"><span class="metric-badge">Bench Sales</span><span class="metric-badge">C2C / W2</span></div>
                 </div>
                 <!-- Milestone 2: Reveal Bottom -->
                 <div id="journey-2" class="career-journey-card reveal-bottom glass-panel-luxury p-12 rounded-[50px] border border-white/5 premium-glow-card group overflow-hidden proximity-glow bg-blue-600/5">
@@ -593,8 +590,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                     <div class="absolute -right-5 -top-5 text-9xl font-black text-white/5 group-hover:text-blue-500/10">02</div>
                     <div class="w-16 h-16 bg-blue-600/10 rounded-2xl flex items-center justify-center text-blue-500 text-2xl mb-8"><i class="fa-solid fa-sitemap"></i></div>
                     <h3 class="text-3xl font-black mb-4">OPERATIONAL LEAD</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-8">Elevated to Manager Admin roles, taking charge of recruitment operations, performance tracking, and compliance auditing.</p>
-                    <div class="pt-6 border-t border-white/10 flex gap-4"><span class="metric-badge">Recruitment Ops</span><span class="metric-badge">Audit Control</span></div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">Drove recruitment and people operations at Teckwizcentric (OPC) Pvt. Ltd., managing recruiter onboarding, background checks, OPT/CPT offers, and compliance workflows.</p>
+                    <div class="pt-6 border-t border-white/10 flex flex-wrap gap-3"><span class="metric-badge">Recruitment Ops</span><span class="metric-badge">HR Compliance</span></div>
                 </div>
                 <!-- Milestone 3: Reveal Right -->
                 <div id="journey-3" class="career-journey-card reveal-right glass-panel-luxury p-12 rounded-[50px] border border-white/5 premium-glow-card group overflow-hidden proximity-glow shadow-2xl shadow-blue-600/10">
@@ -602,102 +599,162 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                     <div class="absolute -right-5 -top-5 text-9xl font-black text-white/5 group-hover:text-blue-500/10">03</div>
                     <div class="w-16 h-16 bg-blue-600/10 rounded-2xl flex items-center justify-center text-blue-500 text-2xl mb-8"><i class="fa-solid fa-crown"></i></div>
                     <h3 class="text-3xl font-black mb-4">ENTERPRISE TA</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-8">Currently delivering premium talent acquisition strategies for Fortune 500 lifecycles (IBM, Barclays, Capgemini).</p>
-                    <div class="pt-6 border-t border-white/10 flex gap-4"><span class="metric-badge">Executive Search</span><span class="metric-badge">F500 Scale</span></div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">Delivering US IT staffing solutions at Infronex Digital Systems (VentleyTech LLC, PA) for Tata Elxsi, IBM, Capgemini, Barclays, and Comcast.</p>
+                    <div class="pt-6 border-t border-white/10 flex flex-wrap gap-3"><span class="metric-badge">Enterprise TA</span><span class="metric-badge">F500 Accounts</span></div>
                 </div>
-                <!-- NEWLY ADDED CODE ENDED HERE 11th June 2026 -->
             </div>
         </div>
 
         <!-- ENTERPRISE CLIENT SHOWCASE -->
         <div class="max-w-7xl mx-auto py-20 experience-section-container">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-12">
-                <!-- NEWLY ADDED CODE 11th June 2026 -->
-                <div class="glass p-10 rounded-[3rem] text-center premium-glow-card proximity-glow">
+            <div class="text-center mb-12">
+                <p class="text-[10px] font-bold text-blue-500 uppercase tracking-[0.35em] mb-3">Enterprise Account Portfolio</p>
+                <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tight">Key Client <span class="text-blue-500 italic">Accounts</span></h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                <div class="glass p-8 rounded-[2.5rem] text-center premium-glow-card proximity-glow">
                     <div class="light-sweep"></div>
-                    <div class="text-5xl mb-6 text-white/20"><i class="fa-solid fa-building-columns"></i></div>
-                    <h4 class="text-2xl font-black mb-2">BARCLAYS</h4>
-                    <p class="text-[9px] font-bold text-blue-500 uppercase">Banking Excellence</p>
+                    <div class="text-4xl mb-5 text-white/25"><i class="fa-solid fa-atom"></i></div>
+                    <h4 class="text-xl font-black mb-2">TATA ELXSI</h4>
+                    <p class="text-[9px] font-bold text-blue-500 uppercase tracking-widest">Engineering &amp; R&amp;D</p>
                 </div>
-                <div class="glass p-10 rounded-[3rem] text-center premium-glow-card proximity-glow">
+                <div class="glass p-8 rounded-[2.5rem] text-center premium-glow-card proximity-glow">
                     <div class="light-sweep"></div>
-                    <div class="text-5xl mb-6 text-white/20"><i class="fa-solid fa-microchip"></i></div>
-                    <h4 class="text-2xl font-black mb-2">IBM</h4>
-                    <p class="text-[9px] font-bold text-blue-500 uppercase">Cloud Engineering</p>
+                    <div class="text-4xl mb-5 text-white/25"><i class="fa-solid fa-building-columns"></i></div>
+                    <h4 class="text-xl font-black mb-2">BARCLAYS</h4>
+                    <p class="text-[9px] font-bold text-blue-500 uppercase tracking-widest">Banking Excellence</p>
                 </div>
-                <div class="glass p-10 rounded-[3rem] text-center premium-glow-card proximity-glow">
+                <div class="glass p-8 rounded-[2.5rem] text-center premium-glow-card proximity-glow">
                     <div class="light-sweep"></div>
-                    <div class="text-5xl mb-6 text-white/20"><i class="fa-solid fa-network-wired"></i></div>
-                    <h4 class="text-2xl font-black mb-2">CAPGEMINI</h4>
-                    <p class="text-[9px] font-bold text-blue-500 uppercase">IT Consulting</p>
+                    <div class="text-4xl mb-5 text-white/25"><i class="fa-solid fa-microchip"></i></div>
+                    <h4 class="text-xl font-black mb-2">IBM</h4>
+                    <p class="text-[9px] font-bold text-blue-500 uppercase tracking-widest">Cloud Engineering</p>
                 </div>
-                <div class="glass p-10 rounded-[3rem] text-center premium-glow-card proximity-glow">
+                <div class="glass p-8 rounded-[2.5rem] text-center premium-glow-card proximity-glow">
                     <div class="light-sweep"></div>
-                    <div class="text-5xl mb-6 text-white/20"><i class="fa-solid fa-tower-broadcast"></i></div>
-                    <h4 class="text-2xl font-black mb-2">COMCAST</h4>
-                    <p class="text-[9px] font-bold text-blue-500 uppercase">Telecom Ops</p>
+                    <div class="text-4xl mb-5 text-white/25"><i class="fa-solid fa-network-wired"></i></div>
+                    <h4 class="text-xl font-black mb-2">CAPGEMINI</h4>
+                    <p class="text-[9px] font-bold text-blue-500 uppercase tracking-widest">IT Consulting</p>
                 </div>
-                <!-- NEWLY ADDED CODE ENDED HERE 11th June 2026 -->
+                <div class="glass p-8 rounded-[2.5rem] text-center premium-glow-card proximity-glow">
+                    <div class="light-sweep"></div>
+                    <div class="text-4xl mb-5 text-white/25"><i class="fa-solid fa-tower-broadcast"></i></div>
+                    <h4 class="text-xl font-black mb-2">COMCAST</h4>
+                    <p class="text-[9px] font-bold text-blue-500 uppercase tracking-widest">Telecom Ops</p>
+                </div>
             </div>
         </div>
 
-        <!-- ORIGINAL TIMELINE (WITH ENHANCED REVEALS) -->
+        <!-- DETAILED CAREER TIMELINE -->
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <p class="text-[10px] font-bold text-blue-500 uppercase tracking-[0.35em] mb-3">Verified Career Dossier</p>
+            <h2 class="text-4xl md:text-5xl font-black italic tracking-tighter uppercase">Professional <span class="text-blue-500 not-italic">Timeline</span></h2>
+        </div>
+
         <div class="timeline-container pb-20">
             <div class="timeline-line-v"></div>
 
-            <!-- SAVYA INFOTECH -->
+            <!-- ROLE 1: INFRONEX DIGITAL SYSTEMS PRIVATE LIMITED (VentleyTech LLC, PA) -->
             <div class="exp-section">
-                <div class="exp-dot" style="top: 20px;"></div>
+                <div class="exp-dot" style="top: 24px;"></div>
                 <div id="timeline-1" class="exp-content exp-right reveal-right">
-                    <!-- NEWLY ADDED CODE 11th June 2026 -->
-                    <div class="glass p-10 rounded-[40px] border-t-2 border-blue-600 premium-glow-card proximity-glow">
+                    <div class="glass p-8 lg:p-10 rounded-[36px] border-t-2 border-blue-500 premium-glow-card proximity-glow exp-role-card">
                         <div class="light-sweep"></div>
-                        <div class="flex justify-between items-start mb-6">
-                            <div><h2 class="text-3xl font-black">Savya Infotech</h2><p class="text-blue-500 font-bold uppercase text-[10px] tracking-widest">Talent Acquisition Specialist</p></div>
-                            <span class="glass px-4 py-1 rounded-full text-[9px] font-bold">2024 - PRESENT</span>
+                        <div class="exp-role-header">
+                            <div class="min-w-0">
+                                <span class="inline-block text-[10px] font-black uppercase tracking-[0.2em] text-blue-400 mb-2">Current Role</span>
+                                <h2 class="text-2xl lg:text-3xl font-black leading-tight text-white">INFRONEX DIGITAL SYSTEMS PRIVATE LIMITED <span class="text-blue-400 font-bold text-lg lg:text-xl block mt-1">(VentleyTech LLC, PA)</span></h2>
+                                <p class="text-blue-400 font-bold uppercase text-xs tracking-widest mt-2">Talent Acquisition Specialist</p>
+                            </div>
+                            <span class="exp-meta-pill"><i class="fa-solid fa-location-dot text-blue-400"></i> Hyderabad | Aug 2024 – Present</span>
                         </div>
-                        <div class="space-y-4 text-gray-400 text-sm leading-relaxed mb-8">
-                            <p>• Managing complete recruitment lifecycle for Fortune 500: <b class="text-white">IBM, Barclays, Comcast, Capgemini.</b></p>
+                        <ul class="exp-bullet-list">
+                            <li>Manage recruitment activities for US IT staffing requirements, supporting client accounts including Tata Elxsi, IBM, Capgemini, Barclays, and Comcast.</li>
+                            <li>Partner with account managers and client stakeholders to clarify role requirements, skills, experience levels, hiring priorities, and submission timelines.</li>
+                            <li>Build candidate pipelines through Dice, Monster, LinkedIn, CareerBuilder, internal databases, and vendor networks.</li>
+                            <li>Review resumes and screen candidates for relevant experience, technical alignment, domain exposure, communication, work authorization, and visa status.</li>
+                            <li>Coordinate candidate submissions, interview scheduling across EST/CST time zones, interview preparation, feedback follow-ups, and next steps.</li>
+                            <li>Support pay-rate discussions and offer negotiations for C2C/W2 engagements while maintaining communication among candidates, vendors, and clients.</li>
+                            <li>Maintain candidate and requirement tracking, monitor turnaround time and submission-to-placement progress, and follow up to keep recruitment pipelines active.</li>
+                            <li>Coordinate onboarding documentation, background checks, and compliance steps with relevant internal teams.</li>
+                            <li>Maintain strong relationships with clients, vendors, and consultants; mentor junior recruiters on sourcing, screening, and US IT staffing practices.</li>
+                            <li>Track US IT staffing trends, client hiring needs, and relevant visa or work-authorization considerations.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="metric-badge">US IT Staffing</span>
+                            <span class="metric-badge">Tata Elxsi • IBM • Capgemini • Barclays • Comcast</span>
+                            <span class="metric-badge">C2C / W2</span>
+                            <span class="metric-badge">Mentorship</span>
                         </div>
-                        <div class="flex flex-wrap gap-2"><span class="metric-badge">Banking Domain</span><span class="metric-badge">Technical Screening</span></div>
                     </div>
-                    <!-- NEWLY ADDED CODE ENDED HERE 11th June 2026 -->
                 </div>
             </div>
 
-            <!-- TECKWIZCENTRIC -->
+            <!-- ROLE 2: TECKWIZCENTRIC (OPC) PRIVATE LIMITED -->
             <div class="exp-section">
-                <div class="exp-dot" style="top: 20px;"></div>
+                <div class="exp-dot" style="top: 24px;"></div>
                 <div id="timeline-2" class="exp-content exp-left reveal-left">
-                    <!-- NEWLY ADDED CODE 11th June 2026 -->
-                    <div class="glass p-10 rounded-[40px] border-t-2 border-gray-600 premium-glow-card proximity-glow">
+                    <div class="glass p-8 lg:p-10 rounded-[36px] border-t-2 border-blue-500/50 premium-glow-card proximity-glow exp-role-card">
                         <div class="light-sweep"></div>
-                        <div class="flex justify-between items-start mb-6 flex-row-reverse">
-                            <div class="text-right"><h2 class="text-3xl font-black">Teckwizcentric OPC</h2><p class="text-gray-500 font-bold uppercase text-[10px] tracking-widest">Manager Admin</p></div>
-                            <span class="glass px-4 py-1 rounded-full text-[9px] font-bold">2022 - 2024</span>
+                        <div class="exp-role-header">
+                            <div class="min-w-0">
+                                <h2 class="text-2xl lg:text-3xl font-black leading-tight text-white">TECKWIZCENTRIC (OPC) PRIVATE LIMITED</h2>
+                                <p class="text-blue-400 font-bold uppercase text-xs tracking-widest mt-2">Talent Acquisition Specialist</p>
+                            </div>
+                            <span class="exp-meta-pill"><i class="fa-solid fa-location-dot text-blue-400"></i> Vijayawada | June 2022 – Aug 2024</span>
                         </div>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-8">• Led HR support operations and recruitment compliance audits.</p>
-                        <div class="flex flex-wrap gap-2 justify-end"><span class="metric-badge">Team Coordination</span><span class="metric-badge">Leadership</span></div>
+                        <ul class="exp-bullet-list">
+                            <li>Support recruitment and people operations by coordinating with team leads on staffing needs, recruiter activity, attendance, leave records, and employee-related queries.</li>
+                            <li>Conduct initial interviews and help assess applicants for recruiter and internship opportunities; support training and onboarding of newly joining IT recruiters.</li>
+                            <li>Carry out background-verification activities for new recruiters, including payslip and bank-statement review, reference checks, and previous-employer verification.</li>
+                            <li>Prepare and process offer letters for OPT, CPT, and internship positions, ensuring required documentation is collected and maintained.</li>
+                            <li>Coordinate with HR, Legal, Immigration, and Payroll teams on employee documentation, compliance requirements, and onboarding-related follow-ups.</li>
+                            <li>Maintain employee records, recruiter lists, interview trackers, rate-confirmation (RC) sheets, submission reports, and other recruitment operations documents.</li>
+                            <li>Track self-submissions and recruiter submissions, review activity reports, and support visibility into recruitment progress and team performance.</li>
+                            <li>Provide consultant self-marketing guidance, including resume preparation, interview scheduling, vendor-call readiness, and professional communication.</li>
+                            <li>Create and publish recruitment-related content for LinkedIn and Instagram to support employer visibility and consultant marketing.</li>
+                            <li>Maintain moonlighting documentation and assist with administrative processes related to PF, ESI, employee records, and internal coordination.</li>
+                            <li>Train consultants on productivity tools such as Otter.ai and support continuous improvement in day-to-day workflows.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="metric-badge">People &amp; Recruitment Ops</span>
+                            <span class="metric-badge">OPT / CPT Offers</span>
+                            <span class="metric-badge">BGV &amp; Compliance</span>
+                            <span class="metric-badge">Consultant Coaching</span>
+                        </div>
                     </div>
-                    <!-- NEWLY ADDED CODE ENDED HERE 11th June 2026 -->
                 </div>
             </div>
 
-            <!-- SOFTWORLD -->
+            <!-- ROLE 3: SOFTWORLD TECHNOLOGIES -->
             <div class="exp-section">
-                <div class="exp-dot" style="top: 20px;"></div>
+                <div class="exp-dot" style="top: 24px;"></div>
                 <div id="timeline-3" class="exp-content exp-right reveal-right">
-                    <!-- NEWLY ADDED CODE 11th June 2026 -->
-                    <div class="glass p-10 rounded-[40px] border-t-2 border-gray-800 premium-glow-card proximity-glow">
+                    <div class="glass p-8 lg:p-10 rounded-[36px] border-t-2 border-gray-600 premium-glow-card proximity-glow exp-role-card">
                         <div class="light-sweep"></div>
-                        <div class="flex justify-between items-start mb-6">
-                            <div><h2 class="text-3xl font-black">Softworld Technologies</h2><p class="text-gray-500 font-bold uppercase text-[10px] tracking-widest">IT Recruiter / Sys Admin</p></div>
-                            <span class="glass px-4 py-1 rounded-full text-[9px] font-bold">2019 - 2022</span>
+                        <div class="exp-role-header">
+                            <div class="min-w-0">
+                                <h2 class="text-2xl lg:text-3xl font-black leading-tight text-white">SOFTWORLD TECHNOLOGIES</h2>
+                                <p class="text-blue-400 font-bold uppercase text-xs tracking-widest mt-2">Talent Acquisition Specialist</p>
+                            </div>
+                            <span class="exp-meta-pill"><i class="fa-solid fa-location-dot text-blue-400"></i> Vijayawada | Aug 2019 – June 2022</span>
                         </div>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-8">• Executed bench sales operations, sourcing and marketing IT consultants.</p>
-                        <div class="flex flex-wrap gap-2"><span class="metric-badge">Bench Sales</span><span class="metric-badge">Systems Admin</span></div>
+                        <ul class="exp-bullet-list">
+                            <li>Source, identify, qualify, and place IT bench consultants against suitable US IT staffing opportunities.</li>
+                            <li>Develop and maintain consultant talent pools and databases, keeping candidate profiles, availability, skills, and contract details organized.</li>
+                            <li>Market consultant profiles to staffing vendors and client contacts, follow up on submissions, and coordinate interview opportunities.</li>
+                            <li>Build and maintain vendor relationships, communicate candidate availability, and support rate negotiations for C2C/W2 opportunities.</li>
+                            <li>Use Dice, Corp-to-Corp, Monster, CareerBuilder, and LinkedIn to identify opportunities and source relevant candidates.</li>
+                            <li>Coordinate recruitment follow-ups, maintain submission and contract records, and support timely communication between consultants and vendors.</li>
+                            <li>Provide basic systems administration support, including installing and configuring hardware/software, monitoring performance, troubleshooting issues, and implementing security measures.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="metric-badge">IT Bench Sales</span>
+                            <span class="metric-badge">Vendor Networking</span>
+                            <span class="metric-badge">C2C / W2</span>
+                            <span class="metric-badge">Systems Admin</span>
+                        </div>
                     </div>
-                    <!-- NEWLY ADDED CODE ENDED HERE 11th June 2026 -->
                 </div>
             </div>
         </div>
@@ -706,252 +763,125 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     <p>THUMMALA JOEL RUTHVIK • RECRUITMENT EXCELLENCE</p>
 </footer>
 
-	<script>
-
+<script>
 gsap.registerPlugin(TextPlugin, ScrollTrigger);
 
-function toggleMobileMenu() {
-    document.getElementById('mobile-menu').classList.toggle('hidden');
+const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+if (isFinePointer) {
+    document.addEventListener('mousemove', (e) => {
+        gsap.to('#cursor-light', {
+            x: e.clientX - 300,
+            y: e.clientY - 300,
+            duration: 1.5
+        });
+    }, { passive: true });
 }
 
-document.addEventListener('mousemove', (e) => {
-    gsap.to('#cursor-light', {
-        x: e.clientX - 300,
-        y: e.clientY - 300,
-        duration: 1.5
-    });
-});
-
 function runExperienceMuseumAnimations() {
-
     // 1. Museum Counters
     gsap.utils.toArray('.museum-counter').forEach(counter => {
         const target = +counter.getAttribute('data-target');
-        gsap.fromTo(counter, 
+        gsap.fromTo(counter,
             { innerText: 0 },
             {
                 innerText: target,
-                duration: 2,
+                duration: 1.8,
                 snap: { innerText: 1 },
                 scrollTrigger: {
                     trigger: counter,
-                    start: "top 95%",
+                    start: 'top 95%',
+                    once: true
                 }
             }
         );
-    }); // <--- Loop closed here
-
-    // 2. Journey Timeline
-    const journeyTL = gsap.timeline({
-        scrollTrigger: {
-            trigger: "#journey-1",
-            start: "top 85%"
-        }
     });
 
-    journeyTL
-    .to("#journey-1", {
-        opacity: 1,
-        x: 0,
-        duration: 1.2,
-        ease: "power4.out"
-    })
-    .to("#journey-2", {
-        opacity: 1,
-        y: 0,
-        duration: 1.2,
-        ease: "power4.out"
-    }, "-=0.8")
-    .to("#journey-3", {
-        opacity: 1,
-        x: 0,
-        duration: 1.2,
-        ease: "power4.out"
-    }, "-=0.8");
-
-    gsap.to("#timeline-1", {
-        opacity: 1,
-        x: 0,
-        duration: 1.2,
-        ease: "power3.out",
-        scrollTrigger: {
-            trigger: "#timeline-1",
-            start: "top 80%",
-            toggleActions: "play none none none"
-        }
+    // 2. Journey Documentary Cards (safe gsap.from so elements never stay hidden)
+    const isDesktop = window.innerWidth >= 1024;
+    gsap.from('#journey-1', {
+        opacity: 0,
+        x: isDesktop ? -40 : 0,
+        y: isDesktop ? 0 : 24,
+        duration: 0.9,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#journey-1', start: 'top 90%', once: true }
+    });
+    gsap.from('#journey-2', {
+        opacity: 0,
+        y: 30,
+        duration: 0.9,
+        delay: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#journey-2', start: 'top 90%', once: true }
+    });
+    gsap.from('#journey-3', {
+        opacity: 0,
+        x: isDesktop ? 40 : 0,
+        y: isDesktop ? 0 : 24,
+        duration: 0.9,
+        delay: 0.15,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#journey-3', start: 'top 90%', once: true }
     });
 
-    gsap.to("#timeline-2", {
-        opacity: 1,
-        x: 0,
-        duration: 1.2,
-        ease: "power3.out",
-        scrollTrigger: {
-            trigger: "#timeline-2",
-            start: "top 80%",
-            toggleActions: "play none none none"
-        }
-    });
-
-    gsap.to("#timeline-3", {
-        opacity: 1,
-        x: 0,
-        duration: 1.2,
-        ease: "power3.out",
-        scrollTrigger: {
-            trigger: "#timeline-3",
-            start: "top 80%",
-            toggleActions: "play none none none"
-        }
-    });
-
-    // Cache elements and positions to prevent layout thrashing
-let proximityCards = [];
-function cacheProximity() {
-    proximityCards = Array.from(document.querySelectorAll('.proximity-glow')).map(card => {
-        const rect = card.getBoundingClientRect();
-        return {
-            el: card,
-            x: rect.left + rect.width / 2 + window.scrollX,
-            y: rect.top + rect.height / 2 + window.scrollY
-        };
-    });
-}
-window.addEventListener('resize', () => {
-    ScrollTrigger.refresh();
-    cacheProximity();
-});
-cacheProximity();
-
-document.addEventListener('mousemove', (e) => {
-    proximityCards.forEach(card => {
-        const dist = Math.hypot(e.pageX - card.x, e.pageY - card.y);
-        const brightness = Math.max(1, 1.4 - (dist / 600));
-        // Use set for immediate properties to bypass the overhead of full tweening on mousemove
-        gsap.set(card.el, { filter: `brightness(${brightness})` });
-    });
-}, { passive: true });
-
-} // <--- This closes the runExperienceMuseumAnimations function
-
-window.onload = () => {
-    runExperienceMuseumAnimations();
-    
-    // Crucial: Wait for the initial slide-ins to register positions
-    setTimeout(() => {
-        ScrollTrigger.refresh();
-        if(typeof cacheProximity === "function") cacheProximity();
-    }, 800);
-};
-</script>
-
-
-<script>
-
-if (window.innerWidth <= 1024) {
-
-    let resizeTimer;
-
-    window.addEventListener("resize", function () {
-
-        clearTimeout(resizeTimer);
-
-        resizeTimer = setTimeout(function () {
-
-            if (typeof ScrollTrigger !== "undefined") {
-                ScrollTrigger.refresh();
+    // 3. Timeline Cards
+    ['#timeline-1', '#timeline-2', '#timeline-3'].forEach((selector, idx) => {
+        gsap.from(selector, {
+            opacity: 0,
+            x: isDesktop ? (idx % 2 === 0 ? 40 : -40) : 0,
+            y: isDesktop ? 0 : 24,
+            duration: 0.9,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+                trigger: selector,
+                start: 'top 92%',
+                once: true
             }
-
-        }, 300);
-
+        });
     });
 
-}
-
-</script>	
-
-<script>
-
-/* =============================================================== */
-/* NEW CODE ADDED - 11 JULY 2024 : JOEL AI OPERATING SYSTEM START */
-/* =============================================================== */
-const JOEL_INTEL = [
-    { id: "index.html", keywords: ["home", "main", "start"], answer: "Heading to the Command Center home page.", actions: ["Go Home"] },
-    { id: "about.html", keywords: ["about", "bio", "who is"], answer: "You are currently on the About Me node. Joel is an Executive TA Manager.", actions: ["Stay Here"] },
-    { id: "experience.html", keywords: ["experience", "years", "work", "career"], answer: "Joel has 7+ years in IT Staffing and Talent Acquisition.", actions: ["View Experience"] },
-    { id: "skills.html", keywords: ["skills", "expertise", "tech stack"], answer: "Expertise in Recruitment Operations and High-End Web Design.", actions: ["View Skills"] },
-    { id: "clients.html", keywords: ["clients", "domains", "industries"], answer: "Delivered solutions for IBM, Capgemini, and Barclays.", actions: ["View Clients"] },
-    { id: "services.html", keywords: ["services", "hire", "consulting"], answer: "Providing Recruitment Strategy and Premium Web Development.", actions: ["View Services"] },
-    { id: "portfolio.html", keywords: ["portfolio", "projects", "web"], answer: "Explore Joel's interactive digital missions and web builds.", actions: ["View Portfolio"] },
-    { id: "certifications.html", keywords: ["certifications", "certs", "certified"], answer: "View Joel's credentials in Talent Management and Web Tech.", actions: ["View Certs"] },
-    { id: "education.html", keywords: ["education", "degree", "university"], answer: "Academic foundation in IT and Human Resources.", actions: ["View Education"] },
-    { id: "achievements.html", keywords: ["achievements", "awards", "success"], answer: "Top Performer recognized for recruitment excellence.", actions: ["View Achievements"] },
-    { id: "networking.html", keywords: ["networking", "social", "linkedin"], answer: "Connect with Joel on LinkedIn (15k+ professionals).", actions: ["View Networking"] },
-    { id: "updates.html", keywords: ["updates", "insights", "blog"], answer: "Read the latest insights on AI Staffing and UI trends.", actions: ["View Updates"] },
-    { id: "contact.html", keywords: ["contact", "email", "reach"], answer: "Initiate secure transmission via the contact form.", actions: ["View Contact"] }
-];
-
-let osMemory = null;
-const SUGGESTIONS = ["How many years of experience?", "Show me your web portfolio", "Contact information", "Tell me about Joel"];
-
-function openJoelOS() {
-    const os = document.getElementById('joel-ai-os');
-    os.style.display = 'flex';
-    gsap.to(os, { opacity: 1, duration: 0.4 });
-    gsap.fromTo("#os-modal", { scale: 0.9, y: 30, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.6, ease: "expo.out" });
-    setTimeout(() => document.getElementById('os-main-input').focus(), 300);
-    renderSuggestions();
-}
-
-function closeJoelOS() {
-    const os = document.getElementById('joel-ai-os');
-    gsap.to("#os-modal", { scale: 0.95, y: 20, opacity: 0, duration: 0.3 });
-    gsap.to(os, { opacity: 0, duration: 0.3, delay: 0.1, onComplete: () => { os.style.display = 'none'; resetOS(); }});
-}
-
-function renderSuggestions() {
-    document.getElementById('os-suggestions').innerHTML = SUGGESTIONS.map(s => `<span class="suggestion-pill" onclick="handleOSQuery('${s}')">${s}</span>`).join('');
-}
-
-function handleOSQuery(query) {
-    document.getElementById('os-main-input').value = query;
-    const loader = document.getElementById('os-loader'), textT = document.getElementById('os-text-target'), linksT = document.getElementById('os-action-links'), initV = document.getElementById('os-init-view'), respB = document.getElementById('os-response-block');
-    initV.style.display = 'none'; respB.style.display = 'block'; textT.innerHTML = ""; linksT.innerHTML = ""; loader.style.display = 'flex';
-
-    setTimeout(() => {
-        loader.style.display = 'none';
-        const q = query.toLowerCase();
-        let match = JOEL_INTEL.find(n => q.includes(n.id.split('.')[0]) || n.keywords.some(k => q.includes(k)));
-        
-        if (match) {
-            osMemory = match.id;
-            gsap.to(textT, { duration: 1, text: match.answer });
-            const btn = document.createElement('button');
-            btn.className = "bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-black px-6 py-3 rounded-xl transition uppercase tracking-widest mt-4";
-            btn.innerHTML = `<i class="fa-solid fa-arrow-right mr-2"></i> ${match.actions[0]}`;
-            btn.onclick = () => { window.location.href = match.id; };
-            linksT.appendChild(btn);
-        } else {
-            gsap.to(textT, { duration: 1, text: "I couldn't find that in my database. Try asking about skills or experience." });
+    // 4. Desktop Proximity Glow
+    if (isFinePointer) {
+        let proximityCards = [];
+        function cacheProximity() {
+            proximityCards = Array.from(document.querySelectorAll('.proximity-glow')).map(card => {
+                const rect = card.getBoundingClientRect();
+                return {
+                    el: card,
+                    x: rect.left + rect.width / 2 + window.scrollX,
+                    y: rect.top + rect.height / 2 + window.scrollY
+                };
+            });
         }
-    }, 800);
+        window.addEventListener('resize', () => {
+            ScrollTrigger.refresh();
+            cacheProximity();
+        });
+        cacheProximity();
+
+        document.addEventListener('mousemove', (e) => {
+            proximityCards.forEach(card => {
+                const dist = Math.hypot(e.pageX - card.x, e.pageY - card.y);
+                const brightness = Math.max(1, 1.3 - (dist / 650));
+                gsap.set(card.el, { filter: `brightness(${brightness})` });
+            });
+        }, { passive: true });
+    }
 }
 
-function resetOS() {
-    document.getElementById('os-main-input').value = "";
-    document.getElementById('os-response-block').style.display = 'none';
-    document.getElementById('os-init-view').style.display = 'block';
-}
-
-document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openJoelOS(); }
-    if (e.key === 'Escape') closeJoelOS();
-    if (e.key === 'Enter' && document.activeElement.id === 'os-main-input') { handleOSQuery(document.activeElement.value); }
+window.addEventListener('load', () => {
+    runExperienceMuseumAnimations();
+    setTimeout(() => {
+        if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    }, 500);
 });
-/* =============================================================== */
-/* NEW CODE ADDED - 11 JULY 2024 : JOEL AI OPERATING SYSTEM END */
-/* =============================================================== */
 </script>
+<script src="site-core.js"></script>
 
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Joel Ruthvik | Talent Acquisition Manager & Web Designer </title>    
+    <title>Updates & Insights | Joel Ruthvik — Talent Acquisition Specialist & Web Designer</title>    
 
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;900&family=Plus+Jakarta+Sans:wght@300;400;700&family=Inter:wght@400;600;800&family=Poppins:wght@300;400;600;900&display=swap" rel="stylesheet">
@@ -14,8 +14,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
+<style>
         :root {
             --matte-black: #05070a;
             --deep-navy: #0a101f;
@@ -583,12 +582,13 @@ content="https://joelruthvik.com/">
 content="Joel Ruthvik, Talent Acquisition Manager, IT Staffing, Technical Recruitment, Recruitment Operations, Web Designer">
 
 
-<link rel="canonical" href="https://joelruthvik.com/">
+<link rel="canonical" href="https://joelruthvik.com/updates.html">
 
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="192x192" href="/favicon.png">
+<link rel="stylesheet" href="site-core.css">
 </head>
 <body>
 
@@ -605,14 +605,14 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                 <div class="status-pulse-ring"></div>
                 <div>
                     <h3 class="text-[10px] font-black tracking-[0.2em] text-white uppercase">Joel Intelligence System</h3>
-                    <p class="text-[8px] font-bold text-blue-500 uppercase">OS V3.0.1 // Active Node: About</p>
+                    <p class="text-[8px] font-bold text-blue-500 uppercase">OS V3.0.1 // Active Node: Updates</p>
                 </div>
             </div>
             <button onclick="closeJoelOS()" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-red-500/20 hover:text-red-500 transition-all"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="os-search-area">
             <div class="os-input-wrapper">
-                <i class="fa-solid fa-sparkles text-blue-500 text-xl"></i>
+                <i class="fa-solid fa-bolt text-blue-500 text-xl"></i>
                 <input type="text" id="os-main-input" placeholder="Ask anything about Joel..." autocomplete="off">
             </div>
             <div id="os-suggestions" class="mt-4 opacity-60"></div>
@@ -626,19 +626,19 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
             <div id="os-init-view">
                 <p class="text-[9px] font-black text-gray-500 uppercase tracking-[0.2em] mb-6">System Directory</p>
                 <div class="os-grid">
-                    <div class="os-card" onclick="handleOSQuery('Go to home')"><i class="fa-solid fa-house"></i><h4>01. Home</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Tell me about yourself')"><i class="fa-solid fa-user-tie"></i><h4>02. About Me</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Show your experience')"><i class="fa-solid fa-briefcase"></i><h4>03. Experience</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('What are your skills?')"><i class="fa-solid fa-microchip"></i><h4>04. Tech Stack</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Who are your clients?')"><i class="fa-solid fa-globe"></i><h4>05. Clients</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Services provide')"><i class="fa-solid fa-handshake"></i><h4>06. Services</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Show web portfolio')"><i class="fa-solid fa-browser"></i><h4>07. Web Portfolio</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Show certifications')"><i class="fa-solid fa-certificate"></i><h4>08. Certs</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Education details')"><i class="fa-solid fa-graduation-cap"></i><h4>09. Education</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Your achievements')"><i class="fa-solid fa-trophy"></i><h4>10. Achievements</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Networking links')"><i class="fa-solid fa-share-nodes"></i><h4>11. Networking</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('Latest updates')"><i class="fa-solid fa-newspaper"></i><h4>12. Updates</h4></div>
-                    <div class="os-card" onclick="handleOSQuery('How to contact?')"><i class="fa-solid fa-paper-plane"></i><h4>13. Contact</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('index.html')"><i class="fa-solid fa-house"></i><h4>01. Home</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('about.html')"><i class="fa-solid fa-user-tie"></i><h4>02. About Me</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('experience.html')"><i class="fa-solid fa-briefcase"></i><h4>03. Experience</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('skills.html')"><i class="fa-solid fa-microchip"></i><h4>04. Tech Stack</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('clients.html')"><i class="fa-solid fa-globe"></i><h4>05. Clients</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('services.html')"><i class="fa-solid fa-handshake"></i><h4>06. Services</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('portfolio.html')"><i class="fa-solid fa-laptop-code"></i><h4>07. Web Portfolio</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('certifications.html')"><i class="fa-solid fa-certificate"></i><h4>08. Certs</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('education.html')"><i class="fa-solid fa-graduation-cap"></i><h4>09. Education</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('achievements.html')"><i class="fa-solid fa-trophy"></i><h4>10. Achievements</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('networking.html')"><i class="fa-solid fa-share-nodes"></i><h4>11. Networking</h4></div>
+                    <div class="os-card os-active" onclick="handleOSCardSelect('updates.html')"><i class="fa-solid fa-newspaper"></i><h4>12. Updates</h4></div>
+                    <div class="os-card" onclick="handleOSCardSelect('contact.html')"><i class="fa-solid fa-paper-plane"></i><h4>13. Contact</h4></div>
                 </div>
             </div>
         </div>
@@ -697,7 +697,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 <a href="education.html" class="nav-link">Education</a>
 <a href="achievements.html" class="nav-link">Achievements</a>
 <a href="networking.html" class="nav-link">Networking</a>
-<a href="updates.html" class="nav-link active">Updates</a>
+<a href="updates.html" class="nav-link active" aria-current="page">Updates</a>
 <a href="contact.html" class="nav-link">Contact</a>
 </div>
 </div>
@@ -717,15 +717,15 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                 Sharing recruitment insights, hiring trends, professional experiences, technology updates, and industry knowledge from the evolving world of talent acquisition.
             </p>
             <div class="flex flex-wrap justify-center gap-6 mt-16">
-                <button class="bg-blue-600 px-10 py-4 rounded-2xl font-bold uppercase text-[11px] tracking-widest shadow-2xl shadow-blue-600/40 hover:scale-105 transition-all">Read Latest Posts</button>
-                <button class="glass px-10 py-4 rounded-2xl font-bold uppercase text-[11px] tracking-widest hover:bg-white/10 transition-all border border-white/10">Hiring Insights</button>
-                <button class="glass px-10 py-4 rounded-2xl font-bold uppercase text-[11px] tracking-widest hover:bg-white/10 transition-all border border-white/10">Recruitment Trends</button>
-                <button class="glass px-10 py-4 rounded-2xl font-bold uppercase text-[11px] tracking-widest hover:bg-white/10 transition-all border border-white/10">Explore Articles</button>
+                <a href="#featured-articles" class="bg-blue-600 px-10 py-4 rounded-2xl font-bold uppercase text-[11px] tracking-widest shadow-2xl shadow-blue-600/40 hover:scale-105 transition-all inline-flex items-center justify-center">Read Latest Posts</a>
+                <a href="#latest-insights" class="glass px-10 py-4 rounded-2xl font-bold uppercase text-[11px] tracking-widest hover:bg-white/10 transition-all border border-white/10 inline-flex items-center justify-center">Hiring Insights</a>
+                <a href="#content-categories" class="glass px-10 py-4 rounded-2xl font-bold uppercase text-[11px] tracking-widest hover:bg-white/10 transition-all border border-white/10 inline-flex items-center justify-center">Recruitment Trends</a>
+                <a href="#featured-articles" class="glass px-10 py-4 rounded-2xl font-bold uppercase text-[11px] tracking-widest hover:bg-white/10 transition-all border border-white/10 inline-flex items-center justify-center">Explore Articles</a>
             </div>
         </div>
 
         <!-- Featured Articles Section -->
-        <div class="max-w-7xl mx-auto py-40">
+        <div id="featured-articles" class="max-w-7xl mx-auto py-40">
             <div class="flex flex-col items-center mb-24">
                 <h2 class="text-5xl font-black uppercase italic mb-4">Featured <span class="text-blue-500 not-italic uppercase">Articles</span></h2>
                 <div class="w-24 h-1 bg-blue-600 rounded-full"></div>
@@ -735,58 +735,59 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                 <!-- Large Blog Card 1 -->
                 <div class="glass p-10 rounded-[4rem] group hover:border-blue-500 transition-all relative overflow-hidden">
                     <div class="h-[300px] w-full bg-blue-600/10 rounded-[3rem] mb-8 relative overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1551288049-bbda3865c670?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-50 grayscale hover:grayscale-0">
+                        <img src="https://images.unsplash.com/photo-1551288049-bbda3865c670?q=80&w=2070&auto=format&fit=crop" alt="Hiring Trends in IT Staffing" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-50 grayscale hover:grayscale-0">
                     </div>
                     <span class="metric-badge mb-4">Recruitment Trends</span>
                     <h3 class="text-4xl font-black mb-4">Top Hiring Trends in IT Staffing 2026</h3>
                     <p class="text-gray-500 leading-relaxed mb-10">An in-depth look at how remote hiring and technical vetting are redefining the US staffing landscape this year.</p>
                     <div class="flex justify-between items-center">
                         <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Oct 24, 2024</span>
-                        <button class="text-blue-500 font-black uppercase text-[10px] tracking-widest group-hover:underline">Read More <i class="fa-solid fa-arrow-right-long ml-2"></i></button>
+                        <button type="button" onclick="openArticleModal('trends2026')" class="text-blue-500 font-black uppercase text-[10px] tracking-widest group-hover:underline">Read More <i class="fa-solid fa-arrow-right-long ml-2"></i></button>
                     </div>
                 </div>
                 <!-- Large Blog Card 2 -->
                 <div class="glass p-10 rounded-[4rem] group hover:border-blue-500 transition-all relative overflow-hidden">
                     <div class="h-[300px] w-full bg-blue-600/10 rounded-[3rem] mb-8 relative overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-50 grayscale hover:grayscale-0">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=2070&auto=format&fit=crop" alt="AI in Talent Acquisition" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-50 grayscale hover:grayscale-0">
                     </div>
                     <span class="metric-badge mb-4">AI in Recruitment</span>
                     <h3 class="text-4xl font-black mb-4">How AI is Changing Talent Acquisition</h3>
                     <p class="text-gray-500 leading-relaxed mb-10">From candidate matching to predictive analytics—AI is no longer just a tool, it's a recruiter's digital co-pilot.</p>
                     <div class="flex justify-between items-center">
                         <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Sep 12, 2024</span>
-                        <button class="text-blue-500 font-black uppercase text-[10px] tracking-widest group-hover:underline">Read More <i class="fa-solid fa-arrow-right-long ml-2"></i></button>
+                        <button type="button" onclick="openArticleModal('aiTa')" class="text-blue-500 font-black uppercase text-[10px] tracking-widest group-hover:underline">Read More <i class="fa-solid fa-arrow-right-long ml-2"></i></button>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Latest Recruitment Insights (Smaller cards) -->
-        <div class="max-w-7xl mx-auto py-20">
+        <div id="latest-insights" class="max-w-7xl mx-auto py-20">
              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Card Topic List -->
                 <div class="glass p-8 rounded-[3rem] border border-white/5 hover:border-blue-500/30 transition-all">
                     <p class="text-blue-500 font-black text-[10px] uppercase mb-2">Technical Recruitment</p>
                     <h4 class="text-xl font-bold mb-4">How Technical Recruitment is Evolving in 2026</h4>
                     <p class="text-sm text-gray-500 mb-6">Navigating complex skillsets in the age of rapid technology iteration.</p>
-                    <a href="#" class="text-[10px] font-black uppercase text-blue-500">Read Insight</a>
+                    <button type="button" onclick="openArticleModal('techRecruit')" class="text-[10px] font-black uppercase text-blue-500 hover:text-white transition">Read Insight →</button>
                 </div>
                 <div class="glass p-8 rounded-[3rem] border border-white/5 hover:border-blue-500/30 transition-all">
                     <p class="text-blue-500 font-black text-[10px] uppercase mb-2">Candidate Experience</p>
                     <h4 class="text-xl font-bold mb-4">Building Strong Candidate Relationships</h4>
                     <p class="text-sm text-gray-500 mb-6">Why human-centric communication is the ultimate competitive advantage.</p>
-                    <a href="#" class="text-[10px] font-black uppercase text-blue-500">Read Insight</a>
+                    <button type="button" onclick="openArticleModal('candidateExp')" class="text-[10px] font-black uppercase text-blue-500 hover:text-white transition">Read Insight →</button>
                 </div>
                 <div class="glass p-8 rounded-[3rem] border border-white/5 hover:border-blue-500/30 transition-all">
                     <p class="text-blue-500 font-black text-[10px] uppercase mb-2">Operations</p>
                     <h4 class="text-xl font-bold mb-4">Modern Recruitment Workflow Optimization</h4>
                     <p class="text-sm text-gray-500 mb-6">Trimming the fat: streamlining submissions for enterprise clients.</p>
-                    <a href="#" class="text-[10px] font-black uppercase text-blue-500">Read Insight</a>
+                    <button type="button" onclick="openArticleModal('workflowOps')" class="text-[10px] font-black uppercase text-blue-500 hover:text-white transition">Read Insight →</button>
                 </div>
+            </div>
         </div>
 
         <!-- Content Categories Grid -->
-        <div class="max-w-7xl mx-auto py-40">
+        <div id="content-categories" class="max-w-7xl mx-auto py-40">
             <h2 class="text-center text-3xl font-black uppercase tracking-[0.5em] mb-24 text-blue-500">Content <span class="text-white">Categories</span></h2>
             <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
                 <!-- 12 categories -->
@@ -889,28 +890,29 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                         </div>
                     </div>
                 </div>
+            </div>
         </div>
 
         <!-- Engage With Content (CTAs) -->
         <div class="max-w-7xl mx-auto py-40">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-                <a href="#" class="glass p-10 rounded-[3rem] text-center hover:bg-blue-600 transition-all group">
+                <a href="https://linkedin.com/in/joelruthvik" target="_blank" rel="noopener noreferrer" class="glass p-10 rounded-[3rem] text-center hover:bg-blue-600 transition-all group">
                     <i class="fa-brands fa-linkedin text-3xl mb-4 group-hover:text-white text-blue-500"></i>
                     <p class="text-[9px] font-black uppercase tracking-widest">Follow LinkedIn</p>
                 </a>
-                <a href="mailto:hello@joelruthvik.com" class="glass p-10 rounded-[3rem] text-center hover:bg-blue-600 transition-all group">
+                <a href="services.html" class="glass p-10 rounded-[3rem] text-center hover:bg-blue-600 transition-all group">
                     <i class="fa-solid fa-briefcase text-3xl mb-4 group-hover:text-white text-blue-500"></i>
                     <p class="text-[9px] font-black uppercase tracking-widest">Hire Services</p>
                 </a>
-                <a href="#" class="glass p-10 rounded-[3rem] text-center hover:bg-blue-600 transition-all group">
+                <a href="#featured-articles" class="glass p-10 rounded-[3rem] text-center hover:bg-blue-600 transition-all group">
                     <i class="fa-solid fa-book-open-reader text-3xl mb-4 group-hover:text-white text-blue-500"></i>
                     <p class="text-[9px] font-black uppercase tracking-widest">Read Insights</p>
                 </a>
-                <a href="#" class="glass p-10 rounded-[3rem] text-center hover:bg-blue-600 transition-all group">
+                <a href="contact.html" class="glass p-10 rounded-[3rem] text-center hover:bg-blue-600 transition-all group">
                     <i class="fa-solid fa-handshake text-3xl mb-4 group-hover:text-white text-blue-500"></i>
                     <p class="text-[9px] font-black uppercase tracking-widest">Collaborate</p>
                 </a>
-                <a href="#" class="glass p-10 rounded-[3rem] text-center hover:bg-blue-600 transition-all group">
+                <a href="contact.html" class="glass p-10 rounded-[3rem] text-center hover:bg-blue-600 transition-all group">
                     <i class="fa-solid fa-bell text-3xl mb-4 group-hover:text-white text-blue-500"></i>
                     <p class="text-[9px] font-black uppercase tracking-widest">Subscribe</p>
                 </a>
@@ -918,6 +920,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
             <div class="mt-20 text-center text-gray-500">
                 <p class="text-[10px] font-black uppercase tracking-widest">hello@joelruthvik.com • Professional Communications Only</p>
             </div>
+        </div>
 
         <!-- Cinematic Quote -->
         <div class="max-w-6xl mx-auto text-center py-48 border-t border-white/5">
@@ -925,7 +928,83 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                 “Knowledge shared with purpose creates <span class="text-blue-500">opportunities</span>, inspires growth, and builds stronger professional communities.”
             </h2>
         </div>
+
+        <!-- Article Reader Modal -->
+        <div id="articleModal" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden items-center justify-center z-[9999] p-4 sm:p-6">
+            <div class="glass max-w-3xl w-full rounded-[28px] p-6 sm:p-8 relative bg-[#0a101f]/95 border border-blue-500/30">
+                <button type="button" onclick="closeArticleModal()" aria-label="Close Article" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/5 hover:bg-red-500/20 flex items-center justify-center text-white text-xl transition">✕</button>
+                <p id="articleTag" class="text-[10px] font-black uppercase tracking-[0.25em] text-blue-400 mb-2"></p>
+                <h3 id="articleTitle" class="text-2xl sm:text-3xl font-black text-white mb-5 pr-12"></h3>
+                <div id="articleBody" class="text-gray-300 text-sm sm:text-base leading-relaxed max-h-[65vh] overflow-y-auto pr-2 space-y-4"></div>
+            </div>
+        </div>
     </section>
+<script>
+const UPDATES_ARTICLES = {
+    trends2026: {
+        tag: 'Recruitment Trends',
+        title: 'Top Hiring Trends in IT Staffing 2026',
+        body: [
+            'Enterprise US IT staffing is shifting decisively toward precision technical vetting, faster turnaround times, and cross-functional cloud and data engineering specialists.',
+            'Account teams supporting organizations like Tata Elxsi, IBM, Capgemini, Barclays, and Comcast prioritize transparent rate alignment, verified work authorization readiness, and structured EST/CST interview coordination.'
+        ]
+    },
+    aiTa: {
+        tag: 'AI in Recruitment',
+        title: 'How AI is Changing Talent Acquisition',
+        body: [
+            'AI-assisted screening and productivity workflows—such as automated call transcription with Otter.ai and structured resume parsing—free recruiters to spend more time on human calibration and stakeholder alignment.',
+            'The highest-performing TA specialists combine intelligent tooling with empathetic candidate communication and rigorous compliance standards.'
+        ]
+    },
+    techRecruit: {
+        tag: 'Technical Recruitment',
+        title: 'How Technical Recruitment is Evolving in 2026',
+        body: [
+            'Evaluating modern engineering talent requires moving beyond keyword matching toward real domain exposure, architecture depth, and hands-on delivery history.',
+            'Close collaboration with hiring managers and account leads ensures every submission aligns tightly with priority skills and timeline expectations.'
+        ]
+    },
+    candidateExp: {
+        tag: 'Candidate Experience',
+        title: 'Building Strong Candidate Relationships',
+        body: [
+            'Clear feedback loops, proactive interview preparation, and honest communication around C2C/W2 engagement terms build enduring trust with IT consultants.',
+            'Strong consultant relationships directly improve offer acceptance rates and long-term talent network referrals.'
+        ]
+    },
+    workflowOps: {
+        tag: 'Operations',
+        title: 'Modern Recruitment Workflow Optimization',
+        body: [
+            'Structured submission trackers, rate-confirmation (RC) sheets, and standardized BGV and onboarding checklists eliminate bottlenecks across HR, Legal, Immigration, and Payroll teams.',
+            'Consistent pipeline hygiene keeps submission-to-placement conversion visible and predictable.'
+        ]
+    }
+};
+function openArticleModal(key) {
+    const data = UPDATES_ARTICLES[key];
+    const modal = document.getElementById('articleModal');
+    if (!data || !modal) return;
+    document.getElementById('articleTag').textContent = data.tag;
+    document.getElementById('articleTitle').textContent = data.title;
+    document.getElementById('articleBody').innerHTML = data.body.map(p => `<p>${p}</p>`).join('');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    if (typeof window.syncBodyScrollLock === 'function') window.syncBodyScrollLock();
+}
+function closeArticleModal() {
+    const modal = document.getElementById('articleModal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    if (typeof window.syncBodyScrollLock === 'function') window.syncBodyScrollLock();
+}
+const _artModal = document.getElementById('articleModal');
+if (_artModal) {
+    _artModal.addEventListener('click', (e) => { if (e.target === _artModal) closeArticleModal(); });
+}
+</script>
 
                  
 <footer class="py-12 text-center text-gray-600 text-[10px] font-bold uppercase tracking-[0.5em] border-t border-white/5">
@@ -1081,46 +1160,6 @@ const runContactAnimations = () => {
 /**
  * 4. SYSTEM INITIALIZATION
  */
-
-// Navigation Logic
-function showPage(pageId) {
-    const pages = document.querySelectorAll('.page');
-    const targetPage = document.getElementById(pageId);
-    
-    if (!targetPage) return;
-
-    // Scroll to top
-    window.scrollTo(0, 0);
-
-    // Hide all
-    pages.forEach(p => {
-        p.style.display = 'none';
-        p.classList.remove('active-page');
-    });
-
-    // Show target
-    targetPage.style.display = 'block';
-    targetPage.classList.add('active-page');
-
-    // Reset ScrollTriggers for new layout
-    ScrollTrigger.getAll().forEach(t => t.kill());
-    
-    // Initial reveal
-    gsap.fromTo(targetPage, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 });
-
-    // Route animations
-    switch(pageId) {
-        case 'home': runHomeAnimations(); break;
-        case 'experience': runExperienceAnimations(); break;
-        case 'blog': runBlogAnimations(); break;
-        case 'services': runServicesAnimations(); break;
-        case 'contact': runContactAnimations(); break;
-        case 'skills': animateSection("#skills", ".skill-progress-bg", "up"); break;
-    }
-
-    // Recalculate positions
-    setTimeout(() => { ScrollTrigger.refresh(); }, 100);
-}
 
 // Master Load Event
 window.addEventListener("load", () => {
@@ -1373,88 +1412,7 @@ window.toggleMobileMenu = function () {
 </script>
 
 
-<script>
-
-/* =============================================================== */
-/* NEW CODE ADDED - 11 JULY 2024 : JOEL AI OPERATING SYSTEM START */
-/* =============================================================== */
-const JOEL_INTEL = [
-    { id: "index.html", keywords: ["home", "main", "start"], answer: "Heading to the Command Center home page.", actions: ["Go Home"] },
-    { id: "about.html", keywords: ["about", "bio", "who is"], answer: "You are currently on the About Me node. Joel is an Executive TA Manager.", actions: ["Stay Here"] },
-    { id: "experience.html", keywords: ["experience", "years", "work", "career"], answer: "Joel has 7+ years in IT Staffing and Talent Acquisition.", actions: ["View Experience"] },
-    { id: "skills.html", keywords: ["skills", "expertise", "tech stack"], answer: "Expertise in Recruitment Operations and High-End Web Design.", actions: ["View Skills"] },
-    { id: "clients.html", keywords: ["clients", "domains", "industries"], answer: "Delivered solutions for IBM, Capgemini, and Barclays.", actions: ["View Clients"] },
-    { id: "services.html", keywords: ["services", "hire", "consulting"], answer: "Providing Recruitment Strategy and Premium Web Development.", actions: ["View Services"] },
-    { id: "portfolio.html", keywords: ["portfolio", "projects", "web"], answer: "Explore Joel's interactive digital missions and web builds.", actions: ["View Portfolio"] },
-    { id: "certifications.html", keywords: ["certifications", "certs", "certified"], answer: "View Joel's credentials in Talent Management and Web Tech.", actions: ["View Certs"] },
-    { id: "education.html", keywords: ["education", "degree", "university"], answer: "Academic foundation in IT and Human Resources.", actions: ["View Education"] },
-    { id: "achievements.html", keywords: ["achievements", "awards", "success"], answer: "Top Performer recognized for recruitment excellence.", actions: ["View Achievements"] },
-    { id: "networking.html", keywords: ["networking", "social", "linkedin"], answer: "Connect with Joel on LinkedIn (15k+ professionals).", actions: ["View Networking"] },
-    { id: "updates.html", keywords: ["updates", "insights", "blog"], answer: "Read the latest insights on AI Staffing and UI trends.", actions: ["View Updates"] },
-    { id: "contact.html", keywords: ["contact", "email", "reach"], answer: "Initiate secure transmission via the contact form.", actions: ["View Contact"] }
-];
-
-let osMemory = null;
-const SUGGESTIONS = ["How many years of experience?", "Show me your web portfolio", "Contact information", "Tell me about Joel"];
-
-function openJoelOS() {
-    const os = document.getElementById('joel-ai-os');
-    os.style.display = 'flex';
-    gsap.to(os, { opacity: 1, duration: 0.4 });
-    gsap.fromTo("#os-modal", { scale: 0.9, y: 30, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.6, ease: "expo.out" });
-    setTimeout(() => document.getElementById('os-main-input').focus(), 300);
-    renderSuggestions();
-}
-
-function closeJoelOS() {
-    const os = document.getElementById('joel-ai-os');
-    gsap.to("#os-modal", { scale: 0.95, y: 20, opacity: 0, duration: 0.3 });
-    gsap.to(os, { opacity: 0, duration: 0.3, delay: 0.1, onComplete: () => { os.style.display = 'none'; resetOS(); }});
-}
-
-function renderSuggestions() {
-    document.getElementById('os-suggestions').innerHTML = SUGGESTIONS.map(s => `<span class="suggestion-pill" onclick="handleOSQuery('${s}')">${s}</span>`).join('');
-}
-
-function handleOSQuery(query) {
-    document.getElementById('os-main-input').value = query;
-    const loader = document.getElementById('os-loader'), textT = document.getElementById('os-text-target'), linksT = document.getElementById('os-action-links'), initV = document.getElementById('os-init-view'), respB = document.getElementById('os-response-block');
-    initV.style.display = 'none'; respB.style.display = 'block'; textT.innerHTML = ""; linksT.innerHTML = ""; loader.style.display = 'flex';
-
-    setTimeout(() => {
-        loader.style.display = 'none';
-        const q = query.toLowerCase();
-        let match = JOEL_INTEL.find(n => q.includes(n.id.split('.')[0]) || n.keywords.some(k => q.includes(k)));
-        
-        if (match) {
-            osMemory = match.id;
-            gsap.to(textT, { duration: 1, text: match.answer });
-            const btn = document.createElement('button');
-            btn.className = "bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-black px-6 py-3 rounded-xl transition uppercase tracking-widest mt-4";
-            btn.innerHTML = `<i class="fa-solid fa-arrow-right mr-2"></i> ${match.actions[0]}`;
-            btn.onclick = () => { window.location.href = match.id; };
-            linksT.appendChild(btn);
-        } else {
-            gsap.to(textT, { duration: 1, text: "I couldn't find that in my database. Try asking about skills or experience." });
-        }
-    }, 800);
-}
-
-function resetOS() {
-    document.getElementById('os-main-input').value = "";
-    document.getElementById('os-response-block').style.display = 'none';
-    document.getElementById('os-init-view').style.display = 'block';
-}
-
-document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openJoelOS(); }
-    if (e.key === 'Escape') closeJoelOS();
-    if (e.key === 'Enter' && document.activeElement.id === 'os-main-input') { handleOSQuery(document.activeElement.value); }
-});
-/* =============================================================== */
-/* NEW CODE ADDED - 11 JULY 2024 : JOEL AI OPERATING SYSTEM END */
-/* =============================================================== */
-</script>
+<script src="site-core.js"></script>
 
 </body>
 </html>
