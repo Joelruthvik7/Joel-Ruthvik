@@ -332,11 +332,11 @@
     .wp-hero-title { font-size: 2.8rem !important; }
     
     /* XP Header - Hide nodes to save space */
-    .xp-header-bar .flex.gap-2 { display: none !important; }
+    .xp-header-bar .flex.gap-2,
+    .xp-header-bar .flex.gap-1\.5 { display: none !important; }
     
     /* Mission Card Spacing */
-    .wp-card { margin-bottom: 5rem !important; }
-    .wp-card .grid-cols-3 { grid-template-columns: 1fr !important; gap: 1rem !important; }
+    .wp-card .grid-cols-3 { grid-template-columns: 1fr !important; gap: 0.85rem !important; }
 
     /* Achievement Grid Mobile */
     #web-portfolio .grid.lg\:grid-cols-6 { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
@@ -539,120 +539,113 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
             </div>
             <div class="flex-1 max-w-md mx-2 md:mx-10 hidden sm:block">
                 <div class="flex justify-between text-[9px] font-bold uppercase tracking-widest mb-1 text-gray-500">
-                    <span>Live Missions</span>
-                    <span id="xp-counter">1000 / 5000 XP</span>
+                    <span>Live Missions (11)</span>
+                    <span id="xp-counter">1000 / 11000 XP</span>
                 </div>
                 <div class="h-2 bg-white/5 rounded-full overflow-hidden border border-white/5">
-                    <div id="global-xp-bar" class="h-full bg-gradient-to-r from-blue-600 to-purple-600 transition-all duration-700" style="width: 20%"></div>
+                    <div id="global-xp-bar" class="h-full bg-gradient-to-r from-blue-600 to-purple-600 transition-all duration-700" style="width: 9%"></div>
                 </div>
             </div>
-            <div class="flex gap-2 flex-shrink-0">
+            <div class="flex gap-1.5 flex-shrink-0">
                 <a href="#mission-01" class="progress-indicator-node active" data-node="1" aria-label="Mission 1"></a>
                 <a href="#mission-02" class="progress-indicator-node" data-node="2" aria-label="Mission 2"></a>
                 <a href="#mission-03" class="progress-indicator-node" data-node="3" aria-label="Mission 3"></a>
                 <a href="#mission-04" class="progress-indicator-node" data-node="4" aria-label="Mission 4"></a>
                 <a href="#mission-05" class="progress-indicator-node" data-node="5" aria-label="Mission 5"></a>
+                <a href="#mission-06" class="progress-indicator-node" data-node="6" aria-label="Mission 6"></a>
+                <a href="#mission-07" class="progress-indicator-node" data-node="7" aria-label="Mission 7"></a>
+                <a href="#mission-08" class="progress-indicator-node" data-node="8" aria-label="Mission 8"></a>
+                <a href="#mission-09" class="progress-indicator-node" data-node="9" aria-label="Mission 9"></a>
+                <a href="#mission-10" class="progress-indicator-node" data-node="10" aria-label="Mission 10"></a>
+                <a href="#mission-11" class="progress-indicator-node" data-node="11" aria-label="Mission 11"></a>
             </div>
         </div>
 
         <!-- Hero Mission Briefing -->
-        <div class="max-w-7xl mx-auto py-24 md:py-32 text-center relative">
+        <div class="max-w-7xl mx-auto pt-24 pb-12 md:pt-28 md:pb-16 text-center relative">
             <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-20 bg-gradient-to-b from-blue-500 to-transparent"></div>
-            <p class="text-blue-500 font-black text-[10px] tracking-[0.5em] uppercase mb-4 wp-hero-badge">System: Live Official Webpage Previews</p>
+            <p class="text-blue-500 font-black text-[10px] tracking-[0.5em] uppercase mb-4 wp-hero-badge">System: 11 Live Official Webpage Previews</p>
             <h1 class="text-7xl lg:text-9xl font-black tracking-tighter mb-8 leading-none wp-hero-title">WEB <br><span class="gradient-text italic">PORTFOLIO</span></h1>
-            <p class="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed reveal-wp-sub font-light">
-                Explore five live production websites engineered by <span class="text-white font-bold italic">Thummala Joel Ruthvik</span>. Preview each official site live inside an interactive dark OS browser frame, switch between desktop and mobile viewports, or inspect full-screen.
+            <p class="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed reveal-wp-sub font-light">
+                Explore eleven live production websites engineered by <span class="text-white font-bold italic">Thummala Joel Ruthvik</span>. Preview every official site live inside an interactive dark OS browser frame, switch between desktop and mobile viewports, or inspect full-screen.
             </p>
-            <!-- Quick Jump Navigation Pills -->
-            <div class="flex flex-wrap justify-center gap-3 mt-10">
-                <a href="#mission-01" class="glass px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest text-gray-300 hover:border-blue-500 hover:text-blue-400 transition-all inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>infronexsoft.com</a>
-                <a href="#mission-02" class="glass px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest text-gray-300 hover:border-blue-500 hover:text-blue-400 transition-all inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>tjrtech.in</a>
-                <a href="#mission-03" class="glass px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest text-gray-300 hover:border-blue-500 hover:text-blue-400 transition-all inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>mavijaykumar.com</a>
-                <a href="#mission-04" class="glass px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest text-gray-300 hover:border-blue-500 hover:text-blue-400 transition-all inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>anveshcreations.com</a>
-                <a href="#mission-05" class="glass px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest text-gray-300 hover:border-blue-500 hover:text-blue-400 transition-all inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>anilarch.com</a>
+
+            <!-- Category Filter Tabs -->
+            <div id="portfolioFilterBar" class="wp-filter-bar mt-10" role="tablist" aria-label="Filter web portfolio by category">
+                <button type="button" class="wp-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All <span class="wp-filter-count">11</span></button>
+                <button type="button" class="wp-filter-btn" data-filter="enterprise" role="tab" aria-selected="false">Enterprise &amp; Staffing <span class="wp-filter-count">5</span></button>
+                <button type="button" class="wp-filter-btn" data-filter="creative" role="tab" aria-selected="false">Creative &amp; Media <span class="wp-filter-count">4</span></button>
+                <button type="button" class="wp-filter-btn" data-filter="personal" role="tab" aria-selected="false">Personal &amp; Brand <span class="wp-filter-count">2</span></button>
             </div>
         </div>
 
-        <!-- 5 Featured Live Websites Showcase -->
-        <div class="max-w-7xl mx-auto py-12 relative">
-            <div class="quest-connector hidden lg:block"></div>
+        <!-- 11 Featured Live Websites Responsive 2-Column Grid -->
+        <div id="portfolioGrid" class="max-w-[1440px] mx-auto pb-20 grid grid-cols-1 lg:grid-cols-2 gap-8 relative">
 
-            <!-- MISSION 01: Infronex Digital Systems -->
-            <article id="mission-01" class="relative mb-28 md:mb-36 wp-card" data-lvl="1" data-xp="20">
-                <div class="mission-level-badge">MISSION 01 • LIVE DEPLOYMENT</div>
-                <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center glass p-6 md:p-10 rounded-[2rem] md:rounded-[2.75rem] border border-white/10">
-                    <!-- Browser Preview Frame -->
-                    <div class="lg:col-span-7">
-                        <div class="live-browser-frame" data-preview-id="infronex" data-url="https://infronexsoft.com/" data-title="Infronex Digital Systems" data-domain="infronexsoft.com" data-tag="AI Surveillance &amp; Enterprise Security">
-                            <div class="live-browser-chrome">
-                                <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                                <a href="https://infronexsoft.com/" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://infronexsoft.com/ in new tab">
-                                    <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
-                                    <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
-                                    <span class="live-url-text">https://infronexsoft.com/</span>
-                                </a>
-                                <div class="live-chrome-controls">
-                                    <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
-                                    <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
-                                    <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
-                                </div>
-                            </div>
-                            <div class="live-viewport-stage">
-                                <div class="live-loading-skeleton">
-                                    <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-shield-halved text-lg"></i></div>
-                                    <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
-                                    <p class="text-xs text-gray-400 font-mono">https://infronexsoft.com/</p>
-                                    <div class="live-skeleton-bar"></div>
-                                </div>
-                                <div class="live-desktop-scaler">
-                                    <iframe src="https://infronexsoft.com/" title="Infronex Digital Systems — Live Official Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
-                                </div>
-                                <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with Infronex Digital Systems live site">
-                                    <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
-                                </div>
-                                <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
-                                <div class="live-fallback-card">
-                                    <div class="w-14 h-14 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-4"><i class="fa-solid fa-shield-halved text-2xl"></i></div>
-                                    <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-2">Direct Preview Shield Active</span>
-                                    <h4 class="text-xl font-black text-white mb-2">Infronex Digital Systems</h4>
-                                    <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-5">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">infronexsoft.com</span>. Launch the live deployment directly or retry embedding.</p>
-                                    <div class="flex flex-wrap justify-center gap-3">
-                                        <a href="https://infronexsoft.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                                        <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-4 py-2.5 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
-                                    </div>
-                                </div>
+            <!-- 01. Infronex Digital Systems -->
+            <article id="mission-01" class="wp-card wp-grid-card glass rounded-[2rem] border border-white/10 overflow-hidden" data-lvl="1" data-xp="9" data-category="enterprise">
+                <div class="live-browser-frame border-0 rounded-none shadow-none" data-preview-id="infronex" data-url="https://infronexsoft.com/" data-title="Infronex Digital Systems" data-domain="infronexsoft.com" data-tag="AI Surveillance &amp; Enterprise Security">
+                    <div class="live-browser-chrome">
+                        <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <a href="https://infronexsoft.com/" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://infronexsoft.com/ in new tab">
+                            <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
+                            <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
+                            <span class="live-url-text">https://infronexsoft.com/</span>
+                        </a>
+                        <div class="live-chrome-controls">
+                            <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="live-viewport-stage">
+                        <div class="live-loading-skeleton">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-shield-halved text-lg"></i></div>
+                            <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
+                            <p class="text-xs text-gray-400 font-mono">https://infronexsoft.com/</p>
+                            <div class="live-skeleton-bar"></div>
+                        </div>
+                        <div class="live-desktop-scaler">
+                            <iframe src="https://infronexsoft.com/" title="Infronex Digital Systems — Live Official Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
+                        </div>
+                        <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with Infronex Digital Systems live site">
+                            <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
+                        </div>
+                        <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
+                        <div class="live-fallback-card">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-3"><i class="fa-solid fa-shield-halved text-xl"></i></div>
+                            <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-1.5">Direct Preview Shield Active</span>
+                            <h4 class="text-lg font-black text-white mb-1.5">Infronex Digital Systems</h4>
+                            <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-4">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">infronexsoft.com</span>. Launch the live deployment directly or retry embedding.</p>
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <a href="https://infronexsoft.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-3.5 py-2 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
                             </div>
                         </div>
                     </div>
-                    <!-- Project Details -->
-                    <div class="lg:col-span-5 space-y-5 text-left">
-                        <div class="flex flex-wrap items-center gap-2">
+                </div>
+                <div class="p-6 md:p-7 flex-1 flex flex-col justify-between gap-5 text-left">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="mission-tag">AI Surveillance &amp; Enterprise Security</span>
-                            <span class="text-[10px] font-mono text-gray-400">infronexsoft.com</span>
+                            <span class="text-[10px] font-black tracking-widest text-blue-400/80 uppercase">01 • infronexsoft.com</span>
                         </div>
-                        <h3 class="text-3xl md:text-4xl font-black leading-tight">Infronex Digital Systems</h3>
-                        <p class="text-gray-400 text-sm md:text-base leading-relaxed">Official corporate platform for Infronex, showcasing AI-powered surveillance, real-time video analytics, smart city monitoring, T-Netra© intelligence, and US IT staffing services.</p>
-                        <div class="grid grid-cols-3 gap-4 pt-2">
-                            <div>
-                                <div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>SYSTEMS</span><span>96%</span></div>
-                                <div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 96%"></div></div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>SPEED</span><span>98%</span></div>
-                                <div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 98%"></div></div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>UI CRAFT</span><span>94%</span></div>
-                                <div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 94%"></div></div>
-                            </div>
+                        <h3 class="text-2xl md:text-3xl font-black leading-tight">Infronex Digital Systems</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Official corporate platform for Infronex, showcasing AI-powered surveillance, real-time video analytics, smart city monitoring, T-Netra© intelligence, and US IT staffing services.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-3 gap-3 pt-1">
+                            <div><div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>SYSTEMS</span><span>96%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 96%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>SPEED</span><span>98%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 98%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>UI CRAFT</span><span>94%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 94%"></div></div></div>
                         </div>
-                        <div class="flex flex-wrap gap-3 pt-3">
-                            <button type="button" class="glass hover:border-blue-500 px-4 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="infronex"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
-                            <button type="button" class="glass hover:border-blue-500 px-4 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="infronex"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
-                            <button type="button" class="glass hover:border-blue-500 px-4 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="infronex"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
-                            <a href="https://infronexsoft.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="infronex"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="infronex"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="infronex"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
+                            <a href="https://infronexsoft.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-1.5">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
-                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500">
+                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500 border-t border-white/5">
                             <span>Scroll-safe preview • Click to interact</span>
                             <button type="button" class="hover:text-blue-400 underline underline-offset-4 transition" data-card-fallback="infronex">Embed blocked? View Card</button>
                         </div>
@@ -660,165 +653,141 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                 </div>
             </article>
 
-            <!-- MISSION 02: TJR TECH -->
-            <article id="mission-02" class="relative mb-28 md:mb-36 wp-card" data-lvl="2" data-xp="40">
-                <div class="mission-level-badge">MISSION 02 • LIVE DEPLOYMENT</div>
-                <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center glass p-6 md:p-10 rounded-[2rem] md:rounded-[2.75rem] border border-white/10">
-                    <!-- Project Details -->
-                    <div class="lg:col-span-5 order-2 lg:order-1 space-y-5 text-left">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="mission-tag">IT Consulting, Staffing &amp; Digital Media Ecosystem</span>
-                            <span class="text-[10px] font-mono text-gray-400">tjrtech.in</span>
-                        </div>
-                        <h3 class="text-3xl md:text-4xl font-black leading-tight">TJR TECH</h3>
-                        <p class="text-gray-400 text-sm md:text-base leading-relaxed">Interactive enterprise workspace and corporate platform for TJR TECH encompassing four core divisions: US IT Staffing, US IT Bench Sales, Web Development, and TJR Media.</p>
-                        <div class="grid grid-cols-3 gap-4 pt-2">
-                            <div>
-                                <div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>SYSTEMS</span><span>95%</span></div>
-                                <div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 95%"></div></div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>SPEED</span><span>97%</span></div>
-                                <div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 97%"></div></div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>UI CRAFT</span><span>96%</span></div>
-                                <div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 96%"></div></div>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-3 pt-3">
-                            <button type="button" class="glass hover:border-blue-500 px-4 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="tjrtech"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
-                            <button type="button" class="glass hover:border-blue-500 px-4 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="tjrtech"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
-                            <button type="button" class="glass hover:border-blue-500 px-4 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="tjrtech"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
-                            <a href="https://tjrtech.in/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                        </div>
-                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500">
-                            <span>Scroll-safe preview • Click to interact</span>
-                            <button type="button" class="hover:text-blue-400 underline underline-offset-4 transition" data-card-fallback="tjrtech">Embed blocked? View Card</button>
+            <!-- 02. TJR TECH -->
+            <article id="mission-02" class="wp-card wp-grid-card glass rounded-[2rem] border border-white/10 overflow-hidden" data-lvl="2" data-xp="18" data-category="enterprise">
+                <div class="live-browser-frame border-0 rounded-none shadow-none" data-preview-id="tjrtech" data-url="https://tjrtech.in/" data-title="TJR TECH" data-domain="tjrtech.in" data-tag="IT Consulting, Staffing &amp; Digital Media Ecosystem">
+                    <div class="live-browser-chrome">
+                        <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <a href="https://tjrtech.in/" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://tjrtech.in/ in new tab">
+                            <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
+                            <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
+                            <span class="live-url-text">https://tjrtech.in/</span>
+                        </a>
+                        <div class="live-chrome-controls">
+                            <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
                         </div>
                     </div>
-                    <!-- Browser Preview Frame -->
-                    <div class="lg:col-span-7 order-1 lg:order-2">
-                        <div class="live-browser-frame" data-preview-id="tjrtech" data-url="https://tjrtech.in/" data-title="TJR TECH" data-domain="tjrtech.in" data-tag="IT Consulting, Staffing &amp; Digital Media Ecosystem">
-                            <div class="live-browser-chrome">
-                                <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                                <a href="https://tjrtech.in/" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://tjrtech.in/ in new tab">
-                                    <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
-                                    <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
-                                    <span class="live-url-text">https://tjrtech.in/</span>
-                                </a>
-                                <div class="live-chrome-controls">
-                                    <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
-                                    <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
-                                    <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
-                                </div>
+                    <div class="live-viewport-stage">
+                        <div class="live-loading-skeleton">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-layer-group text-lg"></i></div>
+                            <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
+                            <p class="text-xs text-gray-400 font-mono">https://tjrtech.in/</p>
+                            <div class="live-skeleton-bar"></div>
+                        </div>
+                        <div class="live-desktop-scaler">
+                            <iframe src="https://tjrtech.in/" title="TJR TECH — Live Official Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
+                        </div>
+                        <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with TJR TECH live site">
+                            <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
+                        </div>
+                        <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
+                        <div class="live-fallback-card">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-3"><i class="fa-solid fa-layer-group text-xl"></i></div>
+                            <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-1.5">Direct Preview Shield Active</span>
+                            <h4 class="text-lg font-black text-white mb-1.5">TJR TECH</h4>
+                            <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-4">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">tjrtech.in</span>. Launch the live deployment directly or retry embedding.</p>
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <a href="https://tjrtech.in/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-3.5 py-2 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
                             </div>
-                            <div class="live-viewport-stage">
-                                <div class="live-loading-skeleton">
-                                    <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-layer-group text-lg"></i></div>
-                                    <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
-                                    <p class="text-xs text-gray-400 font-mono">https://tjrtech.in/</p>
-                                    <div class="live-skeleton-bar"></div>
-                                </div>
-                                <div class="live-desktop-scaler">
-                                    <iframe src="https://tjrtech.in/" title="TJR TECH — Live Official Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
-                                </div>
-                                <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with TJR TECH live site">
-                                    <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
-                                </div>
-                                <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
-                                <div class="live-fallback-card">
-                                    <div class="w-14 h-14 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-4"><i class="fa-solid fa-layer-group text-2xl"></i></div>
-                                    <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-2">Direct Preview Shield Active</span>
-                                    <h4 class="text-xl font-black text-white mb-2">TJR TECH</h4>
-                                    <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-5">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">tjrtech.in</span>. Launch the live deployment directly or retry embedding.</p>
-                                    <div class="flex flex-wrap justify-center gap-3">
-                                        <a href="https://tjrtech.in/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                                        <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-4 py-2.5 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
-                                    </div>
-                                </div>
-                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 md:p-7 flex-1 flex flex-col justify-between gap-5 text-left">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="mission-tag">IT Consulting, Staffing &amp; Digital Media Ecosystem</span>
+                            <span class="text-[10px] font-black tracking-widest text-blue-400/80 uppercase">02 • tjrtech.in</span>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-black leading-tight">TJR TECH</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Interactive enterprise workspace and corporate platform for TJR TECH encompassing four core divisions: US IT Staffing, US IT Bench Sales, Web Development, and TJR Media.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-3 gap-3 pt-1">
+                            <div><div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>SYSTEMS</span><span>95%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 95%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>SPEED</span><span>97%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 97%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>UI CRAFT</span><span>96%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 96%"></div></div></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="tjrtech"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="tjrtech"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="tjrtech"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
+                            <a href="https://tjrtech.in/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-1.5">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500 border-t border-white/5">
+                            <span>Scroll-safe preview • Click to interact</span>
+                            <button type="button" class="hover:text-blue-400 underline underline-offset-4 transition" data-card-fallback="tjrtech">Embed blocked? View Card</button>
                         </div>
                     </div>
                 </div>
             </article>
 
-            <!-- MISSION 03: MA Vijay Kumar — Cinematic Portfolio -->
-            <article id="mission-03" class="relative mb-28 md:mb-36 wp-card" data-lvl="3" data-xp="60">
-                <div class="mission-level-badge">MISSION 03 • LIVE DEPLOYMENT</div>
-                <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center glass p-6 md:p-10 rounded-[2rem] md:rounded-[2.75rem] border border-white/10">
-                    <!-- Browser Preview Frame -->
-                    <div class="lg:col-span-7">
-                        <div class="live-browser-frame" data-preview-id="mavijaykumar" data-url="https://www.mavijaykumar.com/#hero-sequence" data-title="MA Vijay Kumar — Cinematic Portfolio" data-domain="mavijaykumar.com" data-tag="Interactive 24FPS Film &amp; Post-Production Portfolio">
-                            <div class="live-browser-chrome">
-                                <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                                <a href="https://www.mavijaykumar.com/#hero-sequence" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://www.mavijaykumar.com/#hero-sequence in new tab">
-                                    <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
-                                    <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
-                                    <span class="live-url-text">https://www.mavijaykumar.com/#hero-sequence</span>
-                                </a>
-                                <div class="live-chrome-controls">
-                                    <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
-                                    <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
-                                    <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
-                                </div>
-                            </div>
-                            <div class="live-viewport-stage">
-                                <div class="live-loading-skeleton">
-                                    <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-film text-lg"></i></div>
-                                    <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
-                                    <p class="text-xs text-gray-400 font-mono">https://www.mavijaykumar.com/#hero-sequence</p>
-                                    <div class="live-skeleton-bar"></div>
-                                </div>
-                                <div class="live-desktop-scaler">
-                                    <iframe src="https://www.mavijaykumar.com/#hero-sequence" title="MA Vijay Kumar — Cinematic Portfolio Live Official Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
-                                </div>
-                                <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with MA Vijay Kumar Cinematic Portfolio live site">
-                                    <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
-                                </div>
-                                <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
-                                <div class="live-fallback-card">
-                                    <div class="w-14 h-14 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-4"><i class="fa-solid fa-film text-2xl"></i></div>
-                                    <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-2">Direct Preview Shield Active</span>
-                                    <h4 class="text-xl font-black text-white mb-2">MA Vijay Kumar — Cinematic Portfolio</h4>
-                                    <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-5">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">mavijaykumar.com</span>. Launch the live deployment directly or retry embedding.</p>
-                                    <div class="flex flex-wrap justify-center gap-3">
-                                        <a href="https://www.mavijaykumar.com/#hero-sequence" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                                        <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-4 py-2.5 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
-                                    </div>
-                                </div>
+            <!-- 03. MA Vijay Kumar — Cinematic Portfolio -->
+            <article id="mission-03" class="wp-card wp-grid-card glass rounded-[2rem] border border-white/10 overflow-hidden" data-lvl="3" data-xp="27" data-category="creative">
+                <div class="live-browser-frame border-0 rounded-none shadow-none" data-preview-id="mavijaykumar" data-url="https://www.mavijaykumar.com/#hero-sequence" data-title="MA Vijay Kumar — Cinematic Portfolio" data-domain="mavijaykumar.com" data-tag="Interactive 24FPS Film &amp; Post-Production Portfolio">
+                    <div class="live-browser-chrome">
+                        <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <a href="https://www.mavijaykumar.com/#hero-sequence" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://www.mavijaykumar.com/#hero-sequence in new tab">
+                            <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
+                            <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
+                            <span class="live-url-text">https://www.mavijaykumar.com/#hero-sequence</span>
+                        </a>
+                        <div class="live-chrome-controls">
+                            <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="live-viewport-stage">
+                        <div class="live-loading-skeleton">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-film text-lg"></i></div>
+                            <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
+                            <p class="text-xs text-gray-400 font-mono">https://www.mavijaykumar.com/#hero-sequence</p>
+                            <div class="live-skeleton-bar"></div>
+                        </div>
+                        <div class="live-desktop-scaler">
+                            <iframe src="https://www.mavijaykumar.com/#hero-sequence" title="MA Vijay Kumar — Cinematic Portfolio Live Official Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
+                        </div>
+                        <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with MA Vijay Kumar Cinematic Portfolio live site">
+                            <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
+                        </div>
+                        <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
+                        <div class="live-fallback-card">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-3"><i class="fa-solid fa-film text-xl"></i></div>
+                            <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-1.5">Direct Preview Shield Active</span>
+                            <h4 class="text-lg font-black text-white mb-1.5">MA Vijay Kumar — Cinematic Portfolio</h4>
+                            <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-4">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">mavijaykumar.com</span>. Launch the live deployment directly or retry embedding.</p>
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <a href="https://www.mavijaykumar.com/#hero-sequence" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-3.5 py-2 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
                             </div>
                         </div>
                     </div>
-                    <!-- Project Details -->
-                    <div class="lg:col-span-5 space-y-5 text-left">
-                        <div class="flex flex-wrap items-center gap-2">
+                </div>
+                <div class="p-6 md:p-7 flex-1 flex flex-col justify-between gap-5 text-left">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="mission-tag">Interactive 24FPS Film &amp; Post-Production Portfolio</span>
-                            <span class="text-[10px] font-mono text-gray-400">mavijaykumar.com</span>
+                            <span class="text-[10px] font-black tracking-widest text-blue-400/80 uppercase">03 • mavijaykumar.com</span>
                         </div>
-                        <h3 class="text-3xl md:text-4xl font-black leading-tight">MA Vijay Kumar — Cinematic Portfolio</h3>
-                        <p class="text-gray-400 text-sm md:text-base leading-relaxed">Multi-chapter post-production suite and DCI-P3 24FPS timeline portfolio crafted for Senior Video Editor &amp; Cinematographer MA Vijay Kumar, featuring theatre reel playback and scroll-scrubbed sequences.</p>
-                        <div class="grid grid-cols-3 gap-4 pt-2">
-                            <div>
-                                <div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>MOTION</span><span>99%</span></div>
-                                <div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 99%"></div></div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>SPEED</span><span>95%</span></div>
-                                <div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 95%"></div></div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>CINEMA UI</span><span>99%</span></div>
-                                <div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 99%"></div></div>
-                            </div>
+                        <h3 class="text-2xl md:text-3xl font-black leading-tight">MA Vijay Kumar — Cinematic Portfolio</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Multi-chapter post-production suite and DCI-P3 24FPS timeline portfolio crafted for Senior Video Editor &amp; Cinematographer MA Vijay Kumar, featuring theatre reel playback and scroll-scrubbed sequences.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-3 gap-3 pt-1">
+                            <div><div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>MOTION</span><span>99%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 99%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>SPEED</span><span>95%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 95%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>CINEMA UI</span><span>99%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 99%"></div></div></div>
                         </div>
-                        <div class="flex flex-wrap gap-3 pt-3">
-                            <button type="button" class="glass hover:border-blue-500 px-4 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="mavijaykumar"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
-                            <button type="button" class="glass hover:border-blue-500 px-4 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="mavijaykumar"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
-                            <button type="button" class="glass hover:border-blue-500 px-4 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="mavijaykumar"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
-                            <a href="https://www.mavijaykumar.com/#hero-sequence" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="mavijaykumar"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="mavijaykumar"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="mavijaykumar"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
+                            <a href="https://www.mavijaykumar.com/#hero-sequence" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-1.5">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
-                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500">
+                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500 border-t border-white/5">
                             <span>Scroll-safe preview • Click to interact</span>
                             <button type="button" class="hover:text-blue-400 underline underline-offset-4 transition" data-card-fallback="mavijaykumar">Embed blocked? View Card</button>
                         </div>
@@ -826,171 +795,574 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                 </div>
             </article>
 
-            <!-- MISSION 04: Anvesh Creations -->
-            <article id="mission-04" class="relative mb-28 md:mb-36 wp-card" data-lvl="4" data-xp="80">
-                <div class="mission-level-badge">MISSION 04 • LIVE DEPLOYMENT</div>
-                <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center glass p-6 md:p-10 rounded-[2rem] md:rounded-[2.75rem] border border-white/10">
-                    <!-- Project Details -->
-                    <div class="lg:col-span-5 order-2 lg:order-1 space-y-5 text-left">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="mission-tag">Playable Soundstage &amp; Creative Production Studio</span>
-                            <span class="text-[10px] font-mono text-gray-400">anveshcreations.com</span>
-                        </div>
-                        <h3 class="text-3xl md:text-4xl font-black leading-tight">Anvesh Creations</h3>
-                        <p class="text-gray-400 text-sm md:text-base leading-relaxed">Interactive dark-glass creative studio universe with playable soundstage controls, Web Audio film foley, a 5-stop isometric production roadmap, and a 47-project screening projector.</p>
-                        <div class="grid grid-cols-3 gap-4 pt-2">
-                            <div>
-                                <div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>INTERACTIVITY</span><span>99%</span></div>
-                                <div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 99%"></div></div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>WEB AUDIO</span><span>96%</span></div>
-                                <div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 96%"></div></div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>CREATIVITY</span><span>99%</span></div>
-                                <div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 99%"></div></div>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-3 pt-3">
-                            <button type="button" class="glass hover:border-blue-500 px-4 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="anvesh"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
-                            <button type="button" class="glass hover:border-blue-500 px-4 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="anvesh"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
-                            <button type="button" class="glass hover:border-blue-500 px-4 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="anvesh"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
-                            <a href="https://anveshcreations.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                        </div>
-                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500">
-                            <span>Scroll-safe preview • Click to interact</span>
-                            <button type="button" class="hover:text-blue-400 underline underline-offset-4 transition" data-card-fallback="anvesh">Embed blocked? View Card</button>
+            <!-- 04. Anvesh Creations -->
+            <article id="mission-04" class="wp-card wp-grid-card glass rounded-[2rem] border border-white/10 overflow-hidden" data-lvl="4" data-xp="36" data-category="creative">
+                <div class="live-browser-frame border-0 rounded-none shadow-none" data-preview-id="anvesh" data-url="https://anveshcreations.com/" data-title="Anvesh Creations" data-domain="anveshcreations.com" data-tag="Playable Soundstage &amp; Creative Production Studio">
+                    <div class="live-browser-chrome">
+                        <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <a href="https://anveshcreations.com/" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://anveshcreations.com/ in new tab">
+                            <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
+                            <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
+                            <span class="live-url-text">https://anveshcreations.com/</span>
+                        </a>
+                        <div class="live-chrome-controls">
+                            <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
                         </div>
                     </div>
-                    <!-- Browser Preview Frame -->
-                    <div class="lg:col-span-7 order-1 lg:order-2">
-                        <div class="live-browser-frame" data-preview-id="anvesh" data-url="https://anveshcreations.com/" data-title="Anvesh Creations" data-domain="anveshcreations.com" data-tag="Playable Soundstage &amp; Creative Production Studio">
-                            <div class="live-browser-chrome">
-                                <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                                <a href="https://anveshcreations.com/" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://anveshcreations.com/ in new tab">
-                                    <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
-                                    <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
-                                    <span class="live-url-text">https://anveshcreations.com/</span>
-                                </a>
-                                <div class="live-chrome-controls">
-                                    <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
-                                    <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
-                                    <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
-                                </div>
+                    <div class="live-viewport-stage">
+                        <div class="live-loading-skeleton">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-clapperboard text-lg"></i></div>
+                            <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
+                            <p class="text-xs text-gray-400 font-mono">https://anveshcreations.com/</p>
+                            <div class="live-skeleton-bar"></div>
+                        </div>
+                        <div class="live-desktop-scaler">
+                            <iframe src="https://anveshcreations.com/" title="Anvesh Creations — Live Official Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
+                        </div>
+                        <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with Anvesh Creations live site">
+                            <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
+                        </div>
+                        <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
+                        <div class="live-fallback-card">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-3"><i class="fa-solid fa-clapperboard text-xl"></i></div>
+                            <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-1.5">Direct Preview Shield Active</span>
+                            <h4 class="text-lg font-black text-white mb-1.5">Anvesh Creations</h4>
+                            <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-4">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">anveshcreations.com</span>. Launch the live deployment directly or retry embedding.</p>
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <a href="https://anveshcreations.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-3.5 py-2 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
                             </div>
-                            <div class="live-viewport-stage">
-                                <div class="live-loading-skeleton">
-                                    <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-clapperboard text-lg"></i></div>
-                                    <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
-                                    <p class="text-xs text-gray-400 font-mono">https://anveshcreations.com/</p>
-                                    <div class="live-skeleton-bar"></div>
-                                </div>
-                                <div class="live-desktop-scaler">
-                                    <iframe src="https://anveshcreations.com/" title="Anvesh Creations — Live Official Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
-                                </div>
-                                <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with Anvesh Creations live site">
-                                    <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
-                                </div>
-                                <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
-                                <div class="live-fallback-card">
-                                    <div class="w-14 h-14 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-4"><i class="fa-solid fa-clapperboard text-2xl"></i></div>
-                                    <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-2">Direct Preview Shield Active</span>
-                                    <h4 class="text-xl font-black text-white mb-2">Anvesh Creations</h4>
-                                    <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-5">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">anveshcreations.com</span>. Launch the live deployment directly or retry embedding.</p>
-                                    <div class="flex flex-wrap justify-center gap-3">
-                                        <a href="https://anveshcreations.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                                        <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-4 py-2.5 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
-                                    </div>
-                                </div>
-                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 md:p-7 flex-1 flex flex-col justify-between gap-5 text-left">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="mission-tag">Playable Soundstage &amp; Creative Production Studio</span>
+                            <span class="text-[10px] font-black tracking-widest text-blue-400/80 uppercase">04 • anveshcreations.com</span>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-black leading-tight">Anvesh Creations</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Interactive dark-glass creative studio universe with playable soundstage controls, Web Audio film foley, a 5-stop isometric production roadmap, and a 47-project screening projector.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-3 gap-3 pt-1">
+                            <div><div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>INTERACTIVITY</span><span>99%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 99%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>WEB AUDIO</span><span>96%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 96%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>CREATIVITY</span><span>99%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 99%"></div></div></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="anvesh"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="anvesh"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="anvesh"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
+                            <a href="https://anveshcreations.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-1.5">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500 border-t border-white/5">
+                            <span>Scroll-safe preview • Click to interact</span>
+                            <button type="button" class="hover:text-blue-400 underline underline-offset-4 transition" data-card-fallback="anvesh">Embed blocked? View Card</button>
                         </div>
                     </div>
                 </div>
             </article>
 
-            <!-- MISSION 05: Anil Arch -->
-            <article id="mission-05" class="relative mb-24 md:mb-32 wp-card" data-lvl="5" data-xp="100">
-                <div class="mission-level-badge">MISSION 05 • LIVE DEPLOYMENT</div>
-                <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center glass p-6 md:p-10 rounded-[2rem] md:rounded-[2.75rem] border border-white/10">
-                    <!-- Browser Preview Frame -->
-                    <div class="lg:col-span-7">
-                        <div class="live-browser-frame" data-preview-id="anilarch" data-url="https://anilarch.com/" data-title="Anil Arch" data-domain="anilarch.com" data-tag="Architecture &amp; Spatial Design Showcase">
-                            <div class="live-browser-chrome">
-                                <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                                <a href="https://anilarch.com/" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://anilarch.com/ in new tab">
-                                    <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
-                                    <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
-                                    <span class="live-url-text">https://anilarch.com/</span>
-                                </a>
-                                <div class="live-chrome-controls">
-                                    <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
-                                    <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
-                                    <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
-                                </div>
-                            </div>
-                            <div class="live-viewport-stage">
-                                <div class="live-loading-skeleton">
-                                    <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-compass-drafting text-lg"></i></div>
-                                    <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
-                                    <p class="text-xs text-gray-400 font-mono">https://anilarch.com/</p>
-                                    <div class="live-skeleton-bar"></div>
-                                </div>
-                                <div class="live-desktop-scaler">
-                                    <iframe src="https://anilarch.com/" title="Anil Arch — Live Official Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
-                                </div>
-                                <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with Anil Arch live site">
-                                    <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
-                                </div>
-                                <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
-                                <div class="live-fallback-card">
-                                    <div class="w-14 h-14 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-4"><i class="fa-solid fa-compass-drafting text-2xl"></i></div>
-                                    <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-2">Direct Preview Shield Active</span>
-                                    <h4 class="text-xl font-black text-white mb-2">Anil Arch</h4>
-                                    <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-5">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">anilarch.com</span>. Launch the live deployment directly or retry embedding.</p>
-                                    <div class="flex flex-wrap justify-center gap-3">
-                                        <a href="https://anilarch.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                                        <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-4 py-2.5 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
-                                    </div>
-                                </div>
+            <!-- 05. Anil Arch -->
+            <article id="mission-05" class="wp-card wp-grid-card glass rounded-[2rem] border border-white/10 overflow-hidden" data-lvl="5" data-xp="45" data-category="creative">
+                <div class="live-browser-frame border-0 rounded-none shadow-none" data-preview-id="anilarch" data-url="https://anilarch.com/" data-title="Anil Arch" data-domain="anilarch.com" data-tag="Architecture &amp; Spatial Design Showcase">
+                    <div class="live-browser-chrome">
+                        <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <a href="https://anilarch.com/" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://anilarch.com/ in new tab">
+                            <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
+                            <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
+                            <span class="live-url-text">https://anilarch.com/</span>
+                        </a>
+                        <div class="live-chrome-controls">
+                            <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="live-viewport-stage">
+                        <div class="live-loading-skeleton">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-compass-drafting text-lg"></i></div>
+                            <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
+                            <p class="text-xs text-gray-400 font-mono">https://anilarch.com/</p>
+                            <div class="live-skeleton-bar"></div>
+                        </div>
+                        <div class="live-desktop-scaler">
+                            <iframe src="https://anilarch.com/" title="Anil Arch — Live Official Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
+                        </div>
+                        <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with Anil Arch live site">
+                            <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
+                        </div>
+                        <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
+                        <div class="live-fallback-card">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-3"><i class="fa-solid fa-compass-drafting text-xl"></i></div>
+                            <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-1.5">Direct Preview Shield Active</span>
+                            <h4 class="text-lg font-black text-white mb-1.5">Anil Arch</h4>
+                            <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-4">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">anilarch.com</span>. Launch the live deployment directly or retry embedding.</p>
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <a href="https://anilarch.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-3.5 py-2 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
                             </div>
                         </div>
                     </div>
-                    <!-- Project Details -->
-                    <div class="lg:col-span-5 space-y-5 text-left">
-                        <div class="flex flex-wrap items-center gap-2">
+                </div>
+                <div class="p-6 md:p-7 flex-1 flex flex-col justify-between gap-5 text-left">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="mission-tag">Architecture &amp; Spatial Design Showcase</span>
-                            <span class="text-[10px] font-mono text-gray-400">anilarch.com</span>
+                            <span class="text-[10px] font-black tracking-widest text-blue-400/80 uppercase">05 • anilarch.com</span>
                         </div>
-                        <h3 class="text-3xl md:text-4xl font-black leading-tight">Anil Arch</h3>
-                        <p class="text-gray-400 text-sm md:text-base leading-relaxed">Official architectural and design portfolio website engineered with clean visual hierarchy, structured project galleries, and responsive client inquiry workflows.</p>
-                        <div class="grid grid-cols-3 gap-4 pt-2">
-                            <div>
-                                <div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>HIERARCHY</span><span>95%</span></div>
-                                <div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 95%"></div></div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>RESPONSIVE</span><span>97%</span></div>
-                                <div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 97%"></div></div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>AESTHETICS</span><span>94%</span></div>
-                                <div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 94%"></div></div>
-                            </div>
+                        <h3 class="text-2xl md:text-3xl font-black leading-tight">Anil Arch</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Official architectural and design portfolio website engineered with clean visual hierarchy, structured project galleries, and responsive client inquiry workflows.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-3 gap-3 pt-1">
+                            <div><div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>HIERARCHY</span><span>95%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 95%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>RESPONSIVE</span><span>97%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 97%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>AESTHETICS</span><span>94%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 94%"></div></div></div>
                         </div>
-                        <div class="flex flex-wrap gap-3 pt-3">
-                            <button type="button" class="glass hover:border-blue-500 px-4 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="anilarch"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
-                            <button type="button" class="glass hover:border-blue-500 px-4 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="anilarch"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
-                            <button type="button" class="glass hover:border-blue-500 px-4 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="anilarch"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
-                            <a href="https://anilarch.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="anilarch"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="anilarch"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="anilarch"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
+                            <a href="https://anilarch.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-1.5">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
-                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500">
+                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500 border-t border-white/5">
                             <span>Scroll-safe preview • Click to interact</span>
                             <button type="button" class="hover:text-blue-400 underline underline-offset-4 transition" data-card-fallback="anilarch">Embed blocked? View Card</button>
                         </div>
                     </div>
                 </div>
             </article>
+
+            <!-- 06. Joel Ruthvik — Executive Intelligence Portfolio -->
+            <article id="mission-06" class="wp-card wp-grid-card glass rounded-[2rem] border border-white/10 overflow-hidden" data-lvl="6" data-xp="55" data-category="personal">
+                <div class="live-browser-frame border-0 rounded-none shadow-none" data-preview-id="joelruthvik" data-url="https://joelruthvik.com/" data-title="Joel Ruthvik — Executive Intelligence Portfolio" data-domain="joelruthvik.com" data-tag="AI OS Portfolio &amp; Talent Intelligence">
+                    <div class="live-browser-chrome">
+                        <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <a href="https://joelruthvik.com/" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://joelruthvik.com/ in new tab">
+                            <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
+                            <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
+                            <span class="live-url-text">https://joelruthvik.com/</span>
+                        </a>
+                        <div class="live-chrome-controls">
+                            <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="live-viewport-stage">
+                        <div class="live-loading-skeleton">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-microchip text-lg"></i></div>
+                            <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
+                            <p class="text-xs text-gray-400 font-mono">https://joelruthvik.com/</p>
+                            <div class="live-skeleton-bar"></div>
+                        </div>
+                        <div class="live-desktop-scaler">
+                            <iframe src="https://joelruthvik.com/" title="Joel Ruthvik — Executive Intelligence Portfolio Live Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
+                        </div>
+                        <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with Joel Ruthvik Executive Intelligence Portfolio live site">
+                            <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
+                        </div>
+                        <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
+                        <div class="live-fallback-card">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-3"><i class="fa-solid fa-microchip text-xl"></i></div>
+                            <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-1.5">Direct Preview Shield Active</span>
+                            <h4 class="text-lg font-black text-white mb-1.5">Joel Ruthvik — Executive Intelligence Portfolio</h4>
+                            <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-4">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">joelruthvik.com</span>. Launch the live deployment directly or retry embedding.</p>
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <a href="https://joelruthvik.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-3.5 py-2 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 md:p-7 flex-1 flex flex-col justify-between gap-5 text-left">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="mission-tag">AI OS Portfolio &amp; Talent Intelligence</span>
+                            <span class="text-[10px] font-black tracking-widest text-blue-400/80 uppercase">06 • joelruthvik.com</span>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-black leading-tight">Joel Ruthvik — Executive Intelligence Portfolio</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Personal executive portfolio engineered as an interactive AI Operating System (OS V3.0.1) featuring command-palette navigation (Ctrl + K), enterprise TA metrics, and multi-node architecture.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-3 gap-3 pt-1">
+                            <div><div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>OS ARCH</span><span>99%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 99%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>SPEED</span><span>98%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 98%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>UX FLOW</span><span>97%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 97%"></div></div></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="joelruthvik"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="joelruthvik"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="joelruthvik"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
+                            <a href="https://joelruthvik.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-1.5">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500 border-t border-white/5">
+                            <span>Scroll-safe preview • Click to interact</span>
+                            <button type="button" class="hover:text-blue-400 underline underline-offset-4 transition" data-card-fallback="joelruthvik">Embed blocked? View Card</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 07. VentleyTech LLC -->
+            <article id="mission-07" class="wp-card wp-grid-card glass rounded-[2rem] border border-white/10 overflow-hidden" data-lvl="7" data-xp="64" data-category="enterprise">
+                <div class="live-browser-frame border-0 rounded-none shadow-none" data-preview-id="ventleytech" data-url="https://ventleytech.com/" data-title="VentleyTech LLC" data-domain="ventleytech.com" data-tag="US IT Staffing &amp; Enterprise Workforce Solutions">
+                    <div class="live-browser-chrome">
+                        <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <a href="https://ventleytech.com/" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://ventleytech.com/ in new tab">
+                            <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
+                            <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
+                            <span class="live-url-text">https://ventleytech.com/</span>
+                        </a>
+                        <div class="live-chrome-controls">
+                            <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="live-viewport-stage">
+                        <div class="live-loading-skeleton">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-building-user text-lg"></i></div>
+                            <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
+                            <p class="text-xs text-gray-400 font-mono">https://ventleytech.com/</p>
+                            <div class="live-skeleton-bar"></div>
+                        </div>
+                        <div class="live-desktop-scaler">
+                            <iframe src="https://ventleytech.com/" title="VentleyTech LLC — Live Official Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
+                        </div>
+                        <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with VentleyTech LLC live site">
+                            <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
+                        </div>
+                        <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
+                        <div class="live-fallback-card">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-3"><i class="fa-solid fa-building-user text-xl"></i></div>
+                            <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-1.5">Direct Preview Shield Active</span>
+                            <h4 class="text-lg font-black text-white mb-1.5">VentleyTech LLC</h4>
+                            <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-4">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">ventleytech.com</span>. Launch the live deployment directly or retry embedding.</p>
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <a href="https://ventleytech.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-3.5 py-2 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 md:p-7 flex-1 flex flex-col justify-between gap-5 text-left">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="mission-tag">US IT Staffing &amp; Enterprise Workforce Solutions</span>
+                            <span class="text-[10px] font-black tracking-widest text-blue-400/80 uppercase">07 • ventleytech.com</span>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-black leading-tight">VentleyTech LLC</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Corporate technology and staffing platform for VentleyTech LLC, showcasing US IT recruitment capabilities, consultant pipelines, and enterprise client delivery.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-3 gap-3 pt-1">
+                            <div><div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>DELIVERY</span><span>96%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 96%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>SPEED</span><span>95%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 95%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>BRANDING</span><span>94%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 94%"></div></div></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="ventleytech"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="ventleytech"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="ventleytech"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
+                            <a href="https://ventleytech.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-1.5">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500 border-t border-white/5">
+                            <span>Scroll-safe preview • Click to interact</span>
+                            <button type="button" class="hover:text-blue-400 underline underline-offset-4 transition" data-card-fallback="ventleytech">Embed blocked? View Card</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 08. Savya Infotech -->
+            <article id="mission-08" class="wp-card wp-grid-card glass rounded-[2rem] border border-white/10 overflow-hidden" data-lvl="8" data-xp="73" data-category="enterprise">
+                <div class="live-browser-frame border-0 rounded-none shadow-none" data-preview-id="savyainfotech" data-url="https://savyainfotech.com/" data-title="Savya Infotech" data-domain="savyainfotech.com" data-tag="IT Consulting &amp; Digital Solutions">
+                    <div class="live-browser-chrome">
+                        <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <a href="https://savyainfotech.com/" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://savyainfotech.com/ in new tab">
+                            <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
+                            <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
+                            <span class="live-url-text">https://savyainfotech.com/</span>
+                        </a>
+                        <div class="live-chrome-controls">
+                            <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="live-viewport-stage">
+                        <div class="live-loading-skeleton">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-server text-lg"></i></div>
+                            <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
+                            <p class="text-xs text-gray-400 font-mono">https://savyainfotech.com/</p>
+                            <div class="live-skeleton-bar"></div>
+                        </div>
+                        <div class="live-desktop-scaler">
+                            <iframe src="https://savyainfotech.com/" title="Savya Infotech — Live Official Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
+                        </div>
+                        <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with Savya Infotech live site">
+                            <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
+                        </div>
+                        <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
+                        <div class="live-fallback-card">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-3"><i class="fa-solid fa-server text-xl"></i></div>
+                            <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-1.5">Direct Preview Shield Active</span>
+                            <h4 class="text-lg font-black text-white mb-1.5">Savya Infotech</h4>
+                            <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-4">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">savyainfotech.com</span>. Launch the live deployment directly or retry embedding.</p>
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <a href="https://savyainfotech.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-3.5 py-2 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 md:p-7 flex-1 flex flex-col justify-between gap-5 text-left">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="mission-tag">IT Consulting &amp; Digital Solutions</span>
+                            <span class="text-[10px] font-black tracking-widest text-blue-400/80 uppercase">08 • savyainfotech.com</span>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-black leading-tight">Savya Infotech</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Enterprise technology services website designed with structured service architecture, clean corporate branding, and responsive client engagement workflows.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-3 gap-3 pt-1">
+                            <div><div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>STRUCTURE</span><span>95%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 95%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>SPEED</span><span>96%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 96%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>CLARITY</span><span>94%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 94%"></div></div></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="savyainfotech"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="savyainfotech"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="savyainfotech"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
+                            <a href="https://savyainfotech.com/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-1.5">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500 border-t border-white/5">
+                            <span>Scroll-safe preview • Click to interact</span>
+                            <button type="button" class="hover:text-blue-400 underline underline-offset-4 transition" data-card-fallback="savyainfotech">Embed blocked? View Card</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 09. Deel Technologies -->
+            <article id="mission-09" class="wp-card wp-grid-card glass rounded-[2rem] border border-white/10 overflow-hidden" data-lvl="9" data-xp="82" data-category="enterprise">
+                <div class="live-browser-frame border-0 rounded-none shadow-none" data-preview-id="deeltechnologies" data-url="https://deeltechnologies.in/" data-title="Deel Technologies" data-domain="deeltechnologies.in" data-tag="Technology Services &amp; Workforce Solutions">
+                    <div class="live-browser-chrome">
+                        <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <a href="https://deeltechnologies.in/" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://deeltechnologies.in/ in new tab">
+                            <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
+                            <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
+                            <span class="live-url-text">https://deeltechnologies.in/</span>
+                        </a>
+                        <div class="live-chrome-controls">
+                            <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="live-viewport-stage">
+                        <div class="live-loading-skeleton">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-network-wired text-lg"></i></div>
+                            <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
+                            <p class="text-xs text-gray-400 font-mono">https://deeltechnologies.in/</p>
+                            <div class="live-skeleton-bar"></div>
+                        </div>
+                        <div class="live-desktop-scaler">
+                            <iframe src="https://deeltechnologies.in/" title="Deel Technologies — Live Official Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
+                        </div>
+                        <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with Deel Technologies live site">
+                            <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
+                        </div>
+                        <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
+                        <div class="live-fallback-card">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-3"><i class="fa-solid fa-network-wired text-xl"></i></div>
+                            <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-1.5">Direct Preview Shield Active</span>
+                            <h4 class="text-lg font-black text-white mb-1.5">Deel Technologies</h4>
+                            <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-4">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">deeltechnologies.in</span>. Launch the live deployment directly or retry embedding.</p>
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <a href="https://deeltechnologies.in/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-3.5 py-2 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 md:p-7 flex-1 flex flex-col justify-between gap-5 text-left">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="mission-tag">Technology Services &amp; Workforce Solutions</span>
+                            <span class="text-[10px] font-black tracking-widest text-blue-400/80 uppercase">09 • deeltechnologies.in</span>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-black leading-tight">Deel Technologies</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Corporate web platform for Deel Technologies highlighting technical staffing, client relationship management, and scalable business operations.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-3 gap-3 pt-1">
+                            <div><div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>SCALE</span><span>94%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 94%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>SPEED</span><span>96%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 96%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>UI CRAFT</span><span>93%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 93%"></div></div></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="deeltechnologies"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="deeltechnologies"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="deeltechnologies"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
+                            <a href="https://deeltechnologies.in/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-1.5">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500 border-t border-white/5">
+                            <span>Scroll-safe preview • Click to interact</span>
+                            <button type="button" class="hover:text-blue-400 underline underline-offset-4 transition" data-card-fallback="deeltechnologies">Embed blocked? View Card</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 10. AD Events -->
+            <article id="mission-10" class="wp-card wp-grid-card glass rounded-[2rem] border border-white/10 overflow-hidden" data-lvl="10" data-xp="91" data-category="creative">
+                <div class="live-browser-frame border-0 rounded-none shadow-none" data-preview-id="adevents" data-url="https://adevents.in/" data-title="AD Events" data-domain="adevents.in" data-tag="Event Management &amp; Experiential Production">
+                    <div class="live-browser-chrome">
+                        <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <a href="https://adevents.in/" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://adevents.in/ in new tab">
+                            <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
+                            <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
+                            <span class="live-url-text">https://adevents.in/</span>
+                        </a>
+                        <div class="live-chrome-controls">
+                            <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="live-viewport-stage">
+                        <div class="live-loading-skeleton">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-champagne-glasses text-lg"></i></div>
+                            <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
+                            <p class="text-xs text-gray-400 font-mono">https://adevents.in/</p>
+                            <div class="live-skeleton-bar"></div>
+                        </div>
+                        <div class="live-desktop-scaler">
+                            <iframe src="https://adevents.in/" title="AD Events — Live Official Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
+                        </div>
+                        <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with AD Events live site">
+                            <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
+                        </div>
+                        <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
+                        <div class="live-fallback-card">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-3"><i class="fa-solid fa-champagne-glasses text-xl"></i></div>
+                            <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-1.5">Direct Preview Shield Active</span>
+                            <h4 class="text-lg font-black text-white mb-1.5">AD Events</h4>
+                            <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-4">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">adevents.in</span>. Launch the live deployment directly or retry embedding.</p>
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <a href="https://adevents.in/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-3.5 py-2 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 md:p-7 flex-1 flex flex-col justify-between gap-5 text-left">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="mission-tag">Event Management &amp; Experiential Production</span>
+                            <span class="text-[10px] font-black tracking-widest text-blue-400/80 uppercase">10 • adevents.in</span>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-black leading-tight">AD Events</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Dynamic event management and production showcase built with high-impact visual galleries, service packages, and streamlined booking inquiries.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-3 gap-3 pt-1">
+                            <div><div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>GALLERIES</span><span>97%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 97%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>BOOKING</span><span>95%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 95%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>IMPACT</span><span>96%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 96%"></div></div></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="adevents"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="adevents"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="adevents"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
+                            <a href="https://adevents.in/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-1.5">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500 border-t border-white/5">
+                            <span>Scroll-safe preview • Click to interact</span>
+                            <button type="button" class="hover:text-blue-400 underline underline-offset-4 transition" data-card-fallback="adevents">Embed blocked? View Card</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 11. Just Believe -->
+            <article id="mission-11" class="wp-card wp-grid-card glass rounded-[2rem] border border-white/10 overflow-hidden" data-lvl="11" data-xp="100" data-category="personal">
+                <div class="live-browser-frame border-0 rounded-none shadow-none" data-preview-id="justbelive" data-url="https://justbelive.in/" data-title="Just Believe" data-domain="justbelive.in" data-tag="Brand &amp; Digital Experience Platform">
+                    <div class="live-browser-chrome">
+                        <div class="live-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <a href="https://justbelive.in/" target="_blank" rel="noopener noreferrer" class="live-url-bar" title="Open https://justbelive.in/ in new tab">
+                            <span class="live-status-pill"><span class="live-status-dot"></span>LIVE</span>
+                            <i class="fa-solid fa-lock text-[9px] text-blue-400/70"></i>
+                            <span class="live-url-text">https://justbelive.in/</span>
+                        </a>
+                        <div class="live-chrome-controls">
+                            <button type="button" class="live-chrome-btn is-active" data-action="viewport" data-mode="desktop" title="Desktop View" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="viewport" data-mode="mobile" title="Mobile View" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
+                            <button type="button" class="live-chrome-btn" data-action="theater" title="Inspect Full Preview" aria-label="Inspect full preview"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="live-viewport-stage">
+                        <div class="live-loading-skeleton">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400"><i class="fa-solid fa-sparkles text-lg"></i></div>
+                            <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-400">Loading Official Webpage</p>
+                            <p class="text-xs text-gray-400 font-mono">https://justbelive.in/</p>
+                            <div class="live-skeleton-bar"></div>
+                        </div>
+                        <div class="live-desktop-scaler">
+                            <iframe src="https://justbelive.in/" title="Just Believe — Live Official Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe>
+                        </div>
+                        <div class="live-interact-overlay" data-action="interact" role="button" tabindex="0" aria-label="Click to interact with Just Believe live site">
+                            <span class="live-interact-pill"><i class="fa-solid fa-arrow-pointer text-blue-400"></i>Click to Interact with Live Site</span>
+                        </div>
+                        <button type="button" class="live-exit-interact-chip" data-action="interact"><i class="fa-solid fa-lock"></i> Exit Interaction</button>
+                        <div class="live-fallback-card">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/15 border border-blue-500/35 flex items-center justify-center text-blue-400 mb-3"><i class="fa-solid fa-sparkles text-xl"></i></div>
+                            <span class="text-[9px] font-black uppercase tracking-[0.26em] text-blue-400 mb-1.5">Direct Preview Shield Active</span>
+                            <h4 class="text-lg font-black text-white mb-1.5">Just Believe</h4>
+                            <p class="text-xs text-gray-400 max-w-sm leading-relaxed mb-4">Your browser or remote server restricted embedded framing for <span class="text-white font-mono">justbelive.in</span>. Launch the live deployment directly or retry embedding.</p>
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <a href="https://justbelive.in/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl font-black uppercase text-[10px] tracking-widest transition inline-flex items-center gap-2">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                <button type="button" data-action="retry" class="glass hover:bg-white/10 text-gray-200 px-3.5 py-2 rounded-xl font-bold uppercase text-[10px] tracking-widest transition">Retry Embed</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 md:p-7 flex-1 flex flex-col justify-between gap-5 text-left">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="mission-tag">Brand &amp; Digital Experience Platform</span>
+                            <span class="text-[10px] font-black tracking-widest text-blue-400/80 uppercase">11 • justbelive.in</span>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-black leading-tight">Just Believe</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Modern, responsive web platform crafted with clean typography, purposeful storytelling, and intuitive cross-device navigation.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-3 gap-3 pt-1">
+                            <div><div class="flex justify-between text-[9px] font-bold text-blue-400 mb-1"><span>STORY</span><span>96%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-blue-500" style="width: 96%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-green-400 mb-1"><span>MOBILE</span><span>97%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-green-500" style="width: 97%"></div></div></div>
+                            <div><div class="flex justify-between text-[9px] font-bold text-purple-400 mb-1"><span>TYPOGRAPHY</span><span>95%</span></div><div class="mission-stat-bar"><div class="mission-stat-fill bg-purple-500" style="width: 95%"></div></div></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-blue-300 transition inline-flex items-center gap-2" data-card-interact="justbelive"><i class="fa-solid fa-hand-pointer"></i><span>Toggle Interactive Preview</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-viewport="justbelive"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile View</span></button>
+                            <button type="button" class="glass hover:border-blue-500 px-3.5 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest text-gray-200 transition inline-flex items-center gap-2" data-card-theater="justbelive"><i class="fa-solid fa-expand"></i><span>Inspect Full Preview</span></button>
+                            <a href="https://justbelive.in/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl font-black uppercase text-[9px] tracking-widest shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-1.5">Open Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                        <div class="pt-1 flex items-center justify-between text-[10px] text-gray-500 border-t border-white/5">
+                            <span>Scroll-safe preview • Click to interact</span>
+                            <button type="button" class="hover:text-blue-400 underline underline-offset-4 transition" data-card-fallback="justbelive">Embed blocked? View Card</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
         </div>
 
         <!-- Achievement Gallery -->
@@ -1310,6 +1682,31 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         });
 
         window.addEventListener('resize', () => frames.forEach(scaleFrame));
+
+        // Category Filter Tabs
+        const filterBtns = Array.from(document.querySelectorAll('#portfolioFilterBar [data-filter]'));
+        const cards = Array.from(document.querySelectorAll('#portfolioGrid .wp-card'));
+        filterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+                filterBtns.forEach((b) => {
+                    const active = b === btn;
+                    b.classList.toggle('is-active', active);
+                    b.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                cards.forEach((card) => {
+                    const match = filter === 'all' || card.getAttribute('data-category') === filter;
+                    card.classList.toggle('is-filtered-out', !match);
+                    if (match) {
+                        gsap.set(card, { opacity: 1, y: 0, clearProps: 'transform,opacity' });
+                    }
+                });
+                requestAnimationFrame(() => {
+                    frames.forEach(scaleFrame);
+                    if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+                });
+            });
+        });
     })();
 
     // 3. FULLSCREEN THEATER PREVIEW MODAL CONTROLLER
@@ -1416,15 +1813,17 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
     // 4. WEB PORTFOLIO MISSION ANIMATIONS & XP PROGRESSION
     function updateXPHeader(lvl, xp) {
-        gsap.to("#global-xp-bar", { width: xp + "%", duration: 0.8, ease: "power2.out" });
+        const numericLvl = parseInt(lvl, 10) || 1;
+        const pct = Math.min(100, Math.max(9, parseInt(xp, 10) || Math.round((numericLvl / 11) * 100)));
+        gsap.to("#global-xp-bar", { width: pct + "%", duration: 0.8, ease: "power2.out" });
         const xpEl = document.getElementById('xp-counter');
         const lvlEl = document.getElementById('current-lvl-text');
-        if (xpEl) xpEl.innerText = (xp * 50) + ' / 5000 XP';
-        if (lvlEl) lvlEl.innerText = 'LVL 0' + lvl;
+        if (xpEl) xpEl.innerText = (numericLvl * 1000) + ' / 11000 XP';
+        if (lvlEl) lvlEl.innerText = 'LVL ' + String(numericLvl).padStart(2, '0');
 
         document.querySelectorAll('.progress-indicator-node').forEach(node => {
             const nodeVal = parseInt(node.getAttribute('data-node'), 10);
-            node.classList.toggle('active', nodeVal <= parseInt(lvl, 10));
+            node.classList.toggle('active', nodeVal <= numericLvl);
         });
     }
 
