@@ -292,6 +292,17 @@
             transform: translateY(-1px);
             box-shadow: 0 14px 28px rgba(37, 99, 235, 0.45);
         }
+        .li-action-whatsapp {
+            background: linear-gradient(135deg, #15803d, #16a34a);
+            color: #ffffff;
+            border: 1px solid rgba(134, 239, 172, 0.4);
+            box-shadow: 0 10px 24px rgba(22, 163, 74, 0.28);
+        }
+        .li-action-whatsapp:hover {
+            background: linear-gradient(135deg, #166534, #15803d);
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px rgba(22, 163, 74, 0.42);
+        }
         .li-action-secondary {
             background: rgba(255, 255, 255, 0.04);
             color: rgba(226, 232, 240, 0.88);
@@ -690,27 +701,20 @@
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full xl:w-auto xl:min-w-[440px] flex-shrink-0">
                         <a
-                            href="mailto:joelruthvik@gmail.com?subject=US%20IT%20Staffing%20%E2%80%94%20Candidate%20Profile%20Submission"
-                            class="li-action-btn li-action-primary w-full px-4"
+                            href="mailto:Joel_ruthvik@ventleytech.com?subject=US%20IT%20Staffing%20%E2%80%94%20Candidate%20Profile%20Submission"
+                            class="li-action-btn li-action-primary w-full px-4 sm:col-span-2"
                         >
                             <i class="fa-solid fa-envelope flex-shrink-0"></i>
-                            <span>joelruthvik@gmail.com</span>
+                            <span>Joel_ruthvik@ventleytech.com</span>
                         </a>
                         <a
                             href="https://wa.me/919666889775?text=Hi%20Joel%2C%20I%20saw%20your%20Live%20LinkedIn%20Hiring%20Feed%20and%20would%20like%20to%20share%20a%20candidate%20profile."
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="li-action-btn li-action-secondary w-full px-4 hover:!border-emerald-500/50 hover:!text-emerald-300"
+                            class="li-action-btn li-action-whatsapp w-full px-4"
                         >
-                            <i class="fa-brands fa-whatsapp text-emerald-400 text-sm flex-shrink-0"></i>
+                            <i class="fa-brands fa-whatsapp text-sm flex-shrink-0"></i>
                             <span>WhatsApp +91 9666889775</span>
-                        </a>
-                        <a
-                            href="tel:+919666889775"
-                            class="li-action-btn li-action-secondary w-full px-4"
-                        >
-                            <i class="fa-solid fa-phone text-blue-400 text-xs flex-shrink-0"></i>
-                            <span>Call +91 9666889775</span>
                         </a>
                         <a
                             href="https://www.linkedin.com/in/joelruthvik"
@@ -747,7 +751,7 @@
                     <span id="applyModalMeta" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">C2C / W2 • US • EST / CST</span>
                 </div>
                 <h3 id="applyModalTitle" class="text-xl sm:text-2xl font-black text-white leading-snug">Submit Resume / Inquire</h3>
-                <p class="text-xs text-slate-400 mt-1">Direct reach to Thummala Joel Ruthvik — submit on page, via Email, or via WhatsApp.</p>
+                <p class="text-xs text-slate-400 mt-1">Direct reach to Thummala Joel Ruthvik — send your pre-filled profile via Email or WhatsApp.</p>
             </div>
 
             <form id="hiringApplyForm" class="space-y-3.5" onsubmit="handleHiringApplySubmit(event)">
@@ -793,36 +797,28 @@
                     <textarea id="applyNotes" rows="3" placeholder="Highlight core tech stack, location, and notice period..." class="os-field resize-none" oninput="syncQuickReachLinks()"></textarea>
                 </div>
 
-                <!-- Primary On-Page Submit + Direct Email & WhatsApp Reach -->
-                <div class="pt-2 space-y-2.5">
-                    <button type="submit" class="w-full li-action-btn li-action-primary py-3 text-[11px]">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span>Submit Profile Directly on Page</span>
-                    </button>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Two-Button Primary Submission Choice: Email & WhatsApp -->
+                <div class="pt-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <a
                             id="applyEmailDirectLink"
-                            href="mailto:joelruthvik@gmail.com"
-                            class="li-action-btn li-action-secondary w-full"
+                            href="mailto:Joel_ruthvik@ventleytech.com"
+                            onclick="return handleDirectReachClick(event, 'email')"
+                            class="li-action-btn li-action-primary w-full py-3.5 text-[11px]"
                         >
-                            <i class="fa-solid fa-envelope text-blue-400"></i>
-                            <span>Send via Email</span>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>SEND VIA EMAIL</span>
                         </a>
                         <a
                             id="applyWhatsappDirectLink"
                             href="https://wa.me/919666889775"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="li-action-btn li-action-secondary w-full hover:!border-emerald-500/50 hover:!text-emerald-300"
+                            onclick="return handleDirectReachClick(event, 'whatsapp')"
+                            class="li-action-btn li-action-whatsapp w-full py-3.5 text-[11px]"
                         >
-                            <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
-                            <span>WhatsApp +91 9666889775</span>
-                        </a>
-                    </div>
-                    <div class="text-center pt-1">
-                        <a href="tel:+919666889775" class="text-[11px] font-bold text-slate-400 hover:text-blue-400 transition">
-                            <i class="fa-solid fa-phone text-blue-400 mr-1.5"></i>Direct Phone: +91 9666889775
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>SEND VIA WHATSAPP</span>
                         </a>
                     </div>
                 </div>
@@ -936,10 +932,9 @@
         const RECRUITER_CONTACT = {
             name: 'Thummala Joel Ruthvik',
             headline: 'Talent Acquisition Specialist • US IT Staffing & Recruitment Operations',
-            email: 'joelruthvik@gmail.com',
+            email: 'Joel_ruthvik@ventleytech.com',
             whatsappNumber: '919666889775',
             whatsappDisplay: '+91 9666889775',
-            telHref: 'tel:+919666889775',
             linkedinProfile: 'https://www.linkedin.com/in/joelruthvik',
             linkedinActivity: 'https://www.linkedin.com/in/joelruthvik'
         };
@@ -1454,7 +1449,7 @@
                 `Direct Submission Contact:`,
                 `${RECRUITER_CONTACT.name} | Talent Acquisition Specialist`,
                 `Email: ${RECRUITER_CONTACT.email}`,
-                `Phone / WhatsApp: ${RECRUITER_CONTACT.whatsappDisplay}`,
+                `WhatsApp: ${RECRUITER_CONTACT.whatsappDisplay}`,
                 `LinkedIn: ${RECRUITER_CONTACT.linkedinProfile}`
             ].join('\n');
 
@@ -1519,20 +1514,22 @@
             const resumeUrl = (document.getElementById('applyResumeLink')?.value || '').trim();
             const notes = (document.getElementById('applyNotes')?.value || '').trim();
 
-            const subject = `Resume Submission [${activeApplyPost.id}] — ${activeApplyPost.title}`;
+            const subject = `Candidate Submission [${activeApplyPost.id}] — ${activeApplyPost.title}`;
             const bodyLines = [
                 `Hi Joel,`,
                 ``,
-                `I am submitting a profile / inquiry for: ${activeApplyPost.title} (${activeApplyPost.id}).`,
-                name ? `Name: ${name}` : null,
-                contact ? `Contact: ${contact}` : null,
-                visa ? `Work Authorization: ${visa}` : null,
-                model ? `Engagement / Rate: ${model}` : `Engagement: ${activeApplyPost.engagement}`,
-                resumeUrl ? `LinkedIn / Resume URL: ${resumeUrl}` : null,
-                notes ? `Notes: ${notes}` : null,
+                `I am submitting a profile / inquiry for the following role:`,
+                `Job ID: ${activeApplyPost.id}`,
+                `Role Title: ${activeApplyPost.title}`,
+                `Candidate / Recruiter Name: ${name || 'Not provided'}`,
+                `Contact Info: ${contact || 'Not provided'}`,
+                `Visa / Work Auth: ${visa || 'Not specified'}`,
+                `Engagement & Target Rate: ${model || activeApplyPost.engagement}`,
+                `LinkedIn / Resume URL: ${resumeUrl || 'Will attach / share directly'}`,
+                `Experience / Availability Notes: ${notes || 'Available to discuss immediately.'}`,
                 ``,
                 `Looking forward to connecting.`
-            ].filter((line) => line !== null).join('\n');
+            ].join('\n');
 
             const emailLink = document.getElementById('applyEmailDirectLink');
             if (emailLink) {
@@ -1545,26 +1542,55 @@
             }
         }
 
+        function validateApplyRequiredFields() {
+            const nameInput = document.getElementById('applyName');
+            const contactInput = document.getElementById('applyContact');
+            const name = (nameInput?.value || '').trim();
+            const contact = (contactInput?.value || '').trim();
+
+            if (!name) {
+                if (nameInput) nameInput.focus();
+                if (typeof window.showSiteToast === 'function') {
+                    window.showSiteToast('Please enter Candidate / Recruiter Name before sending.', 'error');
+                }
+                return false;
+            }
+            if (!contact) {
+                if (contactInput) contactInput.focus();
+                if (typeof window.showSiteToast === 'function') {
+                    window.showSiteToast('Please enter Email or Phone before sending.', 'error');
+                }
+                return false;
+            }
+            return true;
+        }
+
+        function handleDirectReachClick(event, channel) {
+            if (!activeApplyPost) {
+                event.preventDefault();
+                return false;
+            }
+            syncQuickReachLinks();
+            if (!validateApplyRequiredFields()) {
+                event.preventDefault();
+                return false;
+            }
+            if (typeof window.showSiteToast === 'function') {
+                const msg = channel === 'whatsapp'
+                    ? `Opening pre-filled WhatsApp message to ${RECRUITER_CONTACT.whatsappDisplay} for ${activeApplyPost.id}.`
+                    : `Opening pre-filled Email draft to ${RECRUITER_CONTACT.email} for ${activeApplyPost.id}.`;
+                window.showSiteToast(msg, 'success');
+            }
+            return true;
+        }
+
         function handleHiringApplySubmit(event) {
             event.preventDefault();
             if (!activeApplyPost) return;
-
-            const name = (document.getElementById('applyName')?.value || '').trim();
-            const contact = (document.getElementById('applyContact')?.value || '').trim();
-            if (!name || !contact) {
-                if (typeof window.showSiteToast === 'function') {
-                    window.showSiteToast('Please enter your name and contact email or phone.', 'error');
-                }
-                return;
-            }
-
-            const submittedRole = `${activeApplyPost.id} — ${activeApplyPost.title}`;
-            document.getElementById('hiringApplyForm').reset();
-            window.closeHiringApplyModal();
-
-            if (typeof window.showSiteToast === 'function') {
-                window.showSiteToast(`Profile inquiry logged for ${submittedRole}. You can also follow up directly at ${RECRUITER_CONTACT.email}.`, 'success');
-            }
+            syncQuickReachLinks();
+            if (!validateApplyRequiredFields()) return;
+            const emailLink = document.getElementById('applyEmailDirectLink');
+            if (emailLink) emailLink.click();
         }
 
         /* ==========================================================================
