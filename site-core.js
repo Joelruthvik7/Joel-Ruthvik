@@ -10,7 +10,7 @@
     { file: 'skills.html', label: 'Skills', dirLabel: '04. Tech Stack', icon: 'fa-microchip', keywords: ['skills', 'expertise', 'tech stack', 'tools', 'stack'], answer: 'Core expertise spans US IT Staffing (C2C/W2), Technical Screening, Recruitment Operations, HR Compliance, and Modern Web Design.', action: 'View Skills' },
     { file: 'clients.html', label: 'Clients & Domains', dirLabel: '05. Clients', icon: 'fa-globe', keywords: ['clients', 'domains', 'industries', 'barclays', 'ibm', 'capgemini', 'comcast', 'tata elxsi'], answer: 'Supported enterprise hiring across Tata Elxsi, IBM, Capgemini, Barclays, and Comcast in Banking, Cloud, Telecom, and Enterprise IT.', action: 'View Clients' },
     { file: 'services.html', label: 'Services', dirLabel: '06. Services', icon: 'fa-handshake', keywords: ['services', 'hire', 'consulting', 'solutions'], answer: 'Delivering end-to-end US IT Staffing, Recruitment Operations Strategy, Candidate Coaching, and Bespoke Web Design.', action: 'View Services' },
-    { file: 'portfolio.html', label: 'Web Portfolio', dirLabel: '07. Web Portfolio', icon: 'fa-laptop-code', keywords: ['portfolio', 'projects', 'web', 'websites', 'design'], answer: 'Explore Joel\'s interactive web builds, corporate platforms, and AI academic projects.', action: 'View Portfolio' },
+    { file: 'portfolio.html', label: 'Web Portfolio', dirLabel: '07. Web Portfolio', icon: 'fa-laptop-code', keywords: ['portfolio', 'projects', 'web', 'websites', 'design', 'infronexsoft', 'tjrtech', 'mavijaykumar', 'anveshcreations', 'anilarch'], answer: 'Explore live interactive official previews of Joel\'s 5 featured web builds: Infronex Digital Systems, TJR TECH, MA Vijay Kumar, Anvesh Creations, and Anil Arch.', action: 'View Web Portfolio' },
     { file: 'certifications.html', label: 'Certifications', dirLabel: '08. Certs', icon: 'fa-certificate', keywords: ['certifications', 'certs', 'certified', 'credentials'], answer: 'Verified credentials spanning HR Talent Acquisition, Cybersecurity, Google Android Fundamentals, EF SET, and Workplace Excellence.', action: 'View Certifications' },
     { file: 'education.html', label: 'Education', dirLabel: '09. Education', icon: 'fa-graduation-cap', keywords: ['education', 'degree', 'university', 'college', 'b.tech', 'psychology'], answer: 'Academic background combining a B.Tech. (Computer Science & Engineering) with a B.A. in Psychology.', action: 'View Education' },
     { file: 'achievements.html', label: 'Achievements', dirLabel: '10. Achievements', icon: 'fa-trophy', keywords: ['achievements', 'awards', 'success', 'recognition'], answer: 'Recognized top performer across bench sales, enterprise recruitment delivery, and team mentorship.', action: 'View Achievements' },
@@ -43,7 +43,7 @@
     const drawerEl = document.getElementById('mobile-nav-drawer');
     const isOsOpen = osEl && window.getComputedStyle(osEl).display !== 'none';
     const isDrawerOpen = drawerEl && drawerEl.classList.contains('open');
-    const otherModals = ['testimonialModal', 'certificateModal', 'resumeModal', 'articleModal'];
+    const otherModals = ['testimonialModal', 'certificateModal', 'resumeModal', 'articleModal', 'livePreviewModal'];
     const isOtherOpen = otherModals.some((id) => {
       const el = document.getElementById(id);
       return el && !el.classList.contains('hidden') && window.getComputedStyle(el).display !== 'none';
@@ -343,6 +343,7 @@
         if (typeof window.closeCertificate === 'function') window.closeCertificate();
         if (typeof window.closeResumeModal === 'function') window.closeResumeModal();
         if (typeof window.closeArticleModal === 'function') window.closeArticleModal();
+        if (typeof window.closeLivePreviewModal === 'function') window.closeLivePreviewModal();
       } else if (e.key === 'Enter' && document.activeElement && document.activeElement.id === 'os-main-input') {
         e.preventDefault();
         window.handleOSQuery(document.activeElement.value);
